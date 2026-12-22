@@ -1,3 +1,5 @@
+import { guidePhaseTable, guideWeekendTable } from '../lib/monthGuideTables';
+
 export interface BlogArticle {
     slug: string;
     title: string;
@@ -4631,7 +4633,7 @@ Peștii nu stau în curent puternic. Caută slack water.
         title: 'Solunar Mai 2026 - Calendar Pescuit, Ore Exacte și Zile Bune',
         excerpt: 'Solunar Mai 2026 pentru pescuit: calendar pe zile, perioade majore și minore, faze lunare, cele mai bune ore și specii active.',
         date: '2026-04-30',
-        updated: '2026-10-29',
+        updated: '2026-12-22',
         author: 'Echipa Calendar Solunar',
         category: 'Calendar',
         readTime: 7,
@@ -4643,14 +4645,9 @@ Mai este luna în care pescuitul intră în ritm de sezon. Apa se stabilizează,
 
 ## Răspuns Rapid: Solunar Mai 2026
 
-Pentru solunar pescuit mai 2026, cele mai bune ferestre sunt în jurul lunii pline din 1-3 mai și al lunii noi din 15-17 mai. Dimineața devreme, seara și perioadele majore calculate în ziua ieșirii sunt cele mai importante repere. Folosește acest ghid pentru planificare lunară, apoi verifică orele exacte în ziua pescuitului pe [calendarul solunar](/).
+Mai are trei intervale cu scor maxim, în jurul lunilor pline de pe 1 și 31 mai și al lunii noi de pe 16 mai. Dacă ai liber doar duminica, compară 3, 17 și 31 mai în [calendarul pe zile](/solunar-mai-2026).
 
-| Căutare | Răspuns scurt |
-|---------|---------------|
-| solunar mai 2026 | cele mai bune ferestre sunt 1-3 mai și 15-17 mai |
-| solunar pescuit mai 2026 | verifică perioadele majore zilnice înainte de plecare |
-| ore pescuit mai 2026 | dimineața, seara și noaptea în jurul lunii pline/noi |
-| calendar pescuit mai 2026 | folosește ghidul lunar plus [Solunar Azi](/azi) |
+Scorul arată doar condițiile solunare. Verifică [restricțiile de pescuit](/blog/prohibitie-pescuit-2026) și regulamentul apei înainte de a planifica ieșirea.
 
 Dacă vrei să compari luna mai cu restul sezonului, vezi și ghidul pentru [cele mai bune ore de pescuit 2026](/blog/cele-mai-bune-ore-pescuit-2026) și următoarea lună din calendar: [Solunar Iunie 2026](/solunar-iunie-2026).
 
@@ -4666,19 +4663,13 @@ Dacă vrei să compari luna mai cu restul sezonului, vezi și ghidul pentru [cel
 
 ## Fazele Lunii în Mai 2026
 
-| Fază | Data | Rating Pescuit |
-|------|------|---------------|
-| Luna Plină | 1 Mai (Vineri) | 5/5 |
-| Ultimul Pătrar | 10 Mai | 3/5 |
-| Luna Nouă | 16 Mai (Sâmbătă) | 5/5 |
-| Primul Pătrar | 23 Mai | 3/5 |
-| Luna Plină | 31 Mai (Duminică) | 5/5 |
+${guidePhaseTable(2026, 5)}
 
 ## Zilele de Top în Mai 2026
 
-### Top 1: 1-3 MAI (Weekend cu Lună Plină)
+### 1–2 mai: lună plină la început de lună
 
-**De ce:** Luna plină cade vineri, 1 Mai (zi liberă), iar efectul se simte pe tot weekendul.
+**De ce:** Luna plină cade vineri, 1 mai. Sâmbătă se păstrează scorul maxim, iar duminică nota scade cu un punct.
 
 **Ce merge:**
 - Crap și caras dimineața
@@ -4687,7 +4678,7 @@ Dacă vrei să compari luna mai cu restul sezonului, vezi și ghidul pentru [cel
 
 **Sfat:** Dacă alegi o sesiune lungă, începe sâmbătă seara și prinde răsăritul de duminică.
 
-### Top 2: 15-17 MAI (Lună Nouă)
+### 15–17 mai: lună nouă
 
 **De ce:** Luna nouă aduce nopți întunecate și activitate bună pe ape liniștite.
 
@@ -4698,7 +4689,7 @@ Dacă vrei să compari luna mai cu restul sezonului, vezi și ghidul pentru [cel
 
 **Sfat:** Luna nouă = pescuit nocturn de top.
 
-### Top 3: 30-31 MAI (Weekend + Lună Plină)
+### 30–31 mai: a doua lună plină
 
 **De ce:** A doua lună plină din mai cade duminică, de Rusalii. Apă caldă, zile lungi și activitate bună la răsărit și apus.
 
@@ -4709,48 +4700,48 @@ Dacă vrei să compari luna mai cu restul sezonului, vezi și ghidul pentru [cel
 
 ## Orele Optime în Mai
 
-**Dimineața:** 5:00 - 9:00 (5/5)
+**Dimineața:** 5:00 - 9:00
 - Răsăritul devreme
 - Temperaturi plăcute
 - Pești foarte activi
 
-**Prânz:** 10:00 - 15:00 (3/5)
+**Prânz:** 10:00 - 15:00
 - Încă merge în mai (nu e caniculă)
 - Evită orele 12-14 pe soare direct
 
-**Seara:** 17:00 - 21:00 (5/5)
+**Seara:** 17:00 - 21:00
 - A doua perioadă de aur
 - Crapi activi
 - Lumină lungă
 
-**Noaptea:** 22:00 - 03:00 (4/5)
+**Noaptea:** 22:00 - 03:00
 - Somn, știucă
 - Mai ales în jurul lunii pline/noi
 
 ## Specii de Vizat în Mai
 
-**Crap** (5/5)
+**Crap**
 - LUNA crapului
 - Activ pe ape cu temperatură stabilă
 - Momeală: porumb, boilies fructate
 - Prioritizează dimineața și seara
 
-**Știucă** (4/5)
+**Știucă**
 - Agresivă în mai
 - Spinning dimineața și seara
 - Verifică regulile locale înainte de pescuit
 
-**Șalău** (4/5)
+**Șalău**
 - Foarte activ
 - Zori și amurg + noapte
 - Jigging, twistere
 
-**Caras** (5/5)
+**Caras**
 - Vârf de sezon
 - Mușcă excelent
 - Perfect pentru începători
 
-**Lin** (4/5)
+**Lin**
 - Începe sezonul linului
 - Zori, lângă vegetație
 
@@ -4784,17 +4775,11 @@ Calendarul îți arată:
 
 ## Sfatul Lunii Mai
 
-**Nu rata weekendurile 1-3 mai și 15-17 mai.**
+**Duminică, 17 sau 31 mai?**
 
-Primul vine cu lună plină, al doilea cu lună nouă. Sunt cele mai bune două ferestre solunar ale lunii.
+Ambele zile au scor maxim. Pe 17 mai, imediat după luna nouă, ai mai puțină lumină naturală noaptea decât pe 31 mai, când este lună plină. Dacă mergi doar ziua, compară ora la care începe perioada majoră cu programul tău.
 
-Dacă ai de ales o singură sesiune lungă în mai, alege una dintre aceste ferestre și verifică orele exacte în ziua plecării.
-
-[Verifică orele exacte în calendarul solunar 2026 →](/)
-
-## Care sunt cele mai bune zile de pescuit în Mai 2026?
-
-Cele mai bune zile de pescuit în Mai 2026 sunt 1-3 mai, 15-17 mai și 30-31 mai. Toate trei se leagă de luna plină sau de luna nouă, când activitatea peștilor tinde să fie mai ridicată.
+[Vezi perioadele majore și minore din mai](/solunar-mai-2026)
 
 ## Care sunt cele mai bune ore de pescuit în Mai 2026?
 
@@ -4810,13 +4795,13 @@ Da. Ghidul lunar te ajută să alegi zilele, dar perioadele majore și minore se
         title: 'Solunar Septembrie 2026 - Sezonul de Aur al Pescuitului',
         excerpt: 'Septembrie e considerat cel mai bun sezon de pescuit. Iată cum să profiți la maxim.',
         date: '2026-01-28',
-        updated: '2026-10-29',
+        updated: '2026-12-22',
         author: 'Echipa Calendar Solunar',
         category: 'Calendar',
         readTime: 6,
         keywords: ['solunar septembrie 2026', 'calendar pescuit septembrie', 'pescuit toamna 2026', 'luna plina septembrie', 'cel mai bun pescuit'],
         content: `
-Întreabă 100 de pescari experimentați care e luna lor preferată. 70 vor spune septembrie.
+În septembrie 2026, luna nouă cade vineri, iar luna plină sâmbătă. Dacă ai liber numai la sfârșit de săptămână, poți compara două ieșiri cu același scor solunar, dar cu lumină diferită pe timpul nopții.
 
 ## De Ce Septembrie E #1
 
@@ -4830,83 +4815,58 @@ Da. Ghidul lunar te ajută să alegi zilele, dar perioadele majore și minore se
 
 ## Fazele Lunii în Septembrie 2026
 
-| Fază | Data | Rating Pescuit |
-|------|------|---------------|
-| Ultimul Pătrar | 4 Septembrie | 3/5 |
-| Luna Nouă | 11 Septembrie (Vineri) | 5/5 |
-| Primul Pătrar | 18 Septembrie | 3/5 |
-| Luna Plină | 26 Septembrie (Sâmbătă) | 5/5 |
+${guidePhaseTable(2026, 9)}
 
 ## Zilele de Top în Septembrie 2026
 
-### Top 1: 25-27 SEPTEMBRIE (Weekend Luna Plină)
+### 25–27 septembrie, în jurul lunii pline
 
-**De ce:** Weekend cu luna plină = cel mai bun interval din an.
+În jurul lunii pline din 26 septembrie, toate cele trei zile au același scor maxim. Dacă ai de ales între sâmbătă și duminică, verifică ce perioadă majoră se suprapune mai bine cu timpul tău pe mal.
 
-**Ce merge:**
-- TOTUL. Serios.
-- Crap agresiv
-- Știucă în atac
-- Șalău nocturn spectaculos
+### 10–12 septembrie, în jurul lunii noi
 
-**Sfat:** Vineri seara până duminică seara. Sesiune de 48h dacă poți.
+Scorul maxim se menține de joi până sâmbătă. Duminică, 13 septembrie, nota scade cu un punct. Dacă ai liber doar în weekend, compară mai întâi sâmbăta aceasta cu cea de pe 26.
 
-### Top 2: 11-13 SEPTEMBRIE (Weekend Luna Nouă)
+### Cum se compară weekendul 19–20 septembrie?
 
-**De ce:** A doua fereastră de aur. Luna nouă = excelent pentru crap nocturn.
-
-**Ce merge:**
-- Crap - mușcă inclusiv noaptea
-- Somn - întunericul îl activează
-- Toate speciile ziua
-
-**Sfat:** Perfect pentru pescuit nocturn serios.
-
-### Top 3: 18-20 SEPTEMBRIE (Weekend + Primul Pătrar)
-
-**De ce:** Mijlocul lunii, temperaturi ideale.
-
-**Ce merge:**
-- Crap continuu
-- Știucă (se apropie vârful)
-- Caras, plătică excelent
+După primul pătrar din 18 septembrie, scorul este mai mic în ambele zile decât în cele două weekenduri din jurul lunii noi și lunii pline. Alege în funcție de vreme și de timpul disponibil, fără să interpretezi nota ca pe o garanție.
 
 ## Orele Optime în Septembrie
 
-**Miracolul lui Septembrie:** Aproape orice oră funcționează!
+Intervalele de mai jos sunt orientative pentru sezon. Orele perioadelor majore se schimbă în fiecare zi.
 
-**Dimineața:** 6:00 - 10:00 5/5
-**Prânz:** 10:00 - 15:00 4/5 (Da, merge!)
-**Seara:** 16:00 - 20:00 5/5
-**Noaptea:** 21:00 - 02:00 4/5
+**Dimineața:** 6:00 - 10:00
+**Prânz:** 10:00 - 15:00
+**Seara:** 16:00 - 20:00
+**Noaptea:** 21:00 - 02:00
 
 Prânzul redevine productiv (nu mai e cald ca vara).
 
 ## Specii de Vizat în Septembrie
 
-**Crap** 5/5
+**Crap**
 - CEL MAI BUN SEZON
 - Se îngrașă pentru iarnă
 - Mușcă tot, oricând
 - Momeală: boilies mari, nadă multă
 
-**Știucă** 5/5
+**Știucă**
 - Vârf de sezon pentru trofee
 - Atacuri brutale
 - Spinning agresiv
 - Momeli mari (18-25cm)
 
-**Șalău** 5/5
+**Șalău**
 - Bancuri mari în vânătoare
 - Dimineața și seara
 - Jigging, twistere medii
 
-**Somn** 4/5
+**Somn**
 - Ultimele festinuri
 - Nopți productive
 - Pește viu, calmar
 
-**Caras** 4/5
+**Caras**
 - Încă excelent
 - Nadă fină, viermi
 
@@ -4936,7 +4896,7 @@ Prânzul redevine productiv (nu mai e cald ca vara).
 **Adaugă în geantă:**
 - Pulovăr (serile răcoresc)
 - Lanternă (zilele se scurtează)
-- Ploșniță (pentru nopți mai reci)
+- Sac de dormit (pentru nopți mai reci)
 
 ## Calendar Solunar Septembrie - Zilnic
 
@@ -4950,13 +4910,9 @@ Calendarul oferă:
 
 ## Sfatul Lunii Septembrie
 
-**Nu pescui în weekend-urile de mijloc. Pescuiește în 5-7 și 19-21.**
+Dacă poți pescui numai duminica, 27 septembrie este singura duminică din lună cu scor maxim. Pentru o ieșire în prima jumătate a lunii, duminică, 13 septembrie, are un scor mai bun decât 6 septembrie.
 
-Diferența între un weekend oarecare și weekendul cu luna plină/nouă în septembrie poate fi diferența între 2 pești și 20 de pești.
-
-Planifică-ți timpurile libere în jurul acestor date.
-
-[Verifică calendarul solunar pentru septembrie 2026 →](/)
+[Verifică orele pentru septembrie 2026](/solunar-septembrie-2026)
         `
     },
     {
@@ -6555,136 +6511,80 @@ Alege o zi bună cu [calendarul solunar](/) și creează amintiri care durează 
         content: `
 # Calendar Solunar Iunie 2026: Ghid Lunar de Pescuit
 
-Iunie este luna de aur a pescuitului. Zilele sunt lungi, apa e caldă, peștii sunt activi — sezonul bate la ușă cu putere maximă.
+În iunie 2026, ziua cea mai lungă nu are și scorul cel mai mare. Dacă ai liber doar duminica, merită să compari 14 și 21 iunie: în prima duminică perioada majoră de zi cade în jurul prânzului, în a doua poți pescui chiar de la 06:00.
 
 ## Fazele Lunare Iunie 2026
 
-| Dată | Faza Lunară | Impact Pescuit |
-|------|-------------|---------------|
-| 31 Mai | Lună Plină | ★★★★★ Nopți luminoase și la început de iunie |
-| 8 Iunie | Ultimul Pătrar | ★★★☆☆ Dimineața devreme |
-| 15 Iunie | Lună Nouă | ★★★★★ Pescuit de zi excelent |
-| 22 Iunie | Primul Pătrar | ★★★★☆ Seara și noaptea |
-| 30 Iunie | Lună Plină | ★★★★★ Noapte caldă, pescuit nocturn de top |
+${guidePhaseTable(2026, 6)}
 
-**Bonus:** Iunie 2026 începe imediat după luna plină din 31 mai și se încheie cu luna plină din 30 iunie, deci are nopți luminoase la ambele capete.
+## Cum alegi între două duminici
 
-## Cele Mai Bune Zile
+În [calendarul pentru iunie](/solunar-iunie-2026), orele sunt calculate pentru București. Dacă poți sta la apă între 06:00 și 08:00, compară timpul care se suprapune cu o perioadă majoră:
 
-### Top 5 Zile Iunie 2026
-1. **15 Iunie** — Lună nouă + perioadă majoră dimineața → zi perfectă
-2. **1 Iunie** — A doua zi după luna plină, zi liberă (Rusalii) → pescuit nocturn de top
-3. **30 Iunie** — Lună plină, forță gravitațională mare + nopți calde
-4. **14 Iunie** — Ziua dinaintea lunii noi, tranziție excelentă
-5. **22 Iunie** — Primul pătrar, seara activă, aproape de solstițiu
+| Duminică | Perioadă majoră | Din cele două ore |
+|---|---|---|
+| 14 iunie | 11:35–13:35 | 0 minute |
+| 21 iunie | 06:00–08:00 | 120 de minute |
 
-### Weekenduri
-- **6-7 Iunie**: ★★★☆☆ Lună descrescătoare, dimineți bune
-- **13-14 Iunie**: ★★★★☆ Tranziție spre luna nouă (15 iunie)
-- **20-21 Iunie**: ★★★★★ Lună în creștere + solstițiu de vară
-- **27-28 Iunie**: ★★★★☆ Creștere lunară spre luna plină
+Pe 14 iunie, cu o zi înainte de luna nouă, ai un scor mai mare. Dacă poți muta ieșirea la 11:30–13:30, prinzi 115 minute din perioada majoră. Dacă trebuie să fii acasă la prânz, pe 21 iunie ai o fereastră mai potrivită, deși scorul zilei este mai mic.
 
-## Specii Active în Iunie
+## Scoruri de weekend în iunie
 
-### Crap ★★★★★
-- **Status**: Sezon de vârf! Pe apele naturale, pescuitul s-a redeschis pe 8 iunie
+${guideWeekendTable(2026, 6)}
+
+În ultimul weekend din iunie, cele două zile au aceeași notă. Compară vântul și accesul la mal înainte să alegi între sâmbătă și duminică. Verifică și [restricțiile de pescuit](/blog/prohibitie-pescuit-2026) pentru apa și specia vizată.
+
+## Specii active în iunie
+
+Orele de mai jos sunt sugestii pentru fiecare specie. Perioadele majore și minore se schimbă zilnic și depind de locul ales.
+
+### Crap
+- **Loc**: Marginea unui prag, aproape de o zonă de hrănire
 - **Ore optime**: 05:00-09:00 și 19:00-23:00
 - **Momeală**: Boilies, porumb, pelete
-- **Sfat**: Prima săptămână după prohibiție = crapul e flămând
+- **Sfat**: Începe cu puțină nadă și urmărește cât de des apar trăsăturile.
 
-### Caras ★★★★★
+### Caras
 - **Status**: Maxim de activitate
 - **Ore optime**: Dimineață devreme, 05:00-08:00
 - **Momeală**: Vierme, pâine, porumb
 - **Sfat**: Zonele cu stuf sunt productive
 
-### Știucă ★★★★☆
+### Știucă
 - **Status**: Activă dar selectivă (apă caldă)
 - **Ore optime**: Prima oră de lumină, ultima înainte de întuneric
 - **Momeală**: Spinnere, shad-uri, top-water dimineața
 - **Sfat**: Caută vegetația submersă
 
-### Șalău ★★★★☆
+### Șalău
 - **Status**: Activ nocturn
-- **Ore optime**: 21:00-02:00 (perioadele majore)
+- **Ore de încercat**: 21:00–02:00, unde este permis pescuitul nocturn
 - **Momeală**: Jiguri, shad-uri, twistere
-- **Sfat**: Perioadele majore nocturnul = jackpot
+- **Sfat**: Compară marginea pragului la apus cu același loc după lăsarea întunericului.
 
-### Somn ★★★★★
+### Somn
 - **Status**: Sezon de vârf!
 - **Ore optime**: Noapte, 22:00-04:00
 - **Momeală**: Vierme mare, pește viu, calamari
-- **Sfat**: Luna plină din 30 iunie = noapte de somn spectaculoasă
+- **Sfat**: Pentru o partidă care trece de miezul nopții, verifică în calendar ambele date.
 
-### Lin ★★★★★
+### Lin
 - **Status**: Cel mai activ din tot anul
 - **Ore optime**: 04:30-07:00 (numai dimineața!)
 - **Momeală**: Vierme roșu, porumb
 - **Sfat**: Bălți mici, vegetație abundentă
 
-## Solstițiul de Vară — 21 Iunie
+## Ce poți nota în jurnal
 
-Cea mai lungă zi din an:
-- **Răsărit**: ~05:30
-- **Apus**: ~21:15
-- **Ore de lumină**: ~15h 45min
-- **Impact**: Zi maximă = fereastră enormă de pescuit
-- **Recomandat**: Sesiune completă zi-noapte
+Pe 8 și 22 iunie scorul este minim. Ambele zile au însă perioade majore dimineața și seara. La București, intervalul de seară începe la 18:20 pe 8 iunie și la 18:40 pe 22 iunie.
 
-## Vremea în Iunie 2026 (General)
-
-| Parametru | Valori |
-|-----------|--------|
-| Temperatura aer | 22-32°C |
-| Temperatura apă | 20-26°C |
-| Precipitații | Ploi de vară frecvente |
-| Presiune | Variabilă (atenție la furtuni) |
-
-### Impact Meteo
-- **Înainte de furtună**: Activitate crescută — peștii mănâncă frenetic
-- **În timpul furtunii**: Nu pescui! Siguranța e prioritatea
-- **După furtună**: 1-2 ore excelente, apoi scădere
-- **Caniculă**: Pescuit doar dimineața devreme sau noaptea
-
-## Strategia Lunii
-
-### Săptămâna 1 (1-7 Iunie)
-- După luna plină din 31 mai → nopți încă luminoase, focusează pe nocturn
-- Somn și șalău preferabil
-- Sesiuni de seară 19:00 → dimineața
-- Verifică perioadele majore pe [calendarul solunar](/)
-
-### Săptămâna 2 (8-14 Iunie)
-- Tranziție spre lună nouă
-- Pescuit de zi devine mai productiv
-- Dimineți devreme pentru crap și caras
-- 8 iunie: se redeschide pescuitul pe apele naturale, crapul e flămând
-
-### Săptămâna 3 (15-21 Iunie)
-- **15 Iunie**: Lună nouă, zi de top pentru crap
-- Lună nouă pe 15 → pescuit de zi excelent
-- Solstițiu pe 21 → ziua cea mai lungă
-- Cea mai productivă săptămână din iunie
-
-### Săptămâna 4 (22-28 Iunie)
-- Luna crește → activitate serală crește
-- Sesiuni de weekend productive
-- Crapul post-prohibiție — agresiv
-- Sesiuni scurte de seară recompensante
-
-## Concluzie
-
-Iunie 2026 este luna în care totul se aliniază: vreme perfectă, zile lungi, pești activi, sezon deschis.
-
-Nu rata momentele cheie — verifică [calendarul solunar](/) zilnic și planifică-ți ieșirile pe perioadele majore.
-
-Este luna în care se fac capturile anului.
+Dacă revii pe același vad, păstrează durata partidei și montura. Notează cât timp ai pescuit, nivelul apei și numărul de trăsături, inclusiv atunci când acesta este zero. Așa poți compara ieșirile fără să atribui fazei Lunii o schimbare de loc sau de tehnică.
         `,
         date: '2026-01-13',
-        updated: '2026-11-23',
+        updated: '2026-12-22',
         author: 'Echipa CalendarSolunar.ro',
         category: 'Calendar',
-        readTime: 8,
+        readTime: 3,
         keywords: ['solunar iunie 2026', 'calendar pescuit iunie', 'pescuit iunie', 'cele mai bune zile pescuit iunie', 'faze lunare iunie 2026', 'crap dupa prohibitie', 'pescuit vara 2026', 'solstițiu pescuit', 'specii active iunie', 'ore pescuit iunie']
     },
     {
@@ -6694,113 +6594,73 @@ Este luna în care se fac capturile anului.
         content: `
 # Calendar Solunar Octombrie 2026: Toamna de Aur a Pescuitului
 
-Octombrie este luna preferată a pescarilor experimentați. Prădătorii atacă agresiv, crapul se îngrașă pentru iarnă, aerul e răcoros dar plăcut.
+Dacă poți pescui doar între 12:00 și 14:00, ce zi alegi în weekendul cu lună nouă? La București, sâmbătă și duminică au același scor solunar, dar sâmbătă ai cu 25 de minute mai mult în perioada majoră.
 
 ## Fazele Lunare Octombrie 2026
 
-| Dată | Faza Lunară | Impact Pescuit |
-|------|-------------|---------------|
-| 3 Octombrie | Ultimul Pătrar | ★★★☆☆ Dimineți reci productive |
-| 10 Octombrie | Lună Nouă | ★★★★★ Zi completă excelentă |
-| 18 Octombrie | Primul Pătrar | ★★★★☆ Seara productivă |
-| 26 Octombrie | Lună Plină | ★★★★★ Prădători activi nocturn |
+${guidePhaseTable(2026, 10)}
 
-**Bonus**: Luna nouă din 10 octombrie cade sâmbătă, iar luna plină din 26 octombrie vine imediat după weekend: două ferestre ușor de prins.
+## Două ore la prânz, pe 10 sau 11 octombrie?
 
-## Cele Mai Bune Zile
+Am comparat intervalele din [calendarul pentru octombrie](/solunar-octombrie-2026) cu un program fix de la 12:00 la 14:00, pentru București.
 
-### Top 5 Zile Octombrie 2026
-1. **26 Octombrie** — Lună plină, prădători activi noaptea
-2. **10 Octombrie** — Lună nouă într-o sâmbătă, zi perfectă pentru orice specie
-3. **25 Octombrie** — Duminica dinaintea lunii pline
-4. **9 Octombrie** — Ziua dinaintea lunii noi
-5. **18 Octombrie** — Primul pătrar, tranziție
+| Zi | Perioadă majoră | Timp în program |
+|---|---|---|
+| Sâmbătă, 10 octombrie | 11:50–13:50 | 110 minute |
+| Duminică, 11 octombrie | 12:35–14:35 | 85 de minute |
 
-### Weekenduri
-- **3-4 Octombrie**: ★★★☆☆ Ultimul pătrar, dimineți bune
-- **10-11 Octombrie**: ★★★★★ Lună nouă perfectă
-- **17-18 Octombrie**: ★★★★☆ Primul pătrar, creștere lunară
-- **24-25 Octombrie**: ★★★★★ Weekend înainte de luna plină (26 oct)
-- **31 Oct-1 Nov**: ★★★☆☆ Lună descrescătoare, ultimul pătrar pe 1 noiembrie
+Dacă duminică poți începe cu o jumătate de oră mai târziu și pleci la 14:30, suprapunerea crește la 115 minute. În acest caz, duminica îți oferă cu cinci minute mai mult decât programul inițial de sâmbătă.
 
-## Specii Active în Octombrie
+## Scoruri de weekend în octombrie
 
-### Știucă ★★★★★
+${guideWeekendTable(2026, 10)}
+
+Pe 17 și 18 octombrie, în jurul primului pătrar, ambele zile au scorul minim. Pentru o ieșire în a doua jumătate a lunii, duminică, 25 octombrie, are un scor mai mare decât sâmbătă, 24 octombrie. Luna plină urmează luni, pe 26.
+
+## Specii active în octombrie
+
+Intervalele de mai jos sunt orientative pentru fiecare specie. Ele nu înlocuiesc orele calculate pentru ziua și localitatea alese.
+
+### Știucă
 - **Status**: Cel mai bun moment din an!
 - **Comportament**: Atacuri agresive, alimentare intensă
 - **Ore optime**: 08:00-11:00 și 15:00-17:00
 - **Momeală**: Spinnere mari, shad-uri 12-15cm, jerkbait
 - **Sfat**: Recuperare lentă — știuca observă înainte de atac
 
-### Șalău ★★★★★
+### Șalău
 - **Status**: Sezon de top
 - **Comportament**: Migrează spre adâncime, grupuri mari
 - **Ore optime**: Răsărit + apus (golden hours)
 - **Momeală**: Jiguri 10-20g, shad-uri 8-12cm
 - **Sfat**: Caută praguri și structuri subacvatice
 
-### Crap ★★★★☆
+### Crap
 - **Status**: Ultimele săptămâni de alimentare intensă
 - **Comportament**: Mănâncă mult — se pregătește de iarnă
 - **Ore optime**: 10:00-15:00 (când apa se încălzește)
 - **Momeală**: Boilies proteice, viermi, porumb
 - **Sfat**: Nadire abundentă — crapul nu mai e selectiv
 
-### Somn ★★★☆☆
+### Somn
 - **Status**: Se retrage spre adâncime
 - **Comportament**: Mai puțin activ, dar muscăturile sunt mai mari
 - **Ore optime**: Noapte, 20:00-24:00
 - **Momeală**: Pește viu, bucăți mari de momeală
 - **Sfat**: Caută gropile adânci
 
-### Biban ★★★★★
+### Biban
 - **Status**: Bancuri mari, agresiv
 - **Comportament**: Vânează în grup, atacuri spectaculoase
 - **Ore optime**: 09:00-12:00 și 14:00-16:00
 - **Momeală**: Jiguri mici 3-5g, grub-uri, microjig
-- **Sfat**: Unde vezi pescăruși atacând — sunt binani dedesubt!
+- **Sfat**: Dacă vezi pești mici sărind la suprafață, încearcă o recuperare pe marginea bancului.
 
-## Vremea în Octombrie
+## Dacă ai liber doar pe 17 sau 18 octombrie
 
-| Parametru | Valori |
-|-----------|--------|
-| Temperatura aer | 8-20°C |
-| Temperatura apă | 12-18°C |
-| Precipitații | Moderate |
-| Presiune | Instabilă (fronturi frecvente) |
+Cu un program de la 17:00 la 19:00, pe 17 octombrie prinzi 85 de minute din perioada majoră de la 17:35 la 19:35. Pe 18 octombrie, intervalul începe la 18:25, așa că până la 19:00 rămân doar 35 de minute. Diferența este de 50 de minute chiar dacă scorul nu se schimbă.
 
-### Impact Meteo pe Pescuit
-- **Zile însorite**: Crap activ la prânz, prădători dimineață/seară
-- **Zile înnorate**: Prădători activi toată ziua!
-- **Ploaie măruntă**: Excelent pentru știucă
-- **Front rece**: 24h înainte = activitate maximă, apoi pauză
-- **Ceață matinală**: Semn de presiune stabilă = pescuit bun
-
-## Strategia Lunii
-
-### Săptămâna 1 (1-7 Octombrie)
-- Ultimul pătrar pe 3 → dimineți bune pentru șalău
-- Temperaturi plăcute, stil de vară încă posibil
-- Sesiuni complete dimineață-seară
-- Spinning + feeder în aceeași zi
-
-### Săptămâna 2 (8-14 Octombrie)
-- Lună nouă pe 10 → zi de pescuit perfectă
-- Focusează pe dimineți devreme
-- Știuca devine din ce în ce mai activă
-- Primele brume — verifică prognoza
-
-### Săptămâna 3 (15-21 Octombrie)
-- Primul pătrar pe 18 → seri din ce în ce mai bune
-- Maxim de activitate diurnă
-- Crap + prădători activi simultan
-- Weekendul 17-18: bun pentru sesiuni lungi
-
-### Săptămâna 4 (22-31 Octombrie)
-- Luna crește → seri din ce în ce mai productive
-- **26 Octombrie**: Lună plină — noapte de prădători
-- Ultimele zile calde posibile
-- Sesiuni prelungite weekend
+Comparația măsoară timpul, nu șansele unei capturi. Verifică ora apusului la locul ales și cât îți ia să strângi echipamentul.
 
 ## Echipament de Toamnă
 
@@ -6809,20 +6669,12 @@ Octombrie este luna preferată a pescarilor experimentați. Prădătorii atacă 
 - **Încălțăminte**: Cizme impermeabile, calde
 - **Lanternă**: Zilele sunt scurte — întunericul vine devreme
 - **Termos**: Ceai cald = moral ridicat
-
-## Concluzie
-
-Octombrie 2026 este luna în care pescuitul românesc atinge perfecțiunea.
-
-Prădători agresivi, crap flămând, vreme plăcută și o lună plină chiar după ultimul weekend al lunii.
-
-Verifică [calendarul solunar](/) și profită de fiecare zi de toamnă. Vine iarna.
         `,
         date: '2026-01-12',
-        updated: '2026-10-29',
+        updated: '2026-12-22',
         author: 'Echipa CalendarSolunar.ro',
         category: 'Calendar',
-        readTime: 8,
+        readTime: 3,
         keywords: ['solunar octombrie 2026', 'calendar pescuit octombrie', 'pescuit toamna 2026', 'stiuca octombrie', 'salau toamna', 'pescuit pradatori', 'cele mai bune zile octombrie', 'faze lunare octombrie', 'crap toamna']
     },
     {
@@ -7341,7 +7193,7 @@ Verifică [calendarul solunar](/) pentru Constanța, alege ziua perfectă, și d
         title: 'Solunar Februarie 2026 - Ore și Zile Optime Pescuit',
         excerpt: 'Februarie 2026: luna provocărilor. Pești leneși, ape reci, dar oportunități reale dacă știi când să mergi.',
         date: '2026-02-01',
-        updated: '2026-10-29',
+        updated: '2026-12-22',
         author: 'Echipa Calendar Solunar',
         category: 'Calendar',
         readTime: 6,
@@ -7361,18 +7213,13 @@ Februarie e luna în care mulți pescari stau acasă. Greșeală. Peștii nu dor
 
 ## Fazele Lunii în Februarie 2026
 
-| Fază | Data | Rating Pescuit |
-|------|------|---------------|
-| Luna Plină | 2 Februarie (Luni) | 5/5 |
-| Ultimul Pătrar | 9 Februarie | 3/5 |
-| Luna Nouă | 17 Februarie (Marți) | 5/5 |
-| Primul Pătrar | 24 Februarie | 3/5 |
+${guidePhaseTable(2026, 2)}
 
 ## Zilele de Top în Februarie 2026
 
-### Top 1: 1-3 FEBRUARIE (Weekend + Luni)
+### Top 1: 1–3 februarie, de duminică până marți
 
-**De ce:** Luna plină pe 2 februarie. Forță gravitațională maximă = pești activi.
+**De ce:** Luna plină cade luni, 2 februarie. Duminica dinainte și marțea de după au același scor maxim.
 
 **Ce merge:**
 - Știucă — spinning cu momeli lente, jerkbait
@@ -7392,9 +7239,9 @@ Februarie e luna în care mulți pescari stau acasă. Greșeală. Peștii nu dor
 
 **Sfat:** Luna nouă = pescuit nocturn excelent pentru prădători.
 
-### Top 3: 7-8 FEBRUARIE (Weekend)
+### Alternativă de weekend: 14–15 februarie
 
-**De ce:** Weekend accesibil, lună în scădere, presiune de obicei stabilă.
+Ambele zile au scor mai mare decât weekendul 7–8 februarie. Dacă nu poți ajunge pe apă în timpul săptămânii, ai două zile apropiate de luna nouă.
 
 **Ce merge:**
 - Clean de iarnă — pe albie, momeli mici
@@ -7403,46 +7250,46 @@ Februarie e luna în care mulți pescari stau acasă. Greșeală. Peștii nu dor
 
 ## Orele Optime în Februarie
 
-**Dimineața:** 8:00 - 11:00 4/5
+**Dimineața:** 8:00 - 11:00
 - Soarele încălzește apa după răsărit
 - Pești se activează lent
 - Ora de aur: 9:00-10:30
 
-**Prânz:** 11:00 - 14:00 5/5
+**Prânz:** 11:00 - 14:00
 - Cel mai cald moment al zilei
 - Perioadele majore de prânz sunt cele mai valoroase iarna
 - Peștii mănâncă când apa e la maxim
 
-**Seara:** 14:00 - 17:00 3/5
+**Seara:** 14:00 - 17:00
 - Se răcește, activitatea scade
 - Ultimele ore de lumină pot funcționa
 
-**Noaptea:** 2/5 (doar prădători)
+**Noaptea:** (doar prădători)
 - Doar lângă luna plină/nouă
 - Știucă, șalău, somn
 
 ## Specii de Vizat în Februarie
 
-**Știucă** 5/5
+**Știucă**
 - REGINA iernii
 - Momeală: shad-uri 10-15 cm, jerkbait
 - Mișcări lente, pauze lungi
 
-**Biban** 4/5
+**Biban**
 - Activ tot anul
 - Twistere mici 3-5 cm
 - Caută-l în stol
 
-**Crap** 3/5
+**Crap**
 - Selectiv dar prins-abil
 - Boilies mici (10-14mm), aromă picantă
 - Un singur crap de iarnă = trofeu
 
-**Clean** 3/5
+**Clean**
 - Pe albie și canale
 - Momeli mici, fire subțiri
 
-**Caras** 2/5
+**Caras**
 - Foarte lent
 - Viermișor roșu, fund
 - Răbdare maximă
@@ -7489,7 +7336,7 @@ Pregătește echipamentul acum și verifică [calendarul solunar](/) pentru orel
         title: 'Solunar Martie 2026 - Când Trage Peștele în Martie',
         excerpt: 'Martie 2026: trezirea apelor. Temperatura crește, peștii se activează, iar oportunitățile explodează.',
         date: '2026-02-01',
-        updated: '2026-11-23',
+        updated: '2026-12-22',
         author: 'Echipa Calendar Solunar',
         category: 'Calendar',
         readTime: 6,
@@ -7509,12 +7356,7 @@ Martie e luna tranziției. Iarna se retrage, apele se încălzesc, iar peștii s
 
 ## Fazele Lunii în Martie 2026
 
-| Fază | Data | Rating Pescuit |
-|------|------|---------------|
-| Luna Plină | 3 Martie (Marți) | 5/5 |
-| Ultimul Pătrar | 11 Martie | 3/5 |
-| Luna Nouă | 19 Martie (Joi) | 5/5 |
-| Primul Pătrar | 25 Martie | 3/5 |
+${guidePhaseTable(2026, 3)}
 
 ## Zilele de Top în Martie 2026
 
@@ -7540,9 +7382,9 @@ Martie e luna tranziției. Iarna se retrage, apele se încălzesc, iar peștii s
 
 **Sfat:** Echinocțiul marchează o schimbare în comportamentul peștilor. Combină-l cu luna nouă și ai o fereastră excepțională.
 
-### Top 3: 28-29 MARTIE (Weekend)
+### Alternativă de weekend: 21–22 martie
 
-**De ce:** Weekend, lună în creștere, temperaturi primăvăratice.
+Ambele zile au scor mai mare decât cele din weekendul 28–29 martie. Verifică la ce oră cade perioada majoră în raport cu programul tău.
 
 **Ce merge:**
 - Crap la margine — se apropie de mal pe ape calde
@@ -7551,46 +7393,46 @@ Martie e luna tranziției. Iarna se retrage, apele se încălzesc, iar peștii s
 
 ## Orele Optime în Martie
 
-**Dimineața:** 6:30 - 10:00 5/5
+**Dimineața:** 6:30 - 10:00
 - Răsăritul devreme aduce activitate
 - Ora de aur: 7:00-9:00
 - Apa se încălzește progresiv
 
-**Prânz:** 10:00 - 14:00 4/5
+**Prânz:** 10:00 - 14:00
 - Încă productiv — nu e cald
 - Perioadele majore de prânz funcționează bine
 
-**Seara:** 15:00 - 18:30 4/5
+**Seara:** 15:00 - 18:30
 - A doua fereastră bună
 - Apa e la temperatura maximă zilnică
 
-**Noaptea:** 20:00 - 01:00 3/5
+**Noaptea:** 20:00 - 01:00
 - Începe să merite
 - Mai ales în jurul lunii pline/noi
 
 ## Specii de Vizat în Martie
 
-**Știucă** 5/5
+**Știucă**
 - Ultimele săptămâni înainte de prohibiția generală din aprilie (în Delta Dunării, protejată până pe 20 martie în 2026)
 - Agresivă, se hrănește intens
 - Spinning clasic, momeli medii
 
-**Biban** 5/5
+**Biban**
 - Foarte activ
 - Stoluri mari pe canale și lacuri
 - Twistere, spinnere mici
 
-**Crap** 4/5
+**Crap**
 - Se trezește puternic
 - Boilies fructate (căpșuni, prune)
 - Method feeder excelent
 
-**Caras** 4/5
+**Caras**
 - Începe sezonul
 - Viermișor, porumb
 - Pescuit cu pluta — clasic
 
-**Plătică** 3/5
+**Plătică**
 - Se activează pe canale
 - Feedere ușoare
 
@@ -7630,7 +7472,7 @@ După 15 martie, concentrează-te pe crap și caras — ei iau locul prădători
         title: 'Solunar Aprilie 2026 - Cele Mai Bune Zile de Pescuit în Aprilie',
         excerpt: 'Solunar aprilie 2026: vezi zilele cu activitate maximă, fazele lunii, perioade majore și minore. Calendar solunar pescuit aprilie 2026 actualizat.',
         date: '2026-02-01',
-        updated: '2026-11-23',
+        updated: '2026-12-22',
         author: 'Echipa Calendar Solunar',
         category: 'Calendar',
         readTime: 6,
@@ -7650,27 +7492,22 @@ Solunar aprilie 2026 complet: calendarul pescarului pentru aprilie cu toate peri
 
 ## Fazele Lunii în Aprilie 2026
 
-| Fază | Data | Rating Pescuit |
-|------|------|---------------|
-| Luna Plină | 2 Aprilie (Joi) | 5/5 |
-| Ultimul Pătrar | 10 Aprilie | 3/5 |
-| Luna Nouă | 17 Aprilie (Vineri) | 5/5 |
-| Primul Pătrar | 24 Aprilie | 3/5 |
+${guidePhaseTable(2026, 4)}
 
 ## Zilele de Top în Aprilie 2026
 
-### Top 1: 17-19 APRILIE (Vineri-Duminică Luna Nouă)
+### 16–18 aprilie: lună nouă
 
-**De ce:** Luna nouă pe 17 aprilie, vineri, deschide weekendul. Cel mai bun interval posibil.
+**De ce:** Luna nouă cade vineri, 17 aprilie. Joi, vineri și sâmbătă au scor maxim. Verifică dacă pescuitul este permis pe apa aleasă.
 
 **Ce merge:**
 - Crap — flămând, activ toată ziua
 - Caras — mușcă nebunește
 - Plătică, lin — tot ce mișcă
 
-**Sfat:** Weekend-ul 17-19 aprilie e de marcat cu roșu. Luna nouă + weekend + temperaturi de primăvară = perfecțiune.
+**Sfat:** Dacă poți pescui numai în weekend, sâmbătă, 18 aprilie, are un punct în plus față de duminică.
 
-### Top 2: 1-3 APRILIE (Miercuri-Vineri Luna Plină)
+### 1–3 aprilie: lună plină
 
 **De ce:** Luna plină pe 2 aprilie. Efect gravitațional puternic la începutul lunii.
 
@@ -7681,64 +7518,59 @@ Solunar aprilie 2026 complet: calendarul pescarului pentru aprilie cu toate peri
 
 **Sfat:** Dacă poți lua vineri liber (3 aprilie), ai 3 zile consecutive de pescuit în luna plină.
 
-### Top 3: 25-26 APRILIE (Weekend)
+### Alternativă de weekend: 4–5 aprilie
 
-**De ce:** Weekend clasic, temperaturi ridicate, luna în creștere.
-
-**Ce merge:**
-- Crap — sesiuni de 24-48h foarte productive
-- Caras și plătică — pe orice apă
-- Lin — devine foarte activ
+Ambele zile au scor mai mare decât cele din weekendul 25–26 aprilie. Pentru orice dată aleasă, verifică separat [restricțiile de pescuit](/blog/prohibitie-pescuit-2026) și regulamentul apei.
 
 ## Orele Optime în Aprilie
 
-**Dimineața:** 5:30 - 9:00 5/5
+**Dimineața:** 5:30 - 9:00
 - Răsăritul devreme — zorii sunt magici
 - Cea mai productivă perioadă
 - Apa e calmă, peștii vin la margine
 
-**Prânz:** 10:00 - 14:00 3/5
+**Prânz:** 10:00 - 14:00
 - Activitate mai mică la soare puternic
 - Funcționează pe zile înnoarte
 
-**Seara:** 16:00 - 20:00 5/5
+**Seara:** 16:00 - 20:00
 - A doua perioadă de aur
 - Crapi la margine
 - Amurgul e spectaculos
 
-**Noaptea:** 21:00 - 02:00 4/5
+**Noaptea:** 21:00 - 02:00
 - Somn, știucă, șalău
 - Crap nocturn excelent
 - Mai ales lângă luna plină
 
 ## Specii de Vizat în Aprilie
 
-**Crap** 5/5
+**Crap**
 - LUNA crapului tradițional
 - Boilies, porumb, method feeder
 - Mușcă agresiv pre-depunere
 
-**Caras** 5/5
+**Caras**
 - Vârf de activitate
 - Viermișor, porumb, pâine
 - Perfect pentru toată familia
 
-**Lin** 4/5
+**Lin**
 - Se trezește complet
 - Zori, lângă vegetație
 - Momeli mici și fine
 
-**Plătică** 4/5
+**Plătică**
 - Foarte activă pe canale și lacuri
 - Feedere cu viermi
 - Cantitate mare posibilă
 
-**Somn** 3/5
+**Somn**
 - Începe sezonul
 - Noapte, zone adânci
 - Momeli mari, vii
 
-**Biban** 4/5
+**Biban**
 - Încă foarte activ
 - Spinning dimineața
 - Twistere și spinnere
@@ -7765,11 +7597,7 @@ Calendarul îți arată:
 
 ## Sfatul Lunii Aprilie
 
-**Weekend-ul 17-19 aprilie e cel mai bun din lună.**
-
-Luna nouă care cade vineri, chiar la începutul weekendului, e un cadou rar. Temperatura apei trece de 14°C, peștii sunt în frenesia pre-depunere, iar tu ai 3 zile la dispoziție.
-
-Planifică din timp, rezervă locul pe lac, și verifică [calendarul solunar](/) pentru orele exacte.
+**Joi, 30 aprilie, are tot scor maxim.** Ziua precedă luna plină de la 1 mai. Pentru o ieșire care trece de miezul nopții, compară [ultimele ore din aprilie](/solunar-aprilie-2026) cu [primele ore din mai](/solunar-mai-2026).
         `
     },
     {
@@ -7777,7 +7605,7 @@ Planifică din timp, rezervă locul pe lac, și verifică [calendarul solunar](/
         title: 'Solunar Iulie 2026 - Ore Optime și Zile de Pescuit',
         excerpt: 'Iulie 2026: caniculă și pești capricioși. Cum să prinzi și la 35°C dacă știi orele corecte.',
         date: '2026-02-01',
-        updated: '2026-10-29',
+        updated: '2026-12-22',
         author: 'Echipa Calendar Solunar',
         category: 'Calendar',
         readTime: 6,
@@ -7797,18 +7625,13 @@ Iulie e luna cea mai fierbinte și cea mai frustrată pentru pescari. Apa caldă
 
 ## Fazele Lunii în Iulie 2026
 
-| Fază | Data | Rating Pescuit |
-|------|------|---------------|
-| Ultimul Pătrar | 7 Iulie | 3/5 |
-| Luna Nouă | 14 Iulie (Marți) | 5/5 |
-| Primul Pătrar | 21 Iulie | 3/5 |
-| Luna Plină | 29 Iulie (Miercuri) | 5/5 |
+${guidePhaseTable(2026, 7)}
 
 **Bonus:** Iulie 2026 începe imediat după luna plină din 30 iunie, deci primele nopți ale lunii sunt încă luminoase.
 
 ## Zilele de Top în Iulie 2026
 
-### Top 1: 29-30 IULIE (Miercuri-Joi Luna Plină)
+### Top 1: 28–30 iulie, de marți până joi
 
 **De ce:** Luna plină pe 29 iulie. Forță gravitațională mare + nopți calde = condiții de vis.
 
@@ -7821,7 +7644,7 @@ Iulie e luna cea mai fierbinte și cea mai frustrată pentru pescari. Apa caldă
 
 ### Top 2: 13-15 IULIE (Luni-Miercuri Luna Nouă)
 
-**De ce:** Luna nouă = nopți complet întunecate. Somnul și crapul sunt hipercactivi.
+**De ce:** Luna nouă cade marți, 14 iulie. Dacă preferi o ieșire cu mai puțină lumină pe apă, compară aceste nopți cu cele din jurul lunii pline.
 
 **Ce merge:**
 - Somn — cea mai bună fereastră din lună
@@ -7830,9 +7653,9 @@ Iulie e luna cea mai fierbinte și cea mai frustrată pentru pescari. Apa caldă
 
 **Sfat:** Întunericul total e avantajul tău. Folosește avertizoare electronice.
 
-### Top 3: 4-5 IULIE (Weekend)
+### Alternativă de weekend: 11–12 iulie
 
-**De ce:** La câteva zile după luna plină din 30 iunie, activitatea nocturnă e încă bună.
+Sâmbăta și duminica dinaintea lunii noi au același scor, mai ridicat decât în weekendul 4–5 iulie.
 
 **Ce merge:**
 - Crap de noapte
@@ -7841,44 +7664,44 @@ Iulie e luna cea mai fierbinte și cea mai frustrată pentru pescari. Apa caldă
 
 ## Orele Optime în Iulie
 
-**Dimineața:** 4:30 - 7:30 5/5
+**Dimineața:** 4:30 - 7:30
 - CEA MAI importantă fereastră
 - Răsăritul devreme = activitate maximă
 - După 8:00 căldura oprește totul
 
-**Prânz:** 10:00 - 16:00 1/5
+**Prânz:** 10:00 - 16:00
 - Evită complet
 - Pești inactivi, soare periculos
 - Stai la umbră, odihnește-te
 
-**Seara:** 19:00 - 22:00 5/5
+**Seara:** 19:00 - 22:00
 - A doua fereastră de aur
 - Apusul tardiv, răcorire lentă
 - Crapul vine la margine
 
-**Noaptea:** 22:00 - 04:00 5/5
+**Noaptea:** 22:00 - 04:00
 - LUNA somnului
 - Crap nocturn excepțional
 - Cea mai productivă perioadă în iulie
 
 ## Specii de Vizat în Iulie
 
-**Somn** 5/5
+**Somn**
 - LUNA somnului
 - Noapte, momeală vie (peștișor, rac)
 - Zone adânci lângă mal
 
-**Crap** 4/5 (doar noaptea)
+**Crap** (doar noaptea)
 - Sesiuni nocturne obligatorii
 - Boilies fructate (căpșuni, ananas)
 - Evită ziua complet
 
-**Caras** 3/5 (doar zori)
+**Caras** (doar zori)
 - Primele 2 ore de dimineață
 - Viermișor, porumb
 - După 8:00 dispare
 
-**Șalău** 4/5 (nocturn)
+**Șalău** (nocturn)
 - Twistere fluorescente
 - Zone de curent
 - Noapte exclusiv
@@ -7920,7 +7743,7 @@ Luna plină din 29 iulie, cu nopți calde = cea mai bună fereastră nocturnă a
         title: 'Solunar August 2026 - Zile și Ore Optime Pescuit',
         excerpt: 'August 2026: ultimele nopți calde, primele semne de toamnă. Cum să profiți de tranziție.',
         date: '2026-02-01',
-        updated: '2026-10-29',
+        updated: '2026-12-22',
         author: 'Echipa Calendar Solunar',
         category: 'Calendar',
         readTime: 6,
@@ -7940,18 +7763,13 @@ August e luna tranziției inverse. Căldura încă domină dar nopțile se lunge
 
 ## Fazele Lunii în August 2026
 
-| Fază | Data | Rating Pescuit |
-|------|------|---------------|
-| Ultimul Pătrar | 6 August | 3/5 |
-| Luna Nouă | 12 August (Miercuri) | 5/5 |
-| Primul Pătrar | 20 August | 3/5 |
-| Luna Plină | 28 August (Vineri) | 5/5 |
+${guidePhaseTable(2026, 8)}
 
 ## Zilele de Top în August 2026
 
-### Top 1: 28-30 AUGUST (Vineri-Duminică Luna Plină)
+### Top 1: 27–29 august, de joi până sâmbătă
 
-**De ce:** Luna plină pe vineri = weekend complet de pescuit. Plus temperaturi care încep să scadă.
+**De ce:** Luna plină cade vineri, 28 august. Joi și sâmbătă au același scor ca vineri, iar duminică nota scade cu un punct.
 
 **Ce merge:**
 - Crap — redevine activ și ziua
@@ -7971,9 +7789,9 @@ August e luna tranziției inverse. Căldura încă domină dar nopțile se lunge
 
 **Sfat:** Combină cu o zi de concediu pentru sesiune prelungită.
 
-### Top 3: 22-23 AUGUST (Weekend)
+### Alternative de weekend: 9 sau 15 august
 
-**De ce:** Weekend, temperatura scade ușor, activitate în creștere.
+Duminică, 9 august, și sâmbătă, 15 august, au același scor. Ambele sunt mai aproape de luna nouă decât zilele din weekendul 22–23 august, care au note mai mici.
 
 **Ce merge:**
 - Crap — sesiuni de 24h
@@ -7982,47 +7800,47 @@ August e luna tranziției inverse. Căldura încă domină dar nopțile se lunge
 
 ## Orele Optime în August
 
-**Dimineața:** 5:00 - 8:00 5/5
+**Dimineața:** 5:00 - 8:00
 - Cea mai productivă fereastră
 - Răcoarea dimineții activează peștii
 - Ora de aur: 5:30-7:00
 
-**Prânz:** 10:00 - 16:00 2/5 (prima jumătate), 3/5 (a doua)
+**Prânz:** 10:00 - 16:00
 - Prima jumătate a lunii: evită
 - A doua jumătate: merge pe zile răcoroase
 
-**Seara:** 18:00 - 21:00 5/5
+**Seara:** 18:00 - 21:00
 - Excelent tot august
 - Crapi la margine
 - Apusul mai devreme = activitate mai devreme
 
-**Noaptea:** 21:00 - 04:00 4/5
+**Noaptea:** 21:00 - 04:00
 - Somn, crap, șalău
 - Mai ales în jurul lunii pline/noi
 
 ## Specii de Vizat în August
 
-**Crap** 4/5
+**Crap**
 - Redevine consistent spre final de lună
 - Noapte + zori
 - Boilies, porumb, method feeder
 
-**Somn** 5/5
+**Somn**
 - Încă în sezon
 - Ultimele sesiuni mari înainte de răcire
 - Noapte, momeală vie
 
-**Caras** 3/5
+**Caras**
 - Revine în a doua jumătate
 - Zori și seara
 - Viermișor, porumb
 
-**Știucă** 3/5
+**Știucă**
 - Se trezește spre final
 - Spinning dimineața devreme
 - Momeli medii, mișcare lentă
 
-**Biban** 4/5
+**Biban**
 - Activ tot luna
 - Spinning clasic
 - Dimineață și seara
@@ -8044,9 +7862,7 @@ Pentru perioade majore și minore exacte, verifică zilnic pe [Calendar Solunar]
 
 ## Sfatul Lunii August
 
-**Weekend-ul 28-30 august e momentul.**
-
-Luna plină pe vineri, temperaturi în scădere, pești care simt toamna. E cea mai bună combinație din august.
+**Sâmbătă, 29 august, are cel mai mare scor dintre sâmbetele lunii.** Dacă poți pescui doar duminica, 9 și 30 august au același scor. Compară orele perioadelor majore înainte să alegi.
 
 Planifică o sesiune de 48h și pregătește echipament pentru crap + somn.
 
@@ -8058,7 +7874,7 @@ Planifică o sesiune de 48h și pregătește echipament pentru crap + somn.
         title: 'Solunar Noiembrie 2026 - Ore și Zile Optime Pescuit',
         excerpt: 'Noiembrie 2026: ultimele șanse înainte de iarnă. Peștii se hrănesc agresiv — profită.',
         date: '2026-02-01',
-        updated: '2026-11-23',
+        updated: '2026-12-22',
         author: 'Echipa Calendar Solunar',
         category: 'Calendar',
         readTime: 6,
@@ -8078,12 +7894,7 @@ Noiembrie e ultima mare fereastră de pescuit înainte de iarnă. Peștii știu 
 
 ## Fazele Lunii în Noiembrie 2026
 
-| Fază | Data | Rating Pescuit |
-|------|------|---------------|
-| Ultimul Pătrar | 1 Noiembrie | 3/5 |
-| Luna Nouă | 9 Noiembrie (Luni) | 5/5 |
-| Primul Pătrar | 17 Noiembrie | 3/5 |
-| Luna Plină | 24 Noiembrie (Marți) | 5/5 |
+${guidePhaseTable(2026, 11)}
 
 ## Zilele de Top în Noiembrie 2026
 
@@ -8100,18 +7911,16 @@ Noiembrie e ultima mare fereastră de pescuit înainte de iarnă. Peștii știu 
 
 ### Top 2: 23-25 NOIEMBRIE (Luni-Miercuri Luna Plină)
 
-**De ce:** Luna plină pe 24 — ultima lună plină bună pentru pescuit în 2026.
+**De ce:** Luna plină de marți, 24 noiembrie, este încadrată de două zile cu același scor maxim.
 
 **Ce merge:**
 - Crap — ultimele sesiuni mari din an
 - Știucă — luna luminează, prădătorul vânează
 - Biban — jigging vertical
 
-**Sfat:** Dacă poți lua o zi liberă, 24 noiembrie (marți) e ziua. Ultimul mare pescuit al anului.
+### Alternativă de weekend: 21–22 noiembrie
 
-### Top 3: 14-15 NOIEMBRIE (Weekend)
-
-**De ce:** Weekend accesibil, lună în creștere, condiții stabile de obicei.
+Ambele zile au un scor mai mare decât în weekendul 14–15 noiembrie. Dacă nu poți pescui luni sau marți, verifică intervalul major de duminică.
 
 **Ce merge:**
 - Crap de fund
@@ -8120,43 +7929,43 @@ Noiembrie e ultima mare fereastră de pescuit înainte de iarnă. Peștii știu 
 
 ## Orele Optime în Noiembrie
 
-**Dimineața:** 8:00 - 11:00 4/5
+**Dimineața:** 8:00 - 11:00
 - Soarele încălzește lent apa
 - Activitate după ce se luminează bine
 
-**Prânz:** 11:00 - 14:00 5/5
+**Prânz:** 11:00 - 14:00
 - CEA MAI BUNĂ perioadă
 - Maxim de temperatură zilnică
 - Perioadele majore de prânz = aur
 
-**Seara:** 14:00 - 16:30 3/5
+**Seara:** 14:00 - 16:30
 - Se răcește rapid
 - Ultimele șanse înainte de întuneric
 - Apus devreme
 
-**Noaptea:** 2/5
+**Noaptea:**
 - Doar pentru dedicați
 - Știucă și somn ocazional
 - Echipament de frig obligatoriu
 
 ## Specii de Vizat în Noiembrie
 
-**Crap** 5/5
+**Crap**
 - ULTIMELE sesiuni mari
 - Boilies picante (scorțișoară, piper)
 - Mânâncă agresiv pentru iarnă
 
-**Știucă** 5/5
+**Știucă**
 - Agresivă, se hrănește pentru iarnă
 - Spinning cu shad-uri mari
 - Jerkbait în mișcări lente
 
-**Biban** 4/5
+**Biban**
 - Foarte activ în stoluri
 - Twistere, spinnere
 - Canale și lacuri
 
-**Clean** 3/5
+**Clean**
 - Pe albie
 - Momeli mici
 - Fire subțiri
@@ -8178,9 +7987,9 @@ Pentru perioade majore și minore exacte, verifică zilnic pe [Calendar Solunar]
 
 **Nu rata luna nouă de pe 9 noiembrie.**
 
-E ultima fereastră mare de pescuit din 2026 unde poți prinde crap mare consistent. Temperaturile sunt perfecte, peștii mănâncă tot, și ai lacul doar pentru tine.
+În jurul lunii noi, scorul maxim începe duminică, 8 noiembrie. Dacă nu poți ieși atunci, compară și zilele din jurul lunii pline din 24 noiembrie.
 
-[Verifică calendarul solunar pentru noiembrie 2026 →](/)
+[Verifică orele pentru noiembrie 2026](/solunar-noiembrie-2026)
         `
     },
     {

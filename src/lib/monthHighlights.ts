@@ -4,7 +4,7 @@
  * calendaristice din Romania, din aceleasi functii ca tabelul zilnic.
  */
 
-import { moonPhasesBetween } from './moonPhases';
+import { moonPhasesBetween, type PhaseEvent } from './moonPhases';
 import { calculateOverallRating } from './solunar';
 import { MONTHS_RO, addDays, datePartsInRomania, daysInMonth, formatClock, middayOf, startOfDayInRomania, weekdayRo } from './sunTimes';
 
@@ -23,6 +23,8 @@ export interface MonthHighlights {
     excellentDays: number[];
     /** Zilele lunii cu rating 4/5. */
     veryGoodDays: number[];
+    /** Toate fazele principale, inclusiv patrarele, in ordine cronologica. */
+    phaseEvents: PhaseEvent[];
     /** Luna noua si luna plina, in ordinea din luna. O faza care nu cade in luna (posibil in februarie) lipseste. */
     moonPhases: MonthMoonPhase[];
 }
@@ -52,7 +54,7 @@ export function getMonthHighlights(year: number, monthIndex: number): MonthHighl
         .filter((row) => row.dates.length > 0)
         .sort((a, b) => a.dates[0].getTime() - b.dates[0].getTime());
 
-    return { excellentDays, veryGoodDays, moonPhases };
+    return { excellentDays, veryGoodDays, moonPhases, phaseEvents: events };
 }
 
 /** „a, b și c” */
