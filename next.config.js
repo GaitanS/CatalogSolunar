@@ -142,12 +142,17 @@ const nextConfig = {
                 ],
             },
             {
-                // Cache all HTML pages - public so CDN/Googlebot can cache
+                // Public pages, excluding the live calendars overridden below.
                 source: '/:path*',
                 headers: [
                     { key: 'Cache-Control', value: 'public, s-maxage=3600, stale-while-revalidate=86400' },
                 ],
             },
+            // The live planner includes a timestamp and location in the request.
+            ...['/', '/azi', '/prognoza'].map(source => ({
+                source,
+                headers: [{ key: 'Cache-Control', value: 'private, no-store' }],
+            })),
             {
                 // Cache static assets for 1 year
                 source: '/(.*)\\.(ico|png|jpg|jpeg|gif|webp|svg|woff|woff2|ttf|eot)',

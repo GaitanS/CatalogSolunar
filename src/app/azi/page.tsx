@@ -1,3 +1,4 @@
+import ContentAd from '@/components/ContentAd';
 import { getSolunarData, getMoonPhaseName, formatTime, getActiveFish, getMoonage } from '@/lib/solunar';
 import { getWeatherData } from '@/lib/weather';
 import { getFishingAdvice } from '@/lib/advice';
@@ -6,18 +7,18 @@ import ActivityNowCard from '@/components/ActivityNowCard';
 import PeriodsTimeline from '@/components/PeriodsTimeline';
 import BiteScoreChart from '@/components/BiteScoreChart';
 import CityPickerPill from '@/components/CityPickerPill';
-import { getPressureHistory } from '@/lib/pressure';
-import Link from 'next/link';
+import { calendarLocation } from '@/lib/calendarLocation';
+import { middayOf, todayInRomania } from '@/lib/sunTimes';
+import ConditionsCard from '@/components/ConditionsCard';
+import FAQSection from '@/components/FAQSection';
 import Breadcrumbs from '@/components/Breadcrumbs';
-import AdUnit from '@/components/AdUnit';
-import LazyAdUnit from '@/components/LazyAdUnit';
 import JsonLd from '@/components/JsonLd';
 import type { Metadata } from 'next';
 
 const RATING_WORDS = ['', 'Slabă', 'Moderată', 'Bună', 'Foarte Bună', 'Excelentă'];
 
 export async function generateMetadata(): Promise<Metadata> {
-    const today = new Date();
+    const today = middayOf(todayInRomania());
     const dayNum = today.getDate();
     const monthName = today.toLocaleDateString('ro-RO', { month: 'long' });
     const monthCap = monthName.charAt(0).toUpperCase() + monthName.slice(1);
@@ -33,9 +34,9 @@ export async function generateMetadata(): Promise<Metadata> {
     return {
         // Absolute title bypasses the global template so it stays under ~60 chars.
         title: {
-            absolute: `Solunar Azi ${dayNum} ${monthCap} ⭐ Activitate ${ratingWord} - Ore Pescuit`,
+            absolute: `Solunar Azi ${dayNum} ${monthCap} - Activitate ${ratingWord} - Ore Pescuit`,
         },
-        description: `Solunar azi ${dayNum} ${monthName} ${year}: activitate ${ratingWord.toLowerCase()}${majorStr ? `, perioadă majoră ${majorStr}` : ''}, ${moonName.toLowerCase()}. Ore exacte de pescuit, perioade minore, vreme și specii active.`,
+        description: `Solunar azi ${dayNum} ${monthName} ${year}: activitate ${ratingWord.toLowerCase()}${majorStr ? `, perioadă majoră ${majorStr}` : ''}, ${moonName.toLowerCase()}. Ore orientative de pescuit, perioade minore, vreme și specii active.`,
         keywords: [
             'solunar azi', 'calendar solunar azi', 'activitate pesti azi',
             'cand trage pestele azi', 'pescuit azi', 'faza lunii azi',
@@ -58,17 +59,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function AziPage({ searchParams }: { searchParams: Promise<{ lat?: string; lng?: string; loc?: string }> }) {
     const params = await searchParams;
-    const today = new Date();
-    const lat = params.lat ? parseFloat(params.lat) : 44.4268;
-    const lng = params.lng ? parseFloat(params.lng) : 26.1025;
-    const locationName = params.loc || 'București';
-
+    const now = new Date();
+    const today = middayOf(todayInRomania(now));
+    const { lat, lng, locationName, locationQuery } = calendarLocation(params);
     const data = getSolunarData(today, lat, lng);
-    const [weather, pressure] = await Promise.all([
-        getWeatherData(lat, lng),
-        getPressureHistory(lat, lng),
-    ]);
-    const advice = getFishingAdvice(weather, data);
+    const weather = await getWeatherData(lat, lng, now);
+    const advice = getFishingAdvice(data);
     const activeFish = getActiveFish(today, data.moonPhase);
     const phaseNameRaw = getMoonPhaseName(data.moonPhase);
     const phaseName = phaseNameRaw.startsWith('În') ? `Lună ${phaseNameRaw.toLowerCase()}` : phaseNameRaw;
@@ -83,7 +79,6 @@ export default async function AziPage({ searchParams }: { searchParams: Promise<
 
     const ratingLabels = ['', 'Slabă', 'Moderată', 'Bună', 'Foarte Bună', 'Excelentă'];
 
-    // Structured data: WebPage (dynamic for today) + FAQPage (matches the visible FAQ) + Breadcrumb.
     const aziSchema = {
         "@context": "https://schema.org",
         "@graph": [
@@ -92,10 +87,9 @@ export default async function AziPage({ searchParams }: { searchParams: Promise<
                 "@id": "https://calendarsolunar.ro/azi#webpage",
                 "url": "https://calendarsolunar.ro/azi",
                 "name": `Solunar Azi ${capitalizedDate} - Ore Pescuit și Faza Lunii`,
-                "description": `Solunar azi ${capitalizedDate}: activitate ${(ratingLabels[data.overallRating] || 'bună').toLowerCase()}, perioade majore și minore pe ore exacte, faza lunii și specii active.`,
+                "description": `Solunar azi ${capitalizedDate}: activitate ${(ratingLabels[data.overallRating] || 'bună').toLowerCase()}, perioade majore și minore pe ore, faza lunii și specii active.`,
                 "inLanguage": "ro",
                 "isPartOf": { "@id": "https://calendarsolunar.ro/#website" },
-                "datePublished": today.toISOString().slice(0, 10),
                 "dateModified": today.toISOString().slice(0, 10),
             },
             {
@@ -105,31 +99,6 @@ export default async function AziPage({ searchParams }: { searchParams: Promise<
                     { "@type": "ListItem", "position": 2, "name": "Solunar Azi", "item": "https://calendarsolunar.ro/azi" }
                 ]
             },
-            {
-                "@type": "FAQPage",
-                "mainEntity": [
-                    {
-                        "@type": "Question",
-                        "name": "Când mușcă peștele cel mai bine azi?",
-                        "acceptedAnswer": { "@type": "Answer", "text": "Peștele mușcă cel mai bine în perioadele majore solunar (durată ~2 ore) afișate pe pagină. Acestea coincid cu tranzitul lunar și oferă cea mai intensă activitate. Perioadele minore (~1 oră) sunt de asemenea productive." }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "Cât de precis este calendarul solunar?",
-                        "acceptedAnswer": { "@type": "Answer", "text": "Teoria solunar are o rată de succes de aproximativ 60-70% conform studiilor. Precizia crește când perioadele solunar coincid cu condiții meteo favorabile: presiune atmosferică stabilă (1013-1025 hPa), vânt slab și temperatură optimă a apei." }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "Ce fază a lunii este azi și cum afectează pescuitul?",
-                        "acceptedAnswer": { "@type": "Answer", "text": `Azi luna este ${getMoonPhaseName(data.moonPhase).toLowerCase()} (${data.moonIllumination}% iluminare). Luna plină și luna nouă oferă activitate maximă (rating 4-5), pătrarii oferă activitate moderată (rating 3).` }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "Cum aleg locul de pescuit în funcție de solunar?",
-                        "acceptedAnswer": { "@type": "Answer", "text": "Datele solunar variază în funcție de locație deoarece tranzitul lunar diferă. Folosește calendarul solunar cu selectare de locație pentru date calculate pe coordonatele exacte ale zonei tale." }
-                    }
-                ]
-            }
         ]
     };
 
@@ -150,7 +119,7 @@ export default async function AziPage({ searchParams }: { searchParams: Promise<
                             </h1>
                             <p className="text-slate-400 text-sm md:text-base mb-2">{capitalizedDate} &bull; {locationName}</p>
                             <p className="text-slate-300 text-sm md:text-lg max-w-2xl">
-                                Verifică activitatea peștilor pentru ziua de azi. Date calculate cu algoritmi astronomici preciși.
+                                    Orele sunt afișate în fusul orar al României. Scorul este o estimare astronomică.
                             </p>
                         </div>
                         <div className="w-fit">
@@ -166,26 +135,24 @@ export default async function AziPage({ searchParams }: { searchParams: Promise<
                     </div>
                     <div className="lg:col-span-7 flex flex-col gap-4">
                         <ActivityNowCard day={data} isToday />
-                        <BiteScoreChart day={data} pressureTrend6h={pressure.trend6h} isToday />
+                        <BiteScoreChart day={data} isToday />
                     </div>
                 </div>
 
-                {/* Ad: top in-content (eager, below the rating hero) */}
-                <AdUnit slotId="2812628769" format="horizontal" className="mb-8" />
-
                 {/* Perioade solunare — axa 24h + lista (design Solunar Mobile) */}
                 <div className="mb-8">
-                    <h2 className="text-xl font-display font-bold text-white mb-4">Perioade Solunare Azi — Ore Exacte</h2>
+                    <h2 className="text-xl font-display font-bold text-white mb-4">Perioade solunare astăzi</h2>
                     <PeriodsTimeline day={data} isToday />
                 </div>
 
-                {/* Ad: mid-content rectangle (lazy) */}
-                <LazyAdUnit slotId="6301173988" format="rectangle" className="mb-8" />
+                <div className="mb-8">
+                    <ConditionsCard weather={weather} />
+                </div>
 
                 {/* Sun/Moon Times */}
                 <h2 className="text-xl font-display font-bold text-white mb-2">Răsărit și Apus Soare Azi</h2>
                 <p className="text-slate-400 text-sm mb-4 max-w-2xl">
-                    Azi, {capitalizedDate}, în {locationName}: răsăritul soarelui la <strong className="text-amber-300">{formatTime(data.sunrise)}</strong> și apusul la <strong className="text-amber-300">{formatTime(data.sunset)}</strong>. Răsăritul și apusul lunii completează ferestrele solunare — când o perioadă majoră coincide cu răsăritul sau apusul soarelui, activitatea peștilor este maximă.
+                        Astăzi în {locationName} sunt {Math.floor((+data.sunset - +data.sunrise) / 3600000)} ore și {Math.floor((+data.sunset - +data.sunrise) / 60000) % 60} minute între răsărit și apus.
                 </p>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
                     <div className="card-glass p-4 text-center">
@@ -228,26 +195,9 @@ export default async function AziPage({ searchParams }: { searchParams: Promise<
                     </div>
                 </div>
 
-                {/* SEO Content Section */}
-                <div className="card-panel p-6 md:p-8 mb-8">
-                    <h2 className="text-2xl font-display font-bold text-white mb-4">Ce este Calendarul Solunar?</h2>
-                    <div className="prose prose-invert prose-sm max-w-none text-slate-300 space-y-4">
-                        <p>
-                            Calendarul solunar este un instrument esențial pentru pescari care doresc să știe <strong className="text-white">când trage peștele</strong>.
-                            Bazat pe teoria solunar dezvoltată de John Alden Knight în 1926, calendarul calculează perioadele de activitate maximă
-                            a peștilor în funcție de poziția lunii și a soarelui.
-                        </p>
-                        <p>
-                            <strong className="text-white">Perioadele majore</strong> (aproximativ 2 ore) coincid cu tranzitul lunar superior și inferior
-                            &mdash; momentele când luna se află direct deasupra sau dedesubt. <strong className="text-white">Perioadele minore</strong> (aproximativ 1 oră)
-                            coincid cu răsăritul și apusul lunii.
-                        </p>
-                        <p>
-                            Factori care influențează activitatea peștilor: faza lunii (luna plină și luna nouă = activitate maximă),
-                            presiunea atmosferică (stabilă sau în ușoară scădere = ideal), temperatura apei, și condițiile meteo generale.
-                        </p>
-                    </div>
-                </div>
+                <a className="mb-8 inline-block font-semibold text-moon" href={locationQuery ? `/prognoza?${locationQuery}` : '/prognoza'}>
+                    Compară orele libere în următoarele 14 zile
+                </a>
 
                 {/* Specii Populare */}
                 <div className="card-panel p-6 md:p-8 mb-8">
@@ -264,59 +214,36 @@ export default async function AziPage({ searchParams }: { searchParams: Promise<
                             { name: 'Biban', slug: 'pescuit-biban' },
                             { name: 'Plătică', slug: 'pescuit-platica' },
                         ].map(fish => (
-                            <Link key={fish.slug} href={`/${fish.slug}`} className="p-3 bg-white/[0.045] hover:bg-white/[0.075] border border-white/10 rounded-xl transition-colors text-center">
+                            <a key={fish.slug} href={`/${fish.slug}`} className="p-3 bg-white/[0.045] hover:bg-white/[0.075] border border-white/10 rounded-xl transition-colors text-center">
                                 <p className="text-white font-bold text-sm">{fish.name}</p>
-                            </Link>
+                            </a>
                         ))}
                     </div>
                 </div>
 
-                {/* FAQ Solunar Azi */}
-                <div className="card-panel p-6 md:p-8 mb-8">
-                    <h2 className="text-xl font-display font-bold text-white mb-4">Întrebări Frecvente — Solunar Azi</h2>
-                    <div className="space-y-4">
-                        <div className="border-b border-white/10 pb-4">
-                            <h3 className="text-base font-bold text-amber-400 mb-2">Când mușcă peștele cel mai bine azi?</h3>
-                            <p className="text-slate-300 text-sm">Peștele mușcă cel mai bine în perioadele majore solunar (durată ~2 ore) afișate mai sus. Acestea coincid cu tranzitul lunar și oferă cea mai intensă activitate. Perioadele minore (~1 oră) sunt de asemenea productive.</p>
-                        </div>
-                        <div className="border-b border-white/10 pb-4">
-                            <h3 className="text-base font-bold text-amber-400 mb-2">Cât de precis este calendarul solunar?</h3>
-                            <p className="text-slate-300 text-sm">Teoria solunar are o rată de succes de aproximativ 60-70% conform studiilor. Precizia crește semnificativ când perioadele solunar coincid cu condiții meteo favorabile: presiune atmosferică stabilă (1013-1025 hPa), vânt slab și temperatură optimă a apei.</p>
-                        </div>
-                        <div className="border-b border-white/10 pb-4">
-                            <h3 className="text-base font-bold text-amber-400 mb-2">Ce fază a lunii este azi și cum afectează pescuitul?</h3>
-                            <p className="text-slate-300 text-sm">Faza lunii de azi este afișată în secțiunea de rating de mai sus. Luna plină și luna nouă oferă activitate maximă (rating 4-5), în timp ce pătrarii oferă activitate moderată (rating 3). Consultă <Link href="/lunar" className="text-moon hover:underline">calendarul lunar complet</Link> pentru prognoză pe toată luna.</p>
-                        </div>
-                        <div className="pb-2">
-                            <h3 className="text-base font-bold text-amber-400 mb-2">Cum aleg locul de pescuit în funcție de solunar?</h3>
-                            <p className="text-slate-300 text-sm">Datele solunar variază în funcție de locație deoarece tranzitul lunar diferă. Folosește <Link href="/" className="text-moon hover:underline">calendarul solunar</Link> cu selectare de locație pentru date calculate pe coordonatele exacte ale zonei tale, sau explorează <Link href="/locuri-pescuit" className="text-moon hover:underline">locuri de pescuit din România</Link>.</p>
-                        </div>
-                    </div>
-                </div>
-
-                {/* Ad: end-of-page (lazy) */}
-                <LazyAdUnit slotId="1044977874" format="auto" className="mb-8" />
+                {!params.lat && !params.lng && !params.loc && <ContentAd />}
+                <FAQSection />
 
                 {/* Internal Links */}
                 <div className="card-panel p-6 md:p-8">
                     <h2 className="text-xl font-display font-bold text-white mb-4">Explorează Mai Multe</h2>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                        <Link href="/" className="p-4 bg-white/5 hover:bg-white/10 rounded-xl text-center transition-colors">
+                        <a href="/" className="p-4 bg-white/5 hover:bg-white/10 rounded-xl text-center transition-colors">
                             <p className="text-white font-bold text-sm">Calendar Complet</p>
                             <p className="text-slate-400 text-xs mt-1">Prognoză 14 zile</p>
-                        </Link>
-                        <Link href="/lunar" className="p-4 bg-white/5 hover:bg-white/10 rounded-xl text-center transition-colors">
+                        </a>
+                        <a href="/lunar" className="p-4 bg-white/5 hover:bg-white/10 rounded-xl text-center transition-colors">
                             <p className="text-white font-bold text-sm">Faze Lunare</p>
-                            <p className="text-slate-400 text-xs mt-1">Calendar lunar 2026</p>
-                        </Link>
-                        <Link href="/blog" className="p-4 bg-white/5 hover:bg-white/10 rounded-xl text-center transition-colors">
+                            <p className="text-slate-400 text-xs mt-1">Calendar lunar</p>
+                        </a>
+                        <a href="/blog" className="p-4 bg-white/5 hover:bg-white/10 rounded-xl text-center transition-colors">
                             <p className="text-white font-bold text-sm">Ghiduri Pescuit</p>
                             <p className="text-slate-400 text-xs mt-1">Articole și sfaturi</p>
-                        </Link>
-                        <Link href="/blog/ce-este-calendarul-solunar" className="p-4 bg-white/5 hover:bg-white/10 rounded-xl text-center transition-colors">
+                        </a>
+                        <a href="/blog/ce-este-calendarul-solunar" className="p-4 bg-white/5 hover:bg-white/10 rounded-xl text-center transition-colors">
                             <p className="text-white font-bold text-sm">Cum Funcționează?</p>
                             <p className="text-slate-400 text-xs mt-1">Teoria solunar</p>
-                        </Link>
+                        </a>
                     </div>
                 </div>
 

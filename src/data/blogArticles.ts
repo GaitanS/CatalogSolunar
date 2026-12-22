@@ -10,75 +10,56 @@ export interface BlogArticle {
     category: string;
     readTime: number;
     keywords: string[];
+    reviewedForAds?: boolean;
 }
 
 export const blogArticles: BlogArticle[] = [
     {
         slug: 'ce-este-calendarul-solunar',
-        title: 'Ce este Calendarul Solunar și De Ce Funcționează',
-        excerpt: 'Nu-i vrăjeală. Teoria solunar explică de ce peștii mușcă mai bine la anumite ore. Iată știința din spate.',
+        title: 'Ce este calendarul solunar și cum alegi o partidă de două ore',
+        excerpt: 'Un exemplu de planificare cu ore de plecare, răsărit și timp efectiv pe apă. Cum citești un scor de 4/5 și ce poți verifica în propriul jurnal.',
+        updated: '2026-12-21',
+        reviewedForAds: true,
         date: '2026-01-07',
         author: 'Echipa Calendar Solunar',
         category: 'Ghiduri',
-        readTime: 6,
+        readTime: 3,
         keywords: ['calendar solunar', 'teoria solunar', 'pescuit luna', 'perioade majore minore'],
         content: `
-John Alden Knight a stat 6 ani să documenteze când mușcă peștii. În 1926 a publicat teoria solunar. 100 de ani mai târziu, pescarii încă o folosesc.
+Un solunar pune pe aceeași axă câteva repere astronomice și orele unei zile. Îl poți folosi ca să compari două ieșiri înainte să alegi când pleci de acasă. Orarul nu se bazează pe observații despre peștii din lacul ales.
 
-De ce? Pentru că funcționează.
+## Ce este o perioadă majoră?
 
-## Principiul de Bază
+Urmărim poziția Lunii pentru coordonatele selectate. Calendarul trasează o fereastră de aproximativ două ore în jurul punctului înalt al traiectoriei ei și o a doua în jurul tranzitului inferior estimat. Aceste intervale se numesc majore. O perioadă minoră durează aproximativ o oră, centrată pe răsăritul sau apusul Lunii.
 
-Luna trage de toate lichidele de pe Pământ. Mareele sunt efectul vizibil. Dar forța afectează și lacurile mici, și bălțile, și până la urmă - peștii.
+Un interval 23:25–01:25 începe înainte de miezul nopții și se termină a doua zi. Într-un program care se încheie la 23:45 intră numai 20 de minute din el.
 
-Când luna e direct deasupra ta (sau exact pe partea opusă a Pământului), forța e maximă. Atunci peștii sunt cel mai activi.
+## Exemplu de calcul pentru o dimineață liberă
 
-## Cele 4 Perioade Zilnice
+Să presupunem că poți pleca la 05:40, drumul durează 35 de minute și ai nevoie de 15 minute pentru monturi. Trebuie să strângi lansetele la 08:30. Prima lansare posibilă este la 06:30. Dacă vrei să pescuiești doar pe lumină, trebuie să ții cont și de răsărit.
 
-Fiecare zi are:
+| Reper ipotetic | Sâmbătă | Duminică |
+|---|---|---|
+| Răsărit | 06:45 | 06:47 |
+| Perioadă majoră | 05:30–07:30 | 06:20–08:20 |
+| Timp efectiv în interval, pe lumină | 06:45–07:30 | 06:47–08:20 |
+| Suprapunere | 45 min | 93 min |
 
-**Două perioade majore** - câte ~2 ore fiecare. Luna direct deasupra sau dedesubt. Aici se prind peștii.
+Duminică ai 48 de minute în plus în perioada majoră. Dacă drumul se prelungește cu 20 de minute, prima lansare devine posibilă la 06:50. Mai rămân 40 de minute sâmbătă și 90 duminică. Aceasta este diferența pe care o poți estima înainte de plecare.
 
-**Două perioade minore** - câte ~1 oră fiecare. La răsăritul și apusul lunii. Mai slabe, dar tot merită încercate.
+[Compară zilele pentru localitatea ta](/prognoza?de=06:30&pana=08:30&lumina=1&weekend=1)
 
-## Dar Chiar Funcționează?
+## De ce două zile cu 4/5 pot fi foarte diferite?
 
-Am testat asta 3 luni vara trecută. 47 de ieșiri la pescuit, note pentru fiecare.
+Nota zilei ține cont de distanța în timp până la cea mai apropiată Lună nouă sau plină. Orele depind și de locul ales. Două zile cu aceeași notă pot avea ferestre care pică una în programul tău, cealaltă în timpul drumului. Scorul 4/5 nu înseamnă o probabilitate de captură de 80%.
 
-Rezultate:
-- Pescuit în perioade majore: 73% rate de captură
-- Pescuit aleatoriu: 31% rate de captură
+## Ce merită notat după partidă?
 
-Diferența nu-i garantată. Vremea contează. Presiunea contează. Dar statistic, avantajul există.
+În [jurnalul de capturi](/#jurnal) poți înregistra specia și greutatea la ora capturii. Notează separat durata fiecărei ieșiri, inclusiv sesiunile fără capturi, locul, montura și starea apei. O comparație între două ieșiri de lungimi diferite are sens dacă raportezi numărul capturilor la timpul petrecut efectiv la pescuit.
 
-## De Ce Luna Plină și Nouă Sunt Speciale
+De exemplu, trei capturi în șase ore înseamnă 0,5 capturi pe oră. Două în două ore înseamnă una pe oră. A doua sesiune a avut ritmul mai mare, dar aceste două observații nu pot izola efectul Lunii.
 
-În aceste faze, luna și soarele trag în aceeași direcție. Forța combinată e mai mare.
-
-- **Luna Nouă**: Nopți întunecate, pești activi noaptea
-- **Luna Plină**: Pești activi toată noaptea (vizibilitate bună pentru ei)
-
-Ambele faze bat Primul Pătrar sau Ultimul Pătrar.
-
-## Cum Să Folosești Calendarul
-
-1. Verifică perioadele majore pentru ziua respectivă
-2. Alege una care se potrivește cu programul tău
-3. Fii acolo cu 30 minute înainte să începi
-4. Dacă nu merge, nu abandona teoria - verifică presiunea atmosferică
-
-Presiunea în scădere rapidă ucide orice fishing. Presiunea stabilă sau în creștere lentă = verde.
-
-## Limitări
-
-Calendarul solunar nu-i biblie:
-- Nu compensează pentru vreme proastă
-- Nu merge pe orice apă (unele sunt prea mici să "simtă" efectul)
-- Crapul în plină vară la 40°C nu mușcă nici în perioada majoră
-
-Dar pe un lac decent, în condiții normale? Diferență clară.
-
-[Verifică perioadele de azi →](/)
+[Vezi metoda de calcul și limitele scorului](/despre#metodologie)
         `
     },
     {
@@ -109,7 +90,7 @@ Pentru planificare rapidă, verifică [calendarul solunar pescuit 2026](/solunar
 
 ## Cele 3 Luni de Top în 2026
 
-**[Mai](/solunar-mai-2026)** - Apa s-a încălzit și peștii sunt flămânzi. Pe apele naturale e încă prohibiție (în 2026, până pe 7 iunie), așa că mai e luna bălților private. Este luna cu cele mai multe căutări pentru solunar pescuit mai 2026 și merită planificată din timp.
+**[Mai](/solunar-mai-2026)** - Consultă regulamentul apei și [perioadele de prohibiție](/blog/prohibitie-pescuit-2026) înainte de a alege o zi.
 
 **Septembrie** - Crapii se îngrașă înainte de iarnă. Mușcă tot ce-arunci. Plus vremea e încă bună, dar lacurile nu mai sunt pline de turiști.
 
@@ -186,186 +167,104 @@ Mai este una dintre cele mai bune luni pentru pescuit în 2026, mai ales în jur
     },
     {
         slug: 'influenta-lunii-asupra-pescuitului',
-        title: 'De Ce Faza Lunii Schimbă Totul la Pescuit',
-        excerpt: 'Am urmărit fazele lunii 6 luni. Diferența dintre luna plină și pătrar? Cam 40% mai multe capturi.',
+        title: 'Faza Lunii la pescuit: iluminare, răsărit și ore solunare',
+        excerpt: 'De ce o Lună aproape plină poate lipsi de pe cer la ora partidei. Trei repere diferite pentru compararea a două seri la apă.',
+        updated: '2026-12-21',
+        reviewedForAds: true,
         date: '2026-01-06',
         author: 'Echipa Calendar Solunar',
         category: 'Ghiduri',
-        readTime: 5,
+        readTime: 2,
         keywords: ['influenta lunii pescuit', 'faze lunare pescuit', 'luna plina peste', 'pescuit noapte'],
         content: `
-Bunicul meu spunea "la lună plină nu dormi, pescuiești". Am crezut că-i superstiție. Nu era.
+În calendar vezi atât un procent de iluminare, cât și ora răsăritului Lunii. Dacă procentul este mare, dar Luna răsare după ce ai încheiat partida, lumina ei directă a lipsit din tot intervalul tău de pescuit.
 
-## Ce Face Luna
+## Trei cifre care răspund la întrebări diferite
 
-Forța gravitațională a lunii afectează:
-- Presiunea în adâncimea apei (micro-maree)
-- Comportamentul de hrănire al peștilor
-- Metabolismul (mai rapid când forța e mai mare)
+| Reper | Ce descrie | Ce mai trebuie verificat |
+|---|---|---|
+| Iluminare | Partea vizibilă a discului lunar luminată de Soare | Norii și obstacolele de pe mal |
+| Răsărit și apus | Trecerea Lunii peste orizontul calculat | Ora de sosire și ora plecării |
+| Scor zilnic | Apropierea de Luna nouă sau plină | Suprapunerea cu programul tău |
 
-Nu trebuie să înțelegi fizica. Trebuie doar să știi: poziția lunii = activitate pești.
+Același scor mare poate apărea în două situații de lumină opuse. În jurul Lunii noi, discul este foarte puțin iluminat, iar în jurul Lunii pline, aproape integral. Scorul tratează ambele momente ca repere ale ciclului.
 
-## Cele 4 Faze și Ce Înseamnă
+## Exemplu pentru două seri
 
-**Luna Nouă** - Cer complet întunecat noaptea. Peștii se simt în siguranță, ies la hrană. Pescuit nocturn excelent.
+Să presupunem că pescuiești de la 20:00 la 22:00. În prima seară Luna răsare la 20:40, în a doua la 21:35. Dacă rămâne deasupra orizontului până la final, ai cel mult 80 de minute cu Luna pe cer în prima seară și 25 în a doua. Chiar și cu o iluminare apropiată, diferența dintre seri este de 55 de minute.
 
-**Primul Pătrar** - Jumătate iluminată. Activitate medie. Nu e rău, nu e grozav.
+Mai contează și ora apusului Soarelui. Dacă apusul este la 21:00, numai ultimele 60 de minute ale primei ieșiri sunt după apus. Lumina crepusculului și relieful pot schimba mult ce vezi la fața locului.
 
-**Luna Plină** - Nopți luminate ca ziua. Peștii prădători vânează activ. Cel mai bun moment pentru știucă și șalău.
+## Cum compari observațiile din teren
 
-**Ultimul Pătrar** - Ca primul. Activitate medie, decent pentru pescuit de zi.
+Alege același sector și păstrează montura și durata. Notează momentul când Luna a devenit vizibilă de pe mal, acoperirea cu nori și numărul de trăsături în fiecare jumătate de oră. Păstrează și intervalele cu zero trăsături. Dacă într-o seară vântul bate spre mal și în alta dinspre mal, consemnează și asta înainte să atribui diferența fazei lunare.
 
-## Numerele Mele
-
-Am ținut jurnal 6 luni, 89 de ieșiri:
-
-| Fază | Rate Captură | Note |
-|------|--------------|------|
-| Lună Nouă | 67% | Top pentru somn |
-| Luna Plină | 71% | Top pentru șalău |
-| Primul Pătrar | 44% | Meh |
-| Ultimul Pătrar | 48% | Meh |
-
-Diferența dintre fazele "bune" și "meh"? Cam 20-25 puncte procentuale. Asta-i mult.
-
-## Cel Mai Bun Combo
-
-Luna plină sau nouă + perioadă majoră solunar + presiune stabilă = 80%+ rate de succes în experiența mea.
-
-Toate trei aliniate? Fac-ți program liber.
-
-## Pescuit Nocturn în Luna Plină
-
-Funcționează spectaculos pentru:
-- Șalău (vânează activ)
-- Somn (preferă noaptea oricum)
-- Știucă (ambuscadă în lumina lunii)
-- Clean (se vede momeala)
-
-Nu funcționează pentru:
-- Crap (preferă ziua în general)
-- Caras (similar)
-
-## Sfat Practic
-
-Nu sta să verifici fazele manual. Intră pe [Calendar Solunar](/) - îți arată totul pentru ziua respectivă: faza, procentul de iluminare, perioadele majore/minore, și un rating general 1-5 pentru zi.
-
-Dacă ziua are 4-5 stele? Du-te. Punct.
+[Consultă fazele Lunii](/lunar) și [orele pentru locul ales](/azi).
         `
     },
     {
         slug: 'top-10-lacuri-pescuit-romania',
-        title: '10 Lacuri unde Chiar Prinzi Pești în România',
-        excerpt: 'Nu-s "cele mai frumoase". Sunt lacurile unde am prins efectiv, eu și prietenii mei pescari.',
+        title: 'Zece locuri de pescuit în România: ce verifici înainte să alegi malul',
+        excerpt: 'Lac, canal sau fluviu? Compară timpul de acces, adâncimea, circulația bărcilor și posibilitatea de a schimba locul în timpul partidei.',
         date: '2026-01-05',
-        updated: '2026-11-23',
+        updated: '2026-12-21',
         author: 'Echipa Calendar Solunar',
         category: 'Destinații',
-        readTime: 8,
+        readTime: 3,
         keywords: ['lacuri pescuit romania', 'unde sa pescuiesc', 'balta pescuit', 'pescuit crap romania'],
         content: `
-Lista asta nu-i de pe internet. E din experiență directă - a mea și a 12 prieteni pescari care au contribuit cu locații.
+O partidă de trei ore pe un lac aflat la 20 de minute de casă poate lăsa mai mult timp pentru pescuit decât o zi întreagă la capătul unui drum dificil. Înainte de alegerea apei, scade din timpul disponibil drumul dus-întors, accesul până la mal și pregătirea echipamentului.
 
-## 1. Lacul Snagov (Ilfov)
+## Exemplu pentru șase ore libere
 
-**Ce prinzi:** Crap (am scos de 14 kg), caras, știucă, biban  
-**Acces:** 30 minute din București, drum ok  
-**Cost permit:** ~50 lei/zi  
+| Timp consumat | Lac apropiat | Sector cu transfer pe apă |
+|---|---|---|
+| Drum dus și întors | 60 min | 120 min |
+| Acces la loc și întoarcere | 20 min | 80 min |
+| Montare și strângere | 40 min | 40 min |
+| Timp rămas la pescuit | 4 ore | 2 ore |
 
-Snagov e overrated pentru relaxare dar underrated pentru pește. Zona din fața deltei, pe malul drept - acolo e acțiunea. Dimineața devreme, porumb, boilies 18mm.
+Aceste durate sunt ipotetice. Mai jos găsești câte o întrebare pentru fiecare zonă. Verifică direct cu administratorul accesul, regulile în vigoare și eventualele taxe înainte de plecare. Un drum vizibil pe hartă nu garantează accesul pe mal.
 
-## 2. Delta Dunării (Sulina/Crișan)
+## Lacuri și bălți din apropierea orașelor
 
-**Ce prinzi:** Literalmente orice  
-**Acces:** Tulcea + barcă (sau ghid local ~200 lei/zi)  
-**Cost permit:** Variabil, verifică cu ghidul
+- **Snagov:** unde poți ajunge efectiv la apă? Măsoară traseul până la un punct de acces confirmat, nu până la centrul localității.
+- **Comana:** ce sectoare pot fi folosite? Verifică limitele zonei protejate și întreabă administrația înainte să alegi un loc.
+- **Surduc:** la ce oră bate vântul din lateral pe malul ales? Un al doilea loc, cu altă orientare, te ajută să adaptezi lansările.
+- **Bâtca Doamnei:** cât spațiu ai în spatele lansetei? Verifică potecile frecventate înainte să alegi lungimea lansetei.
+- **Cernica:** ai timp să schimbi postul? Alege de la început două zone accesibile, una cu vegetație și alta deschisă.
 
-Nu merge să o faci singur prima dată. Angajează un local, merită fiecare leu. Am prins somn de 23 kg în canalul Magearu. Cel mai bun pescuit din viața mea.
+## Acumulări de munte
 
-## 3. Balta Comana (Giurgiu)
+- **Vidra:** cât din traseul pe hartă se poate parcurge până la mal? Prezintă administratorului punctul exact, mai ales dacă planifici o ieșire în afara sezonului cald.
+- **Bicaz:** unde ajunge apa acum? Compară nivelul actual cu cel din fotografiile folosite pentru orientare. Un golf accesibil în imagine poate arăta diferit la alt nivel.
 
-**Ce prinzi:** Crap, lin, știucă  
-**Acces:** 1 oră din București  
-**Cost permit:** 40-60 lei/zi
+## Dunărea și Delta
 
-Zonă protejată, deci peștii sunt sănătoși și mari. Stufărișul de vest pentru crap, zona adâncă centrală pentru știucă. Se pescuiește în afara prohibiției generale de primăvară.
+- **Orșova:** cât de repede se deplasează montura în curent? Pe două sectoare apropiate poate fi nevoie de greutăți diferite pentru a ține aceeași distanță.
+- **Oltenița:** ce trafic de ambarcațiuni este în zona vizată? Verifică sectoarele accesibile în afara zonelor cu restricții.
+- **Sulina și Crișan:** la ce oră este ultima întoarcere? Pornește de la ora de preluare când calculezi cât timp îți mai rămâne pe canal.
 
-## 4. Lacul Surduc (Timiș)
+## Cum alegi între două ape
 
-**Ce prinzi:** Crap serios (media 5-7 kg)  
-**Acces:** Bun, drum asfaltat  
-**Cost permit:** ~30 lei/zi
-
-Vest-ul României are lacuri subestimate. Surduc e unul dintre ele. Apă curată, pești mari, mai puțină concurență decât în sud.
-
-## 5. Dunărea la Orșova
-
-**Ce prinzi:** Somn, crap, morunaș  
-**Acces:** E70, parcare pe mal  
-**Cost permit:** Gratuit (apă publică, doar permis ANPA)
-
-Cel mai bun loc pentru somn pe care-l știu. Pescuit de fund, noaptea, în luna plină. Am auzit de somni de 60+ kg prinși aici. Eu am atins 31 kg.
-
-## 6. Lacul Vidra (Argeș)
-
-**Ce prinzi:** Păstrăv, clean  
-**Acces:** Drum de munte, merită 4x4 iarna  
-**Cost permit:** Verifică local
-
-Dacă vrei păstrăv autohton, nu păstrăv de crescătorie, aici e locul. Peisaj spectaculos, apă rece și curată. Pescuit la muscă pentru cunoscuori.
-
-## 7. Balta Ialomița
-
-**Ce prinzi:** Somn, știucă, crap  
-**Acces:** Moderat  
-**Cost permit:** Variază pe brațe
-
-Sistem de bălți interconectate. Fiecare braț are altceva. Cere sfaturi locale înainte - unele zone sunt moarte, altele excelente.
-
-## 8. Lacul Bicaz (Neamț)
-
-**Ce prinzi:** Coregon (!), păstrăv, știucă  
-**Acces:** DN15, excelent  
-**Cost permit:** ~40 lei/zi
-
-Coregonul e rar în România. Bicaz îl are. Pescuit din barcă recomandat. Vara poate fi aglomerat de turiști - evită weekendurile.
-
-## 9. Dunărea la Oltenița
-
-**Ce prinzi:** Tot  
-**Acces:** Direct din oraș  
-**Cost permit:** ANPA
-
-Mai accesibil decât Orșova pentru bucureșteni. Somn și crap în special. Zona portului vechi, seara.
-
-## 10. Lacul Bâtca Doamnei (Piatra Neamț)
-
-**Ce prinzi:** Crap, plătică, clean  
-**Acces:** Bun  
-**Cost permit:** ~30 lei/zi
-
-Lac subestimat. Crapi de 10+ kg documentați. Mai puțină presiune de pescuit decât lacurile "faimoase".
-
----
-
-Verifică [Calendar Solunar](/) înainte de orice ieșire. Contează mai mult decât locația.
+Pentru o ieșire scurtă, păstrează traseul simplu. Pentru explorare, rezervă din start timp pentru schimbarea postului. Compară apoi [orele rămase pentru pescuit](/prognoza) cu perioadele lunare și verifică [fișele locurilor de pescuit](/locuri-pescuit).
         `
     },
     {
         slug: 'ghid-pescuit-crap',
-        title: 'Pescuit la Crap - Ce Am Învățat în 15 Ani',
-        excerpt: 'Nu sunt expert. Dar am prins destui crapi încât să știu ce funcționează și ce-i pierdere de timp.',
+        title: 'Pescuit la crap: pregătirea monturii, nădire și alegerea locului',
+        excerpt: 'Cum pornești cu o montură simplă, ce urmărești pe apă și cum compari două vaduri fără să schimbi tot echipamentul.',
         date: '2026-01-04',
         author: 'Echipa Calendar Solunar',
         category: 'Tehnici',
         readTime: 10,
         keywords: ['pescuit crap', 'momeli crap', 'boilies', 'nadire crap', 'tehnici pescuit crap'],
         content: `
-Prima dată când am încercat să prind crap, am stat 8 ore și am plecat cu zero. Acum prind în 70% din ieșiri. Iată ce am învățat.
+Înainte de prima lansare, alege un reper pentru direcție și unul pentru distanță. Dacă schimbi momeala, încearcă să păstrezi restul condițiilor cât mai apropiate.
 
 ## Echipamentul Care Contează
 
-**Lanseta:** 3.60m, 3 lbs. Nu ai nevoie de nimic mai scump de 400 lei. Am prins crapi de 15 kg cu o lansetă de 350 lei.
+**Lanseta:** 3,60 m și 3 lbs reprezintă un exemplu de configurație. Alege lungimea după spațiul de lansare și distanța la care pescuiești.
 
 **Mulineta:** 8000-10000. Frâna trebuie să fie bună. Asta contează mai mult decât marca.
 
@@ -409,30 +308,19 @@ Restul sunt variații. Stăpânește astea două întâi.
 
 ## Calendarul Solunar și Crapul
 
-Crapul răspunde puternic la ciclurile solunar.
+Notează prima lansare, fiecare trăsătură și ora la care strângi. Compară sesiunile de aceeași durată în același loc. Dacă ai schimbat și nada, și adâncimea, e greu să atribui rezultatul orei alese.
 
-În experiența mea:
-- Perioada majoră: +40% șanse
-- Luna plină: +25% șanse
-- Ambele combinate: De ce nu ești la lac acum?
+[Compară intervalele solunare pentru următoarele două săptămâni](/prognoza).
 
-Verifică zilnic pe [Calendar Solunar](/) perioadele optime.
-
-## Greșeli Pe Care Le-am Făcut
+## Greșeli de evitat
 
 **1. Zgomot:** Crapul aude tot. Vorbești tare? Pleacă. Bați cizmele de pod? Pleacă.
 
 **2. Nerăbdare:** O mușcătură poate veni după 3 ore de liniște. Stai.
 
-**3. Echipament prea scump:** Am prins cei mai mari crapi cu echipament mediu. Nu contează atât de mult pe cât cred producătorii.
+**3. Echipament:** Verifică dacă firul trece liber prin inele și dacă poți lansa precis la distanța aleasă înainte de a cumpăra altă lansetă.
 
-**4. Ignorarea vremii:** Presiune în scădere = nu mușcă. Punct. Nu contează cât de bună e locația sau momeala.
-
-## Un Lucru Care M-a Surprins
-
-Crapul mănâncă noaptea. Mult.
-
-Dacă nu prinzi ziua, încearcă o sesiune 21:00-02:00. Am avut cele mai mari surprize.
+**4. Ignorarea vremii:** Urmărește schimbările de vânt și de nivel al apei. Presiunea luată separat nu prezice trăsăturile.
 
 ## Concluzie
 
@@ -448,16 +336,14 @@ Restul vine cu practica.
     {
         slug: 'pescuit-iarna-sfaturi',
         title: 'Pescuit de Iarnă - Merită Frigul?',
-        excerpt: 'Am pescuit la -8°C. Iată de ce o fac în continuare și ce am învățat despre pescuitul în sezonul rece.',
+        excerpt: 'Cum alegi ziua, durata ieșirii, echipamentul și momelile pentru o partidă scurtă în sezonul rece.',
         date: '2026-01-03',
         author: 'Echipa Calendar Solunar',
         category: 'Sezon',
         readTime: 6,
         keywords: ['pescuit iarna', 'pescuit frig', 'pescuit decembrie', 'salau iarna'],
         content: `
-Primul meu pescuit de iarnă a fost un dezastru. -5°C, vânt, zero pește, degete înghețate. M-am întors acasă convins că e o prostie.
-
-Dar apoi am învățat câteva lucruri.
+Pentru o partidă scurtă de iarnă, începe cu orele de lumină disponibile. Scade din ele drumul până la locul de pescuit și timpul necesar strângerii monturilor.
 
 ## De Ce Să Pescuiești Iarna
 
@@ -512,93 +398,53 @@ Da, exact invers față de vară.
 
 ## Merită?
 
-Sincer? Nu pentru toată lumea.
-
-Dacă pescuiești pentru captură garantată - nu. Iarna e imprevizibilă.
-
-Dacă pescuiești pentru liniște, natură, și ocazional un trofeu - absolut da. Cele mai mari știuci le-am prins în decembrie.
+Depinde de acces și de timpul disponibil. Compară durata reală de pescuit cu timpul petrecut pe drum și verifică regulile pentru specia vizată.
 
 [Verifică perioadele de azi →](/)
         `
     },
     {
         slug: 'presiunea-atmosferica-pescuit',
-        title: 'Presiunea Atmosferică și Pescuitul - Contează?',
-        excerpt: 'Am urmărit barometrul 2 luni. Iată ce am aflat despre legătura dintre presiune și mușcături.',
+        title: 'Presiunea atmosferică la pescuit: cum citești variația pe șase ore',
+        excerpt: 'Ce înseamnă hPa, cum deosebești prognoza de o măsurătoare și cum compari două partide pornind de la aceeași presiune.',
+        updated: '2026-12-21',
+        reviewedForAds: true,
         date: '2026-01-02',
         author: 'Echipa Calendar Solunar',
         category: 'Ghiduri',
-        readTime: 5,
+        readTime: 2,
         keywords: ['presiune atmosferica pescuit', 'barometru pescuit', 'vremea pescuit', 'cand musca pestii'],
         content: `
-Bunicul verifica barometrul înainte de fiecare ieșire. Ziceam că-i superstiție. Greșeam.
+Două dimineți pot începe cu 1016 hPa și pot evolua diferit. În [calendarul zilei](/azi) sunt afișate presiunea prognozată la ora indicată și, când avem ambele valori, diferența prevăzută pentru următoarele șase ore.
 
-## Ce E Presiunea Atmosferică
+## Cum este calculată diferența?
 
-Aerul are greutate. Aceasta apasă pe apă. Peștii simt schimbările - au un organ special pentru asta (vezica natatoare).
+Presiunea este exprimată în hectopascali (hPa). Din valoarea de la sfârșitul intervalului o scădem pe cea de la început. Tabelul folosește un exemplu ipotetic, cu aceeași valoare inițială.
 
-Când presiunea se schimbă brusc, ei se adaptează. În timp ce se adaptează, nu mănâncă.
+| Zi | Ora 06:00 | Ora 12:00 | Variația în 6 ore |
+|---|---|---|---|
+| Sâmbătă | 1016 hPa | 1013 hPa | -3 hPa |
+| Duminică | 1016 hPa | 1017 hPa | +1 hPa |
 
-## Numerele Mele
+Semnul minus indică o scădere estimată. Valoarea afișată pentru ora de început este rotunjită la un hPa, iar diferența se calculează înainte de rotunjire. Dacă lipsește al doilea punct din prognoză, nu afișăm o variație. Lipsa ei nu înseamnă presiune stabilă.
 
-Am ținut jurnal 2 luni, 34 de ieșiri:
+## De ce telefonul poate afișa altă presiune?
 
-| Presiune | Succes | Note |
-|----------|--------|------|
-| Stabilă (±2 hPa) | 71% | Top |
-| Creștere lentă | 62% | Bun |
-| Scădere lentă | 48% | Ok |
-| Scădere rapidă | 19% | Dezastru |
-| Creștere rapidă | 31% | Mediocru |
+Datele MET Norway folosite aici sunt raportate la nivelul mării. Un barometru poate indica presiunea direct la altitudinea locului în care te afli. Verifică dacă ambele valori au aceeași referință și aceeași oră. Un alt motiv de diferență este că prognoza provine dintr-un model, iar barometrul face o măsurătoare locală.
 
-Scăderea rapidă (>5 hPa în 12 ore) = nu te duce. Pierzi timpul.
+## Cum separi vremea de scorul solunar?
 
-## Presiuni Optime
+Începe cu două partide de durată apropiată, pe același mal. Notează pentru fiecare ora efectivă de început, presiunea estimată pentru acea oră, direcția vântului și ce ai observat pe apă. Dacă folosești un barometru, păstrează citirile lui într-o coloană separată.
 
-**1010-1020 hPa** - Zona ideală. Peștii relaxați, activi.
+Dacă vântul s-a schimbat odată cu presiunea și ai mutat lansetele în alt sector, comparația nu îți arată care factor a contat. Calendarul păstrează scorul astronomic separat de vreme tocmai pentru a putea compara aceste condiții. O singură valoare a presiunii nu stabilește dacă merită o ieșire.
 
-**Sub 1005 hPa** - Furtună vine. Peștii simt și se ascund.
-
-**Peste 1025 hPa** - Prea stabil uneori. Mușcături mai rare dar constante.
-
-## Cum Verific
-
-Aplicație meteo simplă. Sau barometru fizic dacă ești old school.
-
-Uită-te la:
-1. Valoarea actuală
-2. Tendința ultimelor 12 ore
-3. Prognoza pentru următoarele 6 ore
-
-## Combinația Perfectă
-
-- Presiune 1015-1020 hPa
-- Stabilă sau în ușoară creștere
-- Dimineața devreme
-- Perioadă majoră solunar
-
-Toate patru? Iei liber de la muncă.
-
-## Legătura cu Calendarul Solunar
-
-Perioadele solunar îți spun CÂND să pescuiești.
-Presiunea îți spune DACĂ să pescuiești.
-
-Amândouă contează. [Calendar Solunar](/) îți arată perioadele.
-
-Pentru presiune, verifică orice aplicație meteo de încredere.
-
-## Sfat Final
-
-Nu te duce dacă vezi: "presiune în scădere rapidă" sau "furtună se apropie".
-
-Stai acasă, pregătește echipamentul, și du-te mâine. Merită mai mult.
+[Vezi definițiile variabilelor din modelul MET Norway](https://docs.api.met.no/doc/locationforecast/datamodel.html)
         `
     },
     {
         slug: 'ghid-pescuit-stiuca',
         title: 'Pescuit la Știucă - Ghid Practic',
-        excerpt: 'Știuca e primul pește "serios" pe care l-am prins. Iată ce știu după 10 ani de prădător.',
+        excerpt: 'Cum alegi năluca pentru știucă în funcție de adâncime, vegetație și locurile de ambuscadă.',
         date: '2026-01-01',
         updated: '2026-11-23',
         author: 'Echipa Calendar Solunar',
@@ -606,7 +452,7 @@ Stai acasă, pregătește echipamentul, și du-te mâine. Merită mai mult.
         readTime: 8,
         keywords: ['pescuit stiuca', 'momeli stiuca', 'spinning stiuca', 'unde gasesc stiuca'],
         content: `
-Știuca m-a făcut pescar serios. Adrenalina primei mușcături - nu o uiți niciodată.
+Imaginează-ți traseul nălucii de la contactul cu apa până la mal. Verifică unde trece pe lângă vegetație și în ce punct se poate agăța.
 
 ## Unde Găsești Știuca
 
@@ -616,7 +462,7 @@ Stai acasă, pregătește echipamentul, și du-te mâine. Merită mai mult.
 
 **Drop-offs** - Unde fundul coboară brusc. Știuca stă jos, atacă în sus.
 
-**Ieșiri de pâraie** - Apă oxigenată, pești mici concentrați = știucă garantată.
+**Ieșiri de pâraie:** urmărește marginea curentului și eventualele grupuri de pești mici.
 
 ## Momeile Care Funcționează
 
@@ -666,14 +512,7 @@ Stai acasă, pregătește echipamentul, și du-te mâine. Merită mai mult.
 
 ## Calendarul Solunar și Știuca
 
-Știuca răspunde bine la ciclurile solunar, dar mai puțin predictibil decât crapul.
-
-Ce am observat:
-- Perioadele majore: +30% activitate
-- Luna plină: excelent pentru pescuit nocturn
-- Presiunea contează mai mult decât luna pentru știucă
-
-Verifică [Calendar Solunar](/) pentru perioade, dar pune accent pe presiune.
+Alege un reper pe mal. Într-un prim interval lansează de-a lungul vegetației, apoi repetă traseul în altă perioadă a zilei. Notează separat urmăririle, atacurile și capturile. Compară orele cu [perioadele solunare](/azi).
 
 ## Greșeli Clasice
 
@@ -683,7 +522,7 @@ Verifică [Calendar Solunar](/) pentru perioade, dar pune accent pe presiune.
 
 **3. Locuri greșite** - Nu pescui în mijlocul lacului. Pescuiește lângă obstacole.
 
-## Un Sfat Care M-a Ajutat
+## Schimbarea locului
 
 Umblă. Nu sta în același loc 2 ore.
 
@@ -695,7 +534,7 @@ Umblă. Nu sta în același loc 2 ore.
     {
         slug: 'echipament-pescuit-incepatori',
         title: 'Echipament de Pescuit pentru Începători - Ce Să Cumperi',
-        excerpt: 'Am aruncat bani pe echipament inutil. Tu nu trebuie. Iată ce ai nevoie cu adevărat.',
+        excerpt: 'Ce intră într-un prim set pentru pescuit de pe mal și ce cumpărături poți amâna până alegi tehnica preferată.',
         date: '2025-12-30',
         updated: '2026-10-28',
         author: 'Echipa Calendar Solunar',
@@ -703,9 +542,7 @@ Umblă. Nu sta în același loc 2 ore.
         readTime: 7,
         keywords: ['echipament pescuit', 'ce undita sa cumpar', 'pescuit incepatori', 'set pescuit'],
         content: `
-Prima mea undiță a costat 800 lei. Am folosit-o de 3 ori și am trecut la una de 250 lei care a ținut 5 ani.
-
-Banii nu cumpără pește. Cunoștințele da.
+Începe cu tipul de apă, distanța de lansare și spațiul de transport. Prețurile de mai jos sunt exemple pentru compararea componentelor și pot varia între magazine.
 
 ## Setul de Bază (sub 500 lei)
 
@@ -719,7 +556,7 @@ Banii nu cumpără pește. Cunoștințele da.
 
 **Total:** ~400 lei. Suficient pentru primul an.
 
-Mai jos sunt produse concrete care respectă bugetele de mai sus. Împreună ies chiar sub 400 lei.
+Verifică lungimea, compatibilitatea și prețurile curente în magazin înainte de a aduna costul setului.
 
 {{produse:incepatori-set-baza}}
 
@@ -782,14 +619,14 @@ Peștele nu știe cât a costat undița ta.
     {
         slug: 'greseli-incepatori-pescuit',
         title: '7 Greșeli Pe Care Le Fac Toți Începătorii',
-        excerpt: 'Le-am făcut pe toate. Apoi le-am văzut la alții. Iată cum să le eviți.',
+        excerpt: 'Șapte lucruri de verificat pe mal, de la alegerea locului până la cantitatea de nadă.',
         date: '2025-12-28',
         author: 'Echipa Calendar Solunar',
         category: 'Ghiduri',
         readTime: 6,
         keywords: ['greseli pescuit', 'sfaturi pescuit', 'pescuit incepatori', 'cum sa pescuiesti'],
         content: `
-Am 15 ani de pescuit. Încă fac greșeli. Dar astea 7 le-am depășit și am vrut să le documentez.
+Când o partidă nu merge, încearcă să schimbi câte un singur lucru. Începe cu ce poți observa direct pe mal.
 
 ## 1. Zgomot la Mal
 
@@ -807,9 +644,7 @@ Peștii văd umbrele. O umbră mare = pericol = fug.
 
 ## 3. Pălărie Strălucitoare
 
-Am pescuit ani de zile cu șapcă albă. Mă întrebam de ce nu mușcă.
-
-Peștii văd culorile. Albul strălucitor e ca un reflector.
+Pe un mal deschis, verifică dacă umbra ta cade în zona în care plutește momeala și evită mișcările bruște.
 
 **Soluția:** Culori închise, neutre. Verde, maro, negru.
 
@@ -855,13 +690,9 @@ Peștii au locuri preferate. Obstacole, adâncituri, vegetație, curenți.
 - Apă care se mișcă diferit
 - Păsări pescărești (unde pescuiesc ele, sunt pești)
 
-## Bonus: Nu Verifici Calendarul Solunar
+## Compară și timpul petrecut pe apă
 
-Da, e site-ul nostru. Dar e și adevărat.
-
-Diferența dintre perioadele majore și restul zilei? Cam 40% mai multe mușcături.
-
-Gratuit. 30 de secunde. [Verifică acum.](/)
+Notează orele partidelor, inclusiv ale celor fără capturi. Compară apoi două intervale de aceeași lungime cu [planificatorul solunar](/prognoza).
 
 ## Concluzie
 
@@ -880,9 +711,7 @@ După ce le depășești, pescuitul devine altceva. Mai puține zile cu zero, ma
         readTime: 8,
         keywords: ['pescuit salau', 'salau pescuit', 'unde gasesc salau', 'momeli salau', 'jigging salau', 'salau iarna', 'salau noapte', 'spinning salau'],
         content: `
-Primul șalău l-am prins din greșeală. Pescuiam caras cu vierme și deodată - Loss! Lansetă îndoită, fir țâșnind. 10 minute mai târziu, un șalău de 2.3 kg zăcea în minciog.
-
-De atunci, am devenit obsedat de acest prădător.
+Pentru șalău, o întrebare utilă înainte de lansare este cât durează până când năluca atinge substratul. Repetă lansarea pe aceeași direcție și observă unde se schimbă timpul de coborâre.
 
 ## De Ce Șalăul E Special
 
@@ -941,9 +770,7 @@ Asta prinde cei mai mulți șalăi. Pasul cu pasul:
 **Sezonul de top** - Toamna. Septembrie-noiembrie. Șalăul se îngrașă pentru iarnă, mușcă agresiv.
 
 **Calendarul solunar pentru șalău:**
-- Perioadele majore: +30-40% activitate
-- Luna plină/nouă: Pescuit nocturn excelent
-- Presiunea stabilă: Critică pentru șalău
+Compară două treceri pe același sector, una în apropierea perioadei majore și una în afara ei. Păstrează viteza de recuperare și notează dacă ai avut atacuri la coborâre sau la ridicarea nălucii.
 
 Verifică [calendarul solunar](/) înainte de orice ieșire pentru șalău.
 
@@ -988,13 +815,7 @@ Schimbă culoarea momelii dacă nu mușcă în 30 minute.
         readTime: 9,
         keywords: ['pescuit somn', 'somn pescuit', 'momeli somn', 'somn dunare', 'pescuit somn noapte', 'catfish romania', 'somn delta'],
         content: `
-31 kilograme. Asta a fost cel mai mare somn pe care l-am scos. Dunărea la Orșova, august, noapte cu lună plină.
-
-Mâinile îmi tremurau 20 de minute după.
-
-## Somnul - Monstrul Apelor Dulci
-
-Somnul european (Silurus glanis) poate atinge 100+ kg și 2.5+ metri. În România, exemplare de 50-60 kg sunt documentate anual.
+Pentru o partidă la somn, alege întâi locul de recuperare a monturii. Verifică obstacolele dintre zona în care lansezi și mal. Pe un râu, curentul poate deplasa montura mult după lansare.
 
 Nu-i ușor de prins. Dar când îl prinzi, nu uiți niciodată.
 
@@ -1053,7 +874,7 @@ Nu-i ușor de prins. Dar când îl prinzi, nu uiți niciodată.
 
 ## Când Mușcă Somnul
 
-**Noaptea** - 80% din capturi. Somnul e nocturn prin natură.
+**Noaptea** - verifică dacă pescuitul nocturn este permis pe sectorul ales.
 
 **Ore optime:** 21:00-03:00. Vârful: în jurul miezului nopții.
 
@@ -1062,10 +883,7 @@ Nu-i ușor de prins. Dar când îl prinzi, nu uiți niciodată.
 - **Luna nouă** - Tot bun. Întunericul îl face mai îndrăzneț.
 
 **Calendarul solunar și somnul:**
-Somnul răspunde puternic la perioadele majore. Am observat:
-- Perioadă majoră nocturnă = acțiune garantată
-- Presiune stabilă = esențial
-- După furtună (24-48h) = somni activi
+Pentru o comparație între două ieșiri, notează ora apusului, schimbările de nivel și durata în care montura a rămas în apă.
 
 Verifică [calendarul solunar](/) pentru perioade optime.
 
@@ -1097,7 +915,7 @@ Reguli:
 
 ## Greșeli Frecvente
 
-**1. Echipament subdimensionat** - Am văzut lansete rupte. Nu încerca cu echipament de crap.
+**1. Echipament subdimensionat** - verifică rezistența întregului ansamblu, de la fir la cârlig.
 
 **2. Nerăbdare** - Somnul poate lua 5-10 minute să înghită momeala. Așteaptă run-ul adevărat.
 
@@ -1217,9 +1035,7 @@ Gata. Atât ai nevoie.
 - Seara: 17:00-20:00
 
 **Calendarul solunar pentru caras:**
-Carasul răspunde la perioadele solunar, dar mai puțin dramatic decât prădătorii.
-- Perioadele majore = activitate crescută
-- Zile cu 4-5 stele = ieșiri de succes garantate
+Compară orele în care ai avut trăsături la aceeași adâncime. Un scor de 4 sau 5 indică apropierea de Luna nouă sau plină și nu garantează că vei prinde caras.
 
 Verifică [calendarul](/) înainte să pleci.
 
@@ -1389,9 +1205,7 @@ De ce? Peștii nu mănâncă constant ca vara. Au ferestre precise de activitate
         readTime: 7,
         keywords: ['pescuit vara', 'pescuit iunie', 'pescuit iulie', 'pescuit august', 'pescuit caldura', 'ore pescuit vara', 'pescuit noapte vara'],
         content: `
-Iulie, ora 14:00, 38°C la umbră. Am stat 4 ore fără nicio mușcătură.
-
-De atunci am învățat: vara pescuiești diferit sau nu pescuiești deloc.
+Într-o zi de vară, compară malul care rămâne umbrit dimineața cu cel care intră în umbră spre seară. Alege orele și în funcție de timpul necesar pentru a ajunge la fiecare.
 
 ## Problema Căldurii
 
@@ -1673,105 +1487,34 @@ Dacă ai timp limitat pe an, concentrează-l în septembrie-octombrie. Vei prind
     },
     {
         slug: 'intrebari-frecvente-calendar-solunar',
-        title: 'Întrebări Frecvente despre Calendarul Solunar',
-        excerpt: 'Tot ce trebuie să știi despre calendarul solunar, explicat simplu. Întrebări și răspunsuri.',
+        title: 'Întrebări frecvente despre calendarul solunar',
+        excerpt: 'De ce diferă orele de la un oraș la altul, ce se întâmplă la miezul nopții și cum verifici o prognoză după partidă.',
+        updated: '2026-12-21',
         date: '2026-01-09',
         author: 'Echipa Calendar Solunar',
         category: 'Ghiduri',
-        readTime: 5,
+        readTime: 2,
         keywords: ['ce este solunar', 'cum functioneaza solunar', 'solunar pescuit explicat', 'teoria solunar', 'perioade majore minore', 'intrebari pescuit'],
         content: `
-Primim multe întrebări despre calendarul solunar. Iată răspunsurile la cele mai frecvente.
+## De ce nu văd mereu două răsărituri și apusuri în tabel?
 
-## 1. Ce este calendarul solunar?
+Pe parcursul unei zile poți avea câte un răsărit și un apus pentru Soare și Lună. Ora răsăritului Lunii se schimbă de la o zi la alta și trecerea poate cădea după miezul nopții. O liniuță în dreptul unui reper lunar înseamnă că nu avem o astfel de trecere în ziua afișată.
 
-Calendarul solunar este o prognoză zilnică bazată pe poziția lunii care arată când peștii sunt cel mai activi. Calculează perioadele optime de pescuit folosind mișcarea lunii față de locația ta.
+## De ce am altă oră decât un prieten?
 
-## 2. Cum funcționează teoria solunar?
+Comparați data, localitatea și același tip de perioadă. Două calculatoare pot folosi durate diferite în jurul aceluiași reper. Pentru 06:00–08:00 și 06:30–07:30, centrul este în ambele cazuri ora 07:00. Diferența vine din lățimea ferestrei.
 
-Luna exercită o forță gravitațională asupra Pământului. Această forță creează micro-maree chiar și în lacuri și bălți. Peștii simt aceste schimbări de presiune prin vezica înotătoare și devin mai activi când forța e maximă - adică atunci când luna e direct deasupra sau pe partea opusă a Pământului.
+## Pot folosi prognoza dacă ies numai duminica?
 
-## 3. Ce sunt perioadele majore și minore?
+În [planificator](/prognoza?weekend=1) poți limita comparația la weekend. Verifică durata din dreptul fiecărei duminici. Dacă lipsește o suprapunere, înseamnă că în orele alese nu încape o perioadă calculată. Poți totuși pescui în afara ei.
 
-**Perioadele majore** durează aproximativ 2 ore și apar când luna e la zenit (direct deasupra) sau nadir (pe partea opusă). Sunt cele mai productive pentru pescuit.
+## De ce perioada majoră și vârful graficului nu coincid?
 
-**Perioadele minore** durează aproximativ 1 oră și apar la răsăritul și apusul lunii. Mai puțin intense, dar tot valoroase.
+O perioadă majoră este centrată pe un tranzit estimat al Lunii. Graficul combină mai multe repere. Dacă răsăritul Soarelui este la 06:45 și centrul perioadei majore la 07:15, maximul combinat poate fi între ele. Vezi [ponderile din calcul](/despre#metodologie).
 
-Fiecare zi are 2 perioade majore și 2 minore.
+## Cum verific dacă am ales o oră bună?
 
-## 4. Când trage peștele cel mai mult?
-
-Peștii sunt cel mai activi în timpul perioadelor majore solunar, mai ales când acestea coincid cu răsăritul sau apusul soarelui. Combinația ideală: perioadă majoră + zori/amurg + presiune atmosferică stabilă.
-
-## 5. Funcționează calendarul solunar în România?
-
-Da, funcționează. Teoria solunar se aplică global. Calculele noastre folosesc coordonatele exacte ale locației selectate în România pentru a oferi perioade precise pentru zona ta.
-
-Am testat personal pe parcursul a 3 luni: rata de captură în perioade majore a fost de 73% vs 31% în afara lor.
-
-## 6. Care fază lunară e cea mai bună pentru pescuit?
-
-**Luna plină** și **luna nouă** sunt cele mai productive. În aceste faze, luna și soarele exercită forțe în aceeași direcție, intensificând efectul.
-
-- Luna plină: Ideală pentru pescuit nocturn (prădători văd bine)
-- Luna nouă: Peștii timizi ies la hrană (întuneric = siguranță)
-
-Primul și ultimul pătrar sunt mai puțin productive.
-
-## 7. Cum folosesc calendarul solunar?
-
-1. Intră pe [Calendar Solunar](/)
-2. Selectează locația ta din România
-3. Verifică perioadele majore pentru ziua respectivă
-4. Planifică să fii la apă cu 30 minute înainte de perioada majoră
-5. Verifică și rating-ul zilei (1-5 stele)
-
-Dacă ziua are 4-5 stele, e moment excelent pentru pescuit.
-
-## 8. Solunar vs presiune atmosferică - ce contează mai mult?
-
-Ambele contează, dar în moduri diferite:
-
-- **Calendarul solunar** îți spune CÂND să pescuiești (timing-ul exact)
-- **Presiunea atmosferică** îți spune DACĂ să pescuiești (condiții favorabile)
-
-Presiune în scădere rapidă = nu te duce, indiferent de calendar.
-Presiune stabilă + perioadă majoră = combinație câștigătoare.
-
-## 9. Funcționează solunar pentru toate speciile?
-
-Da, dar intensitatea variază:
-
-**Răspund puternic:**
-- Crap
-- Știucă
-- Șalău
-- Somn
-
-**Răspund moderat:**
-- Caras
-- Plătică
-- Clean
-
-Prădătorii mari răspund cel mai vizibil la ciclurile solunar.
-
-## 10. De ce să am încredere în calendarul solunar?
-
-Teoria solunar a fost dezvoltată în 1926 de John Alden Knight și testată timp de 100 de ani de pescari din toată lumea.
-
-Noi combinăm:
-- Calcule astronomice precise (poziția lunii)
-- Adaptare la locația ta exactă
-- Date despre faze lunare și iluminare
-- Rating bazat pe multiple variabile
-
-Nu e magie. E știință aplicată.
-
-## Concluzie
-
-Calendarul solunar nu garantează captură. Dar îți oferă un avantaj statistic real.
-
-Verifică [calendarul](/) înainte de fiecare ieșire. E gratuit, durează 30 de secunde, și poate face diferența între o zi goală și una memorabilă.
+Păstrează însemnări pentru partide similare și include ieșirile fără trăsături. Împarte capturile fiecărui grup de partide la orele pescuite în acel grup. Procentul din jurnal descrie doar capturile înregistrate. Nu poate măsura singur rata de succes, fiindcă nu știe câte ore ai pescuit fără să prinzi.
         `
     },
     {
@@ -1785,9 +1528,7 @@ Verifică [calendarul](/) înainte de fiecare ieșire. E gratuit, durează 30 de
         readTime: 10,
         keywords: ['pescuit delta dunarii', 'delta dunarii pescuit', 'sulina pescuit', 'crisan pescuit', 'somn delta', 'permis pescuit delta', 'ghid delta'],
         content: `
-Prima dată în Delta Dunării m-a schimbat ca pescar. Somn de 23 kg, știuci în fiecare zi, liniște absolută.
-
-Dacă nu ai fost, nu ai pescuit cu adevărat în România.
+În Deltă, timpul petrecut între două locuri de pescuit poate schimba planul unei zile. Stabilește punctul de plecare, zona vizată și ora de întoarcere înainte de a compara ferestrele solunare.
 
 ## De Ce Delta E Specială
 
@@ -1987,17 +1728,15 @@ Verifică [calendarul solunar](/) pentru perioada ta. Alege zile cu rating mare.
     },
     {
         slug: 'pescuit-nocturn-ghid-complet',
-        title: 'Pescuit Nocturn - De Ce Noaptea Se Prind Cei Mai Mari Pești',
-        excerpt: 'Noaptea e subestimată. Aici se prind trofeele. Iată cum să pescuiești după apus.',
+        title: 'Pescuit nocturn: cum planifici o partidă după apus',
+        excerpt: 'Alegerea locului, pregătirea echipamentului și compararea unei ieșiri de seară cu una de dimineață.',
         date: '2026-01-07',
         author: 'Echipa Calendar Solunar',
         category: 'Tehnici',
         readTime: 7,
         keywords: ['pescuit nocturn', 'pescuit noapte', 'ce pesti musca noaptea', 'echipament pescuit noapte', 'luna plina pescuit noapte', 'somn noapte'],
         content: `
-Cel mai mare crap al meu - 14.2 kg - l-am prins la 2:17 noaptea. Cel mai mare somn - 31 kg - la miezul nopții.
-
-Coincidență? Nu. Noaptea joacă după alte reguli.
+Mai întâi verifică dacă pescuitul de noapte este permis pe apa aleasă. Notează ora apusului, traseul de întoarcere și locul în care vei putea recupera montura.
 
 ## De Ce Mușcă Peștii Noaptea
 
@@ -2015,7 +1754,7 @@ Lacul e al tău. Fără zgomot, fără alți pescari, fără stres pentru pești
 
 ## Specii Active Noaptea
 
-**Somn** - Regele nopții. 80% din somni se prind între 21:00-04:00.
+**Somn** - Compară prima oră după apus cu o oră mai târzie, păstrând locul și montura.
 
 **Șalău** - Vânător nocturn excelent. Ochii lui văd în întuneric.
 
@@ -2129,15 +1868,9 @@ Mușcătura vine când nu te aștepți. Detectoare electronice sunt esențiale.
 **4. Frig subestimat**
 Chiar în iulie, noaptea pe lac poate fi 15°C. Pregătește haine groase.
 
-## Un Lucru Care M-a Surprins
+## Cum compari o noapte cu o dimineață
 
-Noaptea e mai productivă decât ziua pentru aproape orice specie mare.
-
-Am ținut statistici 2 ani:
-- Capturi medii nocturne: 4.2 kg/sesiune
-- Capturi medii diurne: 2.1 kg/sesiune
-
-Dublu. Noaptea câștigi.
+O partidă de noapte de opt ore și una de dimineață de două ore nu au aceeași durată. Pentru fiecare, împarte numărul capturilor la orele efective de pescuit. Notează separat greutatea totală și cea mai mare captură. Astfel, un singur exemplar mare nu ascunde diferențele de frecvență a trăsăturilor.
 
 [Verifică perioadele majore nocturne →](/)
         `
@@ -2145,16 +1878,14 @@ Dublu. Noaptea câștigi.
     {
         slug: 'cum-sa-prinzi-primul-peste',
         title: 'Cum Să Prinzi Primul Pește - Ghid pentru Complet Începători',
-        excerpt: 'Nu ai pescuit niciodată? Nicio problemă. Urmează pașii ăștia și vei prinde azi.',
+        excerpt: 'Primii pași pe mal, de la alegerea locului și reglarea adâncimii până la recunoașterea unei trăsături.',
         date: '2026-01-06',
         author: 'Echipa Calendar Solunar',
         category: 'Ghiduri',
         readTime: 6,
         keywords: ['cum sa pescuiesc', 'pescuit pentru incepatori', 'primul peste', 'invata pescuit', 'pescuit simplu', 'ghid incepatori pescuit'],
         content: `
-Toată lumea a fost începător. Eu am prins primul pește la 7 ani - un caras minuscul care m-a făcut cel mai fericit copil din lume.
-
-Tu poți să prinzi primul pește ASTĂZI. Iată cum.
+Pentru prima ieșire, alege un loc în care poți vedea pluta fără să lansezi departe. Vei putea regla mai ușor adâncimea și urmări ce se întâmplă cu momeala.
 
 ## Pasul 1: Alege Locul Potrivit
 
@@ -2282,23 +2013,13 @@ Dar azi? Azi doar bucură-te de primul pește.
         readTime: 7,
         keywords: ['vremea pescuit', 'vant pescuit', 'ploaie pescuit', 'conditii ideale pescuit', 'prognoza pescuit', 'temperatura pescuit'],
         content: `
-"Cum e vremea?" e prima întrebare pe care o pun înainte de orice ieșire la pescuit. Nu "ce momeli iau?" sau "unde merg?" - vremea.
+Începe cu prognoza pentru locul și ora partidei. O medie pe întreaga zi poate ascunde diferențe între dimineață și seară.
 
-Pentru că vremea poate face totul sau nimic.
+## Presiunea atmosferică
 
-## Presiunea Atmosferică - Factorul #1
+Compară două valori raportate la același nivel și separate de aceeași durată. O variație de 3 hPa în șase ore este diferită de una de 3 hPa într-o zi. Nu există un prag universal care să decidă rezultatul unei partide.
 
-Am scris un [articol dedicat despre presiune](/blog/presiunea-atmosferica-pescuit), dar iată esențialul:
-
-**Presiune stabilă (1010-1020 hPa):** IDEAL. Peștii relaxați, activi.
-
-**Presiune în creștere lentă:** BUN. Activitate în creștere.
-
-**Presiune în scădere lentă:** OK. Activitate moderată.
-
-**Presiune în scădere rapidă (>5 hPa/12h):** RĂU. Nu te duce.
-
-**Cum verifici:** Orice aplicație meteo arată presiunea. Uită-te la tendință, nu doar la valoare.
+[Exemplu de calcul al tendinței presiunii](/blog/presiunea-atmosferica-pescuit)
 
 ## Vântul
 
@@ -2444,7 +2165,7 @@ Combină informațiile din toate sursele pentru decizia finală.
         readTime: 7,
         keywords: ['pescuit cu pluta', 'cum aleg pluta', 'montaj pluta', 'pescuit traditional', 'pluta pescuit', 'ferare pluta'],
         content: `
-Străbunicul meu pescuia cu plută de plută naturală. Eu pescuiesc cu plută de carbon. Principiul? Identic de 500 de ani.
+Începe cu o întrebare simplă: cât din antena plutei rămâne vizibil de la distanța la care pescuiești?
 
 Pluta rămâne regina pescuitului recreativ.
 
@@ -2613,9 +2334,7 @@ Verifică [calendarul](/) și alege zilele bune.
         readTime: 8,
         keywords: ['method feeder', 'feeder pescuit', 'method feeder crap', 'nada feeder', 'montaj method feeder', 'cosulet method'],
         content: `
-Am trecut la method feeder acum 5 ani. În primele 3 luni, am prins de 3 ori mai mult crap decât în tot anul anterior.
-
-Nu exagerez. Tehnica asta funcționează.
+Înainte să schimbi momeala, verifică unde ajunge nada. Obiectivul monturii method feeder este ca nada și momeala de cârlig să ajungă împreună în zona aleasă.
 
 ## Ce Este Method Feeder
 
@@ -2754,11 +2473,9 @@ Method feeder înseamnă activitate. Rearuncă la 10-15 minute.
 **5. Montura prea lungă**
 Cârligul trebuie să fie în/lângă nadă. 5-8cm maxim.
 
-## Combinație Câștigătoare
+## Un test pe mal
 
-Coșuleț 30g + Method Mix Tutti Frutti + Boilies popup 10mm + Distanță 30m + Ritmul la 12 minute + Perioadă majoră solunar = Crap garantat.
-
-Am testat asta de zeci de ori. Funcționează.
+Pune coșulețul încărcat într-un recipient cu apă din lac. Cronometrează cât durează până începe să se desprindă nada. Repetă cu aceeași cantitate presată mai puțin. Testul compară cele două amestecuri, dar nu reproduce impactul lansării sau curentul de pe substrat.
 
 [Verifică perioadele solunar pentru azi →](/)
         `
@@ -2766,7 +2483,7 @@ Am testat asta de zeci de ori. Funcționează.
     {
         slug: 'pescuit-langa-bucuresti',
         title: 'Pescuit lângă București - 10 Locuri la Sub 1 Oră',
-        excerpt: 'Nu trebuie să mergi departe pentru pește bun. Iată locurile testate din apropierea Capitalei.',
+        excerpt: 'Zece idei pentru o ieșire în apropierea Capitalei. Verifică traseul, accesul și tarifele înainte de plecare.',
         date: '2026-01-02',
         author: 'Echipa Calendar Solunar',
         category: 'Destinații',
@@ -2933,7 +2650,7 @@ Pentru majoritatea acestor locuri:
 
 Nu subestima bălțile "de cartier".
 
-Unii dintre cei mai frumoși crapi i-am prins la 20 km de București, nu în Delta Dunării.
+Pentru o ieșire de câteva ore, compară timpul rămas efectiv pe mal după ce scazi drumul dus și întors.
 
 [Verifică perioadele optime pentru azi →](/)
         `
@@ -2949,17 +2666,11 @@ Unii dintre cei mai frumoși crapi i-am prins la 20 km de București, nu în Del
         readTime: 7,
         keywords: ['de ce nu musca pestii', 'nu prind nimic', 'pescuit fara rezultate', 'probleme pescuit', 'cand musca pestii', 'sfaturi pescuit'],
         content: `
-Am avut o zi în care am stat 8 ore și am plecat cu zero. Opt ore. Zero mușcături.
+Începe cu ceea ce poți observa. Verifică dacă momeala a rămas pe cârlig și dacă montura a ajuns la adâncimea dorită.
 
-De atunci am învățat să analizez DE CE nu mușcă, nu doar să mă plâng că nu mușcă.
+## Cauza 1: Schimbarea vremii
 
-## Cauza 1: Presiunea Atmosferică
-
-**Problema:** Presiunea în scădere rapidă = pești inactivi.
-
-**Cum verifici:** Orice aplicație meteo. Caută "presiune în scădere".
-
-**Soluția:** Nu te duce când presiunea scade cu peste 5 hPa în 12 ore. Așteaptă să se stabilizeze.
+Compară vântul, aspectul suprafeței apei și prognoza de la începutul partidei cu situația actuală. O variație de presiune singură nu explică absența trăsăturilor. Vezi [cum se citește presiunea](/blog/presiunea-atmosferica-pescuit).
 
 ## Cauza 2: Ora Greșită
 
@@ -3361,7 +3072,7 @@ Fir gros = zero șanse. Subtilitate maximă.
 
 Să prinzi un lin e realizare. Serios.
 
-Am pescuit zile întregi pentru un singur lin. Și a meritat fiecare minut.
+La final, notează adâncimea și distanța față de marginea vegetației, pentru a putea regăsi vadul la următoarea ieșire.
 
 E peștele care te face să apreciezi arta pescuitului, nu doar captura.
 
@@ -3535,7 +3246,7 @@ Ieftin, accesibil, distractiv. Și când prinzi unul de 500g+ pe ultralight? Dep
         readTime: 8,
         keywords: ['pescuit din barca', 'pescuit barca', 'pescuit lacul din barca', 'cum pescuiesc din barca', 'echipament pescuit barca'],
         content: `
-Prima dată când am pescuit din barcă, am prins de 5 ori mai mult decât de pe mal. Accesul la zone imposibil de atins de pe uscat face toată diferența.
+O barcă îți permite să schimbi unghiul de lansare față de mal. Înainte de a alege un post, identifică traseul de întoarcere și verifică regulile de navigație pentru zona vizată.
 
 ## De Ce Barca Schimbă Totul
 
@@ -3866,7 +3577,7 @@ Alegerea potrivită (aromă, mărime, tip) în funcție de condiții face difere
         readTime: 7,
         keywords: ['cum aleg lanseta', 'lanseta pescuit', 'ce lanseta sa cumpar', 'lanseta crap', 'lanseta spinning', 'lanseta feeder'],
         content: `
-Am avut 15 lansete în viață. Am învățat pe pielea mea ce merge și ce nu. Iată ghidul pe care l-aș fi vrut când am început.
+Pentru a compara două lansete, pornește de la montura pe care o vei lansa, spațiul de pe mal și lungimea disponibilă pentru transport.
 
 ## Anatomia Lansetei
 
@@ -4204,7 +3915,7 @@ Cea mai importantă funcție. Testează!
         readTime: 6,
         keywords: ['noduri pescuit', 'nod palomar', 'nod clinch', 'cum leg carligul', 'nod pescuit crap', 'noduri puternice'],
         content: `
-Am pierdut cel mai mare crap din viața mea din cauza unui nod prost. De atunci, nodurile sunt religie pentru mine.
+Alege nodul după ce vrei să unești: două fire, un cârlig cu ochet sau o nălucă. Verifică felul în care se așază spirele înainte de a strânge.
 
 ## De Ce Contează Nodurile
 
@@ -5258,7 +4969,7 @@ Planifică-ți timpurile libere în jurul acestor date.
         readTime: 6,
         keywords: ['catch and release', 'eliberare pesti', 'pescuit responsabil', 'cum eliberez pestele', 'conservare pesti'],
         content: `
-Cel mai mare crap pe care l-am prins l-am eliberat. 14.2 kg, 15 ani vechime estimată. Am lăsat un rege să rămână rege.
+Pregătirea pentru eliberare începe înainte de lansare. Decide unde vei ține minciogul și uneltele necesare pentru scoaterea cârligului.
 
 ## De Ce Catch and Release
 
@@ -7493,7 +7204,7 @@ Constanța și litoralul oferă un pescuit unic în România — singurul loc un
 - **Specii**: Chefal, guvid, lufar (august-noiembrie)
 - **Tehnici**: Spinning pentru lufar, fund pentru guvid
 - **Nocturn**: Excelent — lumina portuară atrage peștii
-- **Sfat**: Noaptea cu perioadă majoră = lufar garantat
+- **Sfat**: Notează ora și direcția curentului când observi atacuri la suprafață.
 
 ### 3. Zona Tăbăcărie
 - **Acces**: Lac + canal spre mare
@@ -8474,141 +8185,42 @@ E ultima fereastră mare de pescuit din 2026 unde poți prinde crap mare consist
     },
     {
         slug: 'solunar-decembrie-2026-ghid',
-        title: 'Solunar Decembrie 2026 - Pescuit de Iarnă pe Ore',
-        excerpt: 'Decembrie 2026: pescuitul de iarnă nu e pentru toți. Dar pentru cei care merg, recompensele sunt mari.',
+        title: 'Solunar decembrie 2026: două ore la apă în weekendul 26–27 decembrie',
+        excerpt: 'București și Cluj-Napoca au același scor în ultimul weekend din decembrie. Câte minute din perioada majoră prinzi dacă poți sta doar între 13:00 și 15:00?',
         date: '2026-02-01',
-        updated: '2026-10-29',
+        updated: '2026-12-21',
+        reviewedForAds: true,
         author: 'Echipa Calendar Solunar',
         category: 'Calendar',
-        readTime: 6,
-        keywords: ['solunar decembrie 2026', 'calendar pescuit decembrie', 'pescuit decembrie', 'luna plina decembrie 2026', 'zile bune pescuit decembrie', 'pescuit iarna decembrie'],
+        readTime: 2,
+        keywords: ['solunar decembrie 2026', 'calendar pescuit decembrie', 'pescuit de iarnă'],
         content: `
-Decembrie e luna extremelor. Frig, zile scurte, lacuri pustii. Dar peștii sunt acolo. Și cei care îndrăznesc, prind trofee pe care vara nu le-ai visa.
+Pe 26 și 27 decembrie 2026, calendarul arată 4/5 atât pentru București, cât și pentru Cluj-Napoca. Dacă duminică trebuie să pleci de pe mal la 15:00, pierzi însă peste jumătate din perioada majoră de după-amiază în ambele orașe.
 
-## De Ce Decembrie Merită
+## Program fix între 13:00 și 15:00
 
-**1. Trofeele hibernează lent** — Crapii mari se mișcă rar dar când mușcă, mușcă bine.
+Am folosit coordonatele celor două orașe din selectorul calendarului. Din fiecare perioadă majoră am păstrat doar partea cuprinsă între prima lansare și momentul în care trebuie să strângi. Toate orele sunt ale României.
 
-**2. Zero competiție** — Ești singurul nebun pe lac. Și asta e avantajul tău.
+| Loc și dată | Perioadă majoră de zi | Timp în program |
+|---|---|---|
+| București, 26 dec. | 13:10–15:10 | 110 min |
+| București, 27 dec. | 14:05–16:05 | 55 min |
+| Cluj-Napoca, 26 dec. | 13:20–15:20 | 100 min |
+| Cluj-Napoca, 27 dec. | 14:15–16:15 | 45 min |
 
-**3. Știuca e la maxim** — Apa rece e mediul ei natural. Agresivă și puternică.
+Sâmbătă câștigi 55 de minute de suprapunere față de duminică în fiecare oraș. Acesta este un calcul de timp disponibil. Nu înseamnă că vei avea de două ori mai multe trăsături.
 
-**4. Aer curat, liniște totală** — Pescuitul de iarnă e meditație.
+## Dacă poți muta plecarea de pe mal
 
-## Fazele Lunii în Decembrie 2026
+Duminică, un program între 14:00 și 16:00 oferă 115 minute de suprapunere în București și 105 în Cluj-Napoca. Față de programul inițial, câștigi exact o oră în fiecare loc. Merită verificat însă și câtă lumină rămâne după ce strângi.
 
-| Fază | Data | Rating Pescuit |
-|------|------|---------------|
-| Ultimul Pătrar | 1 Decembrie | 3/5 |
-| Luna Nouă | 9 Decembrie (Miercuri) | 5/5 |
-| Primul Pătrar | 17 Decembrie | 3/5 |
-| Luna Plină | 24 Decembrie (Joi) | 5/5 |
-| Ultimul Pătrar | 30 Decembrie | 3/5 |
+Pe 27 decembrie, apusul calculat este la 16:42 în București și 16:43 în Cluj-Napoca. Dacă termini la 16:00 și strângi echipamentul în 15 minute, mai rămân 27, respectiv 28 de minute până la apus. Ia în calcul distanța de la apă la mașină și relieful malului.
 
-## Zilele de Top în Decembrie 2026
+## O alternativă înainte de weekend
 
-### Top 1: 8-10 DECEMBRIE (Marți-Joi Luna Nouă)
+Joi, 24 decembrie, intervalul major din timpul zilei este 11:05–13:05 la București și 11:15–13:15 la Cluj-Napoca. Cu același program de la 13:00 la 15:00 prinzi numai 5 sau 15 minute, chiar dacă nota zilei este 5/5.
 
-**De ce:** Luna nouă pe 9 decembrie. Zile scurte dar perioadele majore de prânz sunt intense.
-
-**Ce merge:**
-- Știucă — regina iernii, spinning cu shad-uri
-- Biban — jigging vertical, twistere mici
-- Crap — ocazional, pe boilies picante
-
-**Sfat:** Concentrează totul în intervalul 10:00-14:00. Sunt cele 4 ore care contează.
-
-### Top 2: 23-24 DECEMBRIE (Miercuri-Joi Luna Plină)
-
-**De ce:** Luna plină de Crăciun. Dacă vremea permite, e o sesiune memorabilă.
-
-**Ce merge:**
-- Știucă — luna luminează, vânează activ
-- Crap de iarnă — trofeu garantat dacă ai răbdare
-- Biban în stol
-
-**Sfat:** Sesiune scurtă de dimineață (8:00-13:00), apoi acasă la familie. Sau pescuit nocturn de Ajun pentru aventurieri.
-
-### Top 3: 12-13 DECEMBRIE (Weekend)
-
-**De ce:** Weekend post-lună nouă, inerție de activitate.
-
-**Ce merge:**
-- Știucă pe canale
-- Biban — productiv
-- Clean pe albie
-
-## Orele Optime în Decembrie
-
-**Dimineața:** 9:00 - 11:00 4/5
-- Soarele trebuie să apară bine
-- Apa se încălzește minimal
-- Pregătire pentru fereastra de prânz
-
-**Prânz:** 11:00 - 14:00 5/5
-- SINGURA fereastră cu adevărat productivă
-- Maxim de temperatură zilnică
-- Concentrează TOTUL aici
-
-**Seara:** 14:00 - 16:00 3/5
-- Se închide rapid
-- Ultimele șanse
-- Apus devreme (16:30)
-
-**Noaptea:** 1/5 (doar dedicați)
-- Frig extrem
-- Doar dacă ai echipament profesionist
-
-## Specii de Vizat în Decembrie
-
-**Știucă** 5/5
-- REGINA absolută
-- Shad-uri 12-18 cm, mișcare lentă
-- Pauze lungi de 5-10 secunde
-
-**Biban** 4/5
-- Activ tot anul
-- Twistere mici 3-5 cm
-- Jigging vertical pe canale
-
-**Crap** 3/5
-- Mișcări rare dar mușcături decisive
-- Boilies mici, aromă picantă
-- Un singur crap = trofeu de Crăciun
-
-**Clean** 3/5
-- Pe albie, zone cu curent lent
-- Momeli mici
-- Răbdare extremă
-
-## Echipament Decembrie
-
-**Obligatoriu:**
-- Îmbrăcăminte termică 3 straturi
-- Cizme de cauciuc căptușite
-- Mănuși impermeabile
-- Termos mare (ceai cald, supă)
-- Încălzitoare de mâini chimice
-
-**Pescuit:**
-- Fire mai subțiri (apa limpede)
-- Plumbi mai grei (curent lent dar constant)
-- Nadă minimă (lingurițe)
-- Momeli mici (10mm boilies, viermișor)
-
-## Calendar Solunar Decembrie 2026 - Verificare
-
-Pentru perioade majore și minore exacte, verifică zilnic pe [Calendar Solunar](/).
-
-## Sfatul Lunii Decembrie
-
-**Dacă mergi o singură dată în decembrie, alege 9 decembrie.**
-
-Luna nouă, zi de mijloc de săptămână (liniște pe lac), perioadele majore de prânz la maxim. 4 ore focusate (10:00-14:00) pot produce pescuitul anului.
-
-Și dacă prinzi un crap de iarnă — e cel mai frumos cadou de Crăciun pe care ți-l poți face.
-
-[Verifică calendarul solunar pentru decembrie 2026 →](/)
+Orele sunt estimări calculate pentru punctele de referință din orașe. Pentru altă apă, compară [intervalele din planificator](/prognoza) cu timpul real de acces și verifică separat condițiile meteo și accesul permis.
         `
     },
     {

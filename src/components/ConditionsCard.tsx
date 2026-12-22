@@ -1,79 +1,42 @@
-/**
- * Cardul „Conditii meteo" din designul Solunar Mobile:
- * metrici (aer, apa estimata, vant, presiune) + sectiunea de presiune pe 30h
- * cu sparkline si interpretare + sfatul zilei. Server component.
- */
+import type { WeatherData } from '@/lib/weather';
+import { formatTime } from '@/lib/solunar';
 
-import { WeatherData, getWindDirectionString } from '@/lib/weather';
-import { PressureHistory, pressureTrendLabel } from '@/lib/pressure';
-
-interface ConditionsCardProps {
-    weather: WeatherData;
-    history: PressureHistory;
-    advice: string;
-}
-
-const TONE_COLOR: Record<'good' | 'bad' | 'neutral', string> = {
-    good: '#7DD3A8',
-    bad: '#E8A15C',
-    neutral: '#B9C0D0',
-};
-
-export default function ConditionsCard({ weather, history, advice }: ConditionsCardProps) {
-    const { series, trend6h } = history;
-    const { arrow, text, tone } = pressureTrendLabel(trend6h);
-
-    let sparkD = '';
-    if (series.length >= 2) {
-        const vals = series.map((s) => s.p);
-        const mn = Math.min(...vals);
-        const range = Math.max(1, Math.max(...vals) - mn);
-        series.forEach((s, i) => {
-            const x = (i / (series.length - 1)) * 320;
-            const y = 27 - ((s.p - mn) / range) * 22;
-            sparkD += (i ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
-        });
-    }
-
-    const metrics = [
-        { value: `${weather.temperature}°`, label: 'Aer' },
-        { value: `~${weather.waterTemp}°`, label: 'Apă est.' },
-        { value: `${weather.windSpeed} km/h`, label: `Vânt ${getWindDirectionString(weather.windDirection)}` },
-        { value: String(weather.pressure), label: 'hPa' },
-    ];
-
+export default function ConditionsCard({ weather }: { weather: WeatherData | null }) {
     return (
-        <div className="dc-card taste-surface p-4">
-            <div className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#8C96AB]">
-                Condiții meteo
-            </div>
-            <div className="mt-3 grid grid-cols-4 gap-2">
-                {metrics.map((m) => (
-                    <div key={m.label}>
-                        <div className="text-base font-semibold tabular-nums text-white">{m.value}</div>
-                        <div className="mt-0.5 text-[10px] text-[#8C96AB]">{m.label}</div>
-                    </div>
-                ))}
-            </div>
-            <div className="mt-3.5 border-t border-[#94AADC]/10 pt-3">
-                <div className="flex items-center justify-between">
-                    <div className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#8C96AB]">
-                        Presiune ultimele 30h
-                    </div>
-                    <div className="text-xs font-semibold tabular-nums" style={{ color: TONE_COLOR[tone] }}>
-                        {arrow} {trend6h > 0 ? '+' : ''}{trend6h} hPa/6h
-                    </div>
-                </div>
-                {sparkD && (
-                    <svg viewBox="0 0 320 30" preserveAspectRatio="none" className="mt-2 block h-[30px] w-full">
-                        <path d={sparkD} style={{ fill: 'none', stroke: '#93B4E8', strokeWidth: 1.4 }} />
-                    </svg>
-                )}
-                <div className="mt-1.5 text-[10.5px] text-[#8C96AB]">{text}</div>
-                <div className="mt-2.5 rounded-xl border border-[#7DD3A8]/[0.18] bg-[#7DD3A8]/[0.07] px-3 py-2 text-[11.5px] leading-normal text-[#C9E8D6]">
-                    {advice}
-                </div>
-            </div>
-        </div>
+        <section className="card-panel p-5">
+            <h2 className="text-sm font-bold text-white">
+                Prognoză meteo{weather && ` · ora ${formatTime(weather.time)}`}
+            </h2>
+            {weather ? (
+                <>
+                    <dl className="my-4 grid grid-cols-3 gap-2 text-sm">
+                        {[
+                            ['Aer', `${weather.temperature}°C`],
+                            [`Vânt ${weather.windDirection}`, `${weather.windSpeed} km/h`],
+                            ['Presiune', `${weather.pressure} hPa`],
+                        ].map(([label, value]) => (
+                            <div key={label}>
+                                <dt className="text-xs text-slate-400">{label}</dt>
+                                <dd className="mt-1 font-semibold tabular-nums text-white">{value}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                    {weather.pressureChange !== null && (
+                        <p className="mb-3 text-sm text-slate-300">
+                            Variație estimată în 6 ore: {weather.pressureChange > 0 ? '+' : ''}{weather.pressureChange.toLocaleString('ro-RO')} hPa
+                        </p>
+                    )}
+                    <p className="text-xs leading-relaxed text-slate-400">
+                        <a className="underline" href="https://www.met.no/en">MET Norway</a>
+                        {' · '}<a className="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+                        {' · '}Valori rotunjite, vânt convertit din m/s, variație calculată la nivelul mării.
+                    </p>
+                </>
+            ) : (
+                <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                    Nu avem prognoza pentru această zi și locație. Intervalele solunare se calculează separat, din poziția Lunii.
+                </p>
+            )}
+        </section>
     );
 }

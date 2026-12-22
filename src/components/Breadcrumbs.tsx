@@ -1,4 +1,3 @@
-import Link from 'next/link';
 
 interface BreadcrumbItem {
     label: string;
@@ -31,9 +30,9 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
                         <li key={index} className="flex items-center gap-1.5">
                             {index > 0 && <span className="text-night-600">/</span>}
                             {item.href && index < items.length - 1 ? (
-                                <Link href={item.href} className="hover:text-amber-400 transition-colors">
+                                <a href={item.href} className="hover:text-amber-400 transition-colors">
                                     {item.label}
-                                </Link>
+                                </a>
                             ) : (
                                 <span className="text-night-300">{item.label}</span>
                             )}

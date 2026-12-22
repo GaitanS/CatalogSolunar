@@ -3,29 +3,21 @@ import Link from 'next/link';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import BlogArticleGrid from '@/components/BlogArticleGrid';
 import { getAllArticles, getMonthlyArticles } from '@/data/blogArticles';
-
+import { monthlySeoLandingPages } from '@/data/seoLandingPages';
+import { middayOf, todayInRomania } from '@/lib/sunTimes';
 // Evergreen index — regenerate hourly so the "recommended" month stays current.
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-    title: 'Ghiduri Pescuit 2026 - Solunar pe Luni, Specii și Tehnici',
-    description: 'Ghiduri de pescuit 2026: calendar solunar pe luni cu zile bune și ore optime, faze lunare, plus ghiduri pe specii și tehnici de pescuit.',
-    keywords: [
-        'ghiduri pescuit 2026', 'solunar 2026 pe luni', 'calendar pescuit 2026',
-        'calendar solunar 2026', 'zile bune pescuit', 'ore optime pescuit',
-        'sfaturi pescuit', 'tehnici pescuit',
-        'pescuit crap', 'pescuit salau', 'pescuit pastrav',
-        'cele mai bune ore pescuit', 'sezon pescuit 2026',
-        'cand se deschide sezonul de pescuit', 'pescuit method feeder',
-        'presiune atmosferica pescuit', 'de ce nu musca pestii',
-    ],
+    title: 'Ghiduri de pescuit pe luni, specii și tehnici',
+    description: 'Cum interpretezi solunarul, alegi locul de pescuit și compari rezultatele. Ghiduri pe luni, specii și tehnici.',
     alternates: {
         canonical: 'https://calendarsolunar.ro/blog',
     },
     openGraph: {
         type: 'website',
-        title: 'Ghiduri Pescuit 2026 — Solunar pe Luni, Specii și Tehnici',
-        description: 'Calendar solunar 2026 pe luni, ore bune de pescuit, faze lunare și ghiduri practice pentru pescari.',
+        title: 'Ghiduri de pescuit pe luni, specii și tehnici',
+        description: 'Explicații despre perioadele solunare, vreme și alegerea locului de pescuit.',
         url: 'https://calendarsolunar.ro/blog',
     },
 };
@@ -37,12 +29,13 @@ export default function BlogPage() {
     const monthlyArticles = getMonthlyArticles();
     // Highlight the current month (or next month from the 24th) instead of a
     // hardcoded one, so the index never looks frozen on a past month.
-    const now = new Date();
+    const now = middayOf(todayInRomania());
     const priorityIdx = now.getDate() >= 24 ? (now.getMonth() + 1) % 12 : now.getMonth();
     const prioritySlug = MONTH_SLUGS[priorityIdx];
     const priorityName = prioritySlug.charAt(0).toUpperCase() + prioritySlug.slice(1);
     const priorityYear = now.getMonth() === 11 && now.getDate() >= 24 ? now.getFullYear() + 1 : now.getFullYear();
-    const highlightedMonthlyArticle = monthlyArticles.find(article => article.slug === `solunar-${prioritySlug}-2026-ghid`) || monthlyArticles[0];
+    const highlightedMonthlyArticle = monthlyArticles.find(article => article.slug === `solunar-${prioritySlug}-${priorityYear}-ghid`);
+    const landing = monthlySeoLandingPages.find(p => p.monthIndex === priorityIdx && p.year === priorityYear);
 
     // The monthly guides have their own grid above, so the library below
     // lists every other article exactly once.
@@ -72,30 +65,30 @@ export default function BlogPage() {
                         <div className="pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full bg-sky-300/10 blur-3xl" />
                         <p className="eyebrow relative">Ghiduri · {articles.length} articole</p>
                         <h1 className="relative mt-3 font-editorial text-4xl leading-[1.05] tracking-tight text-white md:text-6xl">
-                            Calendar Pescuit 2026
+                                Ghiduri de pescuit
                         </h1>
                         <p className="relative mt-5 max-w-[60ch] text-base leading-relaxed text-slate-300 md:text-lg">
-                            Calendar pescuit 2026 pe luni, zile bune, ore optime și ghiduri practice pentru fiecare specie importantă. Începe cu solunar {priorityName} {priorityYear}.
+                                Cum compari două zile de pescuit, ce înseamnă scorul și cum adaptezi montura la locul ales.
                         </p>
                     </div>
 
-                    {highlightedMonthlyArticle && (
+                    {landing && (
                         <Link
-                            href={`/blog/${highlightedMonthlyArticle.slug}`}
+                            href={`/${landing.slug}`}
                             className="interactive-lift card-panel group relative flex flex-col justify-between overflow-hidden p-6 sm:p-8 lg:col-span-5"
                             style={{ background: 'linear-gradient(160deg, rgba(242,206,114,0.16), rgba(242,206,114,0.04) 55%, rgba(15,23,42,0.5))' }}
                         >
                             <div className="relative">
                                 <p className="eyebrow !text-amber-200/80">Recomandat acum</p>
                                 <h2 className="mt-2 font-editorial text-2xl leading-snug text-white transition-colors group-hover:text-amber-100 md:text-[28px]">
-                                    Solunar {priorityName} {priorityYear} - calendar pescuit, zile bune și ore exacte
+                                    Solunar {priorityName} {priorityYear}
                                 </h2>
                                 <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                                    Pagina lunii {priorityName.toLowerCase()} răspunde direct căutărilor pentru solunar pescuit {priorityName.toLowerCase()} {priorityYear}, cu faze lunare, ferestre recomandate și specii active.
+                                    Perioadele majore și minore, faza Lunii și scorul fiecărei zile din tabelul lunar.
                                 </p>
                             </div>
                             <span className="mt-6 inline-flex w-fit rounded-xl bg-gradient-to-b from-[#F7DC92] to-[#E8BC5A] px-4 py-2.5 text-sm font-bold text-[#0b1120] shadow-[0_8px_24px_-8px_rgba(242,206,114,0.6)]">
-                                Vezi ghidul pentru {priorityName} {priorityYear} &rarr;
+                                Vezi calendarul pentru {priorityName} {priorityYear} &rarr;
                             </span>
                         </Link>
                     )}
@@ -107,7 +100,7 @@ export default function BlogPage() {
                         <div>
                             <p className="eyebrow">Pe luni</p>
                             <h2 className="mt-1.5 font-editorial text-2xl text-white md:text-[28px]">
-                                Solunar 2026 pe Luni
+                                Arhiva ghidurilor lunare din 2026
                             </h2>
                             <p className="mt-1 text-sm text-slate-400">
                                 Alege luna și vezi fazele lunii, zilele de top și orele recomandate.

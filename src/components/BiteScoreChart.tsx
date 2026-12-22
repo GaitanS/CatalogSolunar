@@ -1,24 +1,23 @@
 'use client';
 
 /**
- * Scor mușcătură pe ore — curbă 24h (0–100) cu vârful zilei și punctul „acum".
+ * Scor solunar pe ore — curbă 24h (0–100) cu vârful zilei și punctul „acum".
  * Design: card dark premium, accent auriu, în linia vizuală a redesign-ului mobil.
  */
 
 import { useEffect, useState } from 'react';
 import { DaySolunarData, formatTime } from '@/lib/solunar';
-import { computeBiteCurve, getBitePeak } from '@/lib/biteScore';
+import { computeBiteCurve, dayAxis, getBitePeak } from '@/lib/biteScore';
 
 interface BiteScoreChartProps {
     day: DaySolunarData;
-    pressureTrend6h?: number;
     isToday?: boolean;
 }
 
 const W = 320;
 const H = 64;
 
-export default function BiteScoreChart({ day, pressureTrend6h = 0, isToday = true }: BiteScoreChartProps) {
+export default function BiteScoreChart({ day, isToday = true }: BiteScoreChartProps) {
     const [now, setNow] = useState<Date | null>(null);
 
     useEffect(() => {
@@ -28,7 +27,8 @@ export default function BiteScoreChart({ day, pressureTrend6h = 0, isToday = tru
         return () => clearInterval(id);
     }, []);
 
-    const curve = computeBiteCurve(day, pressureTrend6h);
+    const axis = dayAxis(day.date);
+    const curve = computeBiteCurve(day);
     const peak = getBitePeak(curve, day);
 
     let lineD = '';
@@ -42,12 +42,10 @@ export default function BiteScoreChart({ day, pressureTrend6h = 0, isToday = tru
     let nowX = -20;
     let nowY = -20;
     if (isToday && now) {
-        const dayStart = new Date(day.date);
-        dayStart.setHours(0, 0, 0, 0);
-        const frac = Math.max(0, Math.min(1, (now.getTime() - dayStart.getTime()) / 86400000));
-        const fi = frac * 96;
+        const frac = axis.fraction(now);
+        const fi = frac * (curve.length - 1);
         const i0 = Math.floor(fi);
-        const v = curve[i0] + (curve[Math.min(96, i0 + 1)] - curve[i0]) * (fi - i0);
+        const v = curve[i0] + (curve[Math.min(curve.length - 1, i0 + 1)] - curve[i0]) * (fi - i0);
         nowX = frac * W;
         nowY = H - 3 - (v / 100) * (H - 8);
     }
@@ -55,7 +53,7 @@ export default function BiteScoreChart({ day, pressureTrend6h = 0, isToday = tru
     return (
         <div className="dc-card p-4">
             <div className="flex items-baseline justify-between">
-                <p className="text-[10px] text-night-400 uppercase font-bold tracking-wider">Scor mușcătură pe ore</p>
+                <p className="text-[10px] text-night-400 uppercase font-bold tracking-wider">Scor solunar pe ore</p>
                 <p className="text-[11px] font-semibold text-amber-300 tabular-nums">
                     vârf {formatTime(peak.time)} · scor {peak.score}
                 </p>
@@ -65,11 +63,15 @@ export default function BiteScoreChart({ day, pressureTrend6h = 0, isToday = tru
                 <path d={lineD} className="fill-none stroke-amber-300" strokeWidth={1.6} />
                 <circle cx={nowX} cy={nowY} r={3.2} className="fill-white stroke-white/30" strokeWidth={3} />
             </svg>
-            <div className="flex justify-between mt-1 text-[10px] text-night-400 tabular-nums">
-                <span>00</span><span>06</span><span>12</span><span>18</span><span>24</span>
+            <div className="relative flex justify-between mt-1 text-[10px] text-night-400 tabular-nums">
+                <span>00</span>
+                    {axis.ticks.map(({ label, percent }) => (
+                        <span className="absolute -translate-x-1/2" key={label} style={{ left: `${percent}%` }}>{label}</span>
+                    ))}
+                    <span>24</span>
             </div>
             <p className="text-[10px] text-night-400/80 mt-2 leading-relaxed">
-                Combină perioadele solunare, răsăritul și apusul, faza lunii și trendul presiunii.
+                Indice orientativ din faza Lunii, intervalele solunare și lumina zilei. Nu este o probabilitate de captură.
             </p>
         </div>
     );

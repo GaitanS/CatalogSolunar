@@ -3,8 +3,6 @@ import Link from 'next/link';
 import { getSolunarData, formatTime } from '@/lib/solunar';
 import { getAllCities } from '@/data/cities';
 import Breadcrumbs from '@/components/Breadcrumbs';
-import AdUnit from '@/components/AdUnit';
-import LazyAdUnit from '@/components/LazyAdUnit';
 import JsonLd from '@/components/JsonLd';
 import { KIND_LABELS, sunLocations, type SunLocationKind } from '@/data/sunLocations';
 import { addDays, formatClock, getSunDay, todayInRomania } from '@/lib/sunTimes';
@@ -150,9 +148,6 @@ export default function RasaritApusPage() {
                     <p className="text-slate-400 text-xs mt-2">Orele afișate sunt pentru București. Vezi tabelul de mai jos sau alege localitatea ta.</p>
                 </div>
 
-                {/* Ad: top in-content (eager) */}
-                <AdUnit slotId="2812628769" format="horizontal" className="mb-8" />
-
                 {/* City table */}
                 <h2 className="text-xl font-display font-bold text-white mb-4">Ore de Răsărit și Apus pe Orașe — {capitalizedDate}</h2>
                 <div className="overflow-x-auto card-panel taste-surface p-4 md:p-6 mb-8">
@@ -221,9 +216,6 @@ export default function RasaritApusPage() {
                         </p>
                     </div>
                 </section>
-
-                {/* Ad: bottom (lazy) */}
-                <LazyAdUnit slotId="1044977874" format="auto" className="mb-8" />
 
                 {/* FAQ */}
                 <section className="card-panel taste-surface p-6 md:p-8">

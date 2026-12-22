@@ -2,8 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Breadcrumbs from '@/components/Breadcrumbs';
-import AdUnit from '@/components/AdUnit';
-import LazyAdUnit from '@/components/LazyAdUnit';
 import JsonLd from '@/components/JsonLd';
 import { getAllCities } from '@/data/cities';
 import { KIND_LABELS, distanceKm, getSunLocation, sunLocations, type SunLocation } from '@/data/sunLocations';
@@ -268,8 +266,6 @@ export default async function SunLocationPage({ params }: { params: Promise<{ lo
                     </div>
                 </section>
 
-                <AdUnit slotId="2812628769" format="horizontal" className="mb-8" />
-
                 {/* Despre loc + pescuit */}
                 <div className="mb-8 grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-6">
                     <section className="card-panel p-6 md:p-8 lg:col-span-7">
@@ -361,8 +357,6 @@ export default async function SunLocationPage({ params }: { params: Promise<{ lo
                         </table>
                     </div>
                 </section>
-
-                <LazyAdUnit slotId="6301173988" format="rectangle" className="mb-8" />
 
                 {/* Pe tot anul */}
                 <section className="mb-8 grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-6">

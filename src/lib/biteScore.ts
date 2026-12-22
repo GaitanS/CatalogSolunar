@@ -1,37 +1,33 @@
-/**
- * Bite Score — scor mușcătură orar 0–100
- * Combină perioadele solunare, răsăritul/apusul soarelui, faza lunii
- * și trendul presiunii barometrice într-un singur scor pe ore.
- *
- * Adiție pură peste lib/solunar.ts — nu modifică logica existentă.
- */
-
+import { addDays, datePartsInRomania, startOfDayInRomania } from './sunTimes';
 import { DaySolunarData, SolunarPeriod } from '@/lib/solunar';
 
 const gauss = (t: number, c: number, sigma: number): number =>
     Math.exp(-((t - c) * (t - c)) / (2 * sigma * sigma));
 
-/**
- * Curba scorului de mușcătură pentru o zi: 97 puncte (pas de 15 minute, 00:00–24:00).
- * @param day Datele solunare ale zilei (getSolunarData)
- * @param pressureTrend6h Variația presiunii pe ultimele 6h în hPa (opțional, din lib/pressure.ts)
- */
-export function computeBiteCurve(day: DaySolunarData, pressureTrend6h = 0): number[] {
-    const dayStart = new Date(day.date);
-    dayStart.setHours(0, 0, 0, 0);
-    const start = dayStart.getTime();
+// A Romanian calendar day can last 23 or 25 hours when daylight saving changes.
+export function dayAxis(date: Date) {
+    const parts = datePartsInRomania(date);
+    const start = +startOfDayInRomania(parts);
+    const duration = +startOfDayInRomania(addDays(parts, 1)) - start;
+    const fraction = (time: Date) => Math.max(0, Math.min(1, (+time - start) / duration));
+    // The clock changes before 06:00, so count back from the next midnight.
+    const ticks = [6, 12, 18].map(hour => ({
+        label: String(hour).padStart(2, '0'),
+        percent: 100 * (1 - (24 - hour) * 3600000 / duration),
+    }));
+    return { start, duration, fraction, ticks };
+}
+
+export function computeBiteCurve(day: DaySolunarData): number[] {
+    const { start, duration } = dayAxis(day.date);
 
     // Follows the day rating: +8 around new/full moon (5/5), -8 around the quarters (1/5).
     const phaseBoost = (day.overallRating - 3) * 4;
 
-    let pBoost = 0;
-    if (pressureTrend6h <= -1.5) pBoost = 8;      // presiune în scădere = hrănire activă
-    else if (pressureTrend6h >= 1.5) pBoost = -6; // presiune în creștere = activitate redusă
-
     const pts: number[] = [];
-    for (let i = 0; i <= 96; i++) {
+    for (let i = 0; i <= duration / 900000; i++) {
         const t = start + i * 900000;
-        let s = 16 + phaseBoost + pBoost;
+        let s = 16 + phaseBoost;
         for (const p of day.majorPeriods) {
             const c = (p.start.getTime() + p.end.getTime()) / 2;
             s += 46 * gauss(t, c, 4200000);
@@ -51,9 +47,7 @@ export function computeBiteCurve(day: DaySolunarData, pressureTrend6h = 0): numb
 export function getBitePeak(curve: number[], day: DaySolunarData): { time: Date; score: number } {
     let bestI = 0;
     curve.forEach((v, i) => { if (v > curve[bestI]) bestI = i; });
-    const dayStart = new Date(day.date);
-    dayStart.setHours(0, 0, 0, 0);
-    return { time: new Date(dayStart.getTime() + bestI * 900000), score: Math.round(curve[bestI]) };
+    return { time: new Date(dayAxis(day.date).start + bestI * 900000), score: Math.round(curve[bestI]) };
 }
 
 /**

@@ -19,7 +19,7 @@ export default function ConfidentialitatePage() {
                         <div className="card-panel p-6 md:p-8 space-y-6 text-night-300 leading-relaxed">
 
                             <p className="text-night-400 text-sm">
-                                Ultima actualizare: 20 noiembrie 2026
+                            Ultima actualizare: 21 decembrie 2026
                             </p>
 
                             <section>
@@ -36,8 +36,9 @@ export default function ConfidentialitatePage() {
                                 <h2 className="text-xl font-display font-bold text-white mb-3">2. Date Colectate</h2>
                                 <p>Putem colecta următoarele tipuri de date:</p>
                                 <ul className="list-disc list-inside space-y-2 mt-3 ml-2">
-                                    <li><strong className="text-white">Date de localizare:</strong> Doar cu acordul dumneavoastră explicit, pentru a oferi calcule solunar personalizate.</li>
-                                    <li><strong className="text-white">Date de utilizare:</strong> Pagini vizitate, timp petrecut pe site, dispozitiv utilizat (prin Google Analytics).</li>
+                                <li><strong className="text-white">Locație:</strong> Orașul și coordonatele selectate se transmit serverului în adresa paginii. Localizarea prin dispozitiv se face la cerere, cu permisiunea browserului. Coordonatele pot rămâne în istoric sau în adresa distribuită.</li>
+                                <li><strong className="text-white">Meteo:</strong> Pentru prognoză, serverul solicită date de la MET Norway pe baza coordonatelor rotunjite la două zecimale.</li>
+                                <li><strong className="text-white">Jurnal:</strong> Specia, greutatea, ora, localitatea, faza Lunii și tipul perioadei sunt păstrate local în browser. Puteți șterge capturi individual sau toate datele site-ului din browser.</li>
                                     <li><strong className="text-white">Date de contact:</strong> Nume și email, doar dacă ne scrieți pe e-mail.</li>
                                 </ul>
                             </section>
@@ -48,7 +49,6 @@ export default function ConfidentialitatePage() {
                                 <ul className="list-disc list-inside space-y-2 mt-3 ml-2">
                                     <li>Furnizarea și îmbunătățirea serviciilor noastre</li>
                                     <li>Personalizarea experienței utilizatorului</li>
-                                    <li>Analiză statistică agregată</li>
                                     <li>Răspunsuri la solicitările dumneavoastră</li>
                                 </ul>
                             </section>
@@ -56,22 +56,15 @@ export default function ConfidentialitatePage() {
                             <section>
                                 <h2 className="text-xl font-display font-bold text-white mb-3">4. Cookie-uri</h2>
                                 <p>
-                                    Site-ul utilizează cookie-uri pentru funcționalitate de bază și analiză. Cookie-urile sunt fișiere text mici stocate în browserul dumneavoastră.
-                                </p>
-                                <p className="mt-3">
-                                    Tipuri de cookie-uri utilizate:
-                                </p>
-                                <ul className="list-disc list-inside space-y-2 mt-3 ml-2">
-                                    <li><strong className="text-white">Esențiale:</strong> Necesare pentru funcționarea site-ului</li>
-                                    <li><strong className="text-white">Analitice:</strong> Google Analytics pentru înțelegerea utilizării</li>
-                                    <li><strong className="text-white">Publicitate:</strong> Google AdSense pentru afișarea de reclame relevante</li>
-                                </ul>
+                                Pentru jurnal folosim stocarea locală a browserului. Vedeți <a className="text-moon underline" href="/cookies">politica de cookie-uri și stocare</a> pentru detalii despre publicitate și ștergerea datelor.
+                            </p>
                             </section>
 
                             <section>
                                 <h2 className="text-xl font-display font-bold text-white mb-3">5. Google AdSense</h2>
                                 <p>
-                                    Utilizăm Google AdSense pentru afișarea de reclame. Google poate utiliza cookie-uri pentru a afișa reclame bazate pe vizitele anterioare pe acest site sau pe alte site-uri.
+                                Pe anumite pagini folosim Google AdSense. Google și partenerii săi pot utiliza cookie-uri, identificatori și adresa IP pentru difuzarea și măsurarea anunțurilor. Personalizarea poate ține cont de vizite anterioare pe acest site sau pe alte site-uri, în funcție de consimțământ.
+                                {' '}<a className="text-moon underline" href="https://policies.google.com/technologies/partner-sites?hl=ro">Cum utilizează Google datele pe site-urile partenere</a>.
                                 </p>
                                 <p className="mt-3">
                                     Puteți renunța la publicitatea personalizată vizitând <a href="https://www.google.com/settings/ads" className="text-moon hover:underline" target="_blank" rel="noopener noreferrer">Setări reclame Google</a>.

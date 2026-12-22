@@ -6,8 +6,6 @@ import RatingBars from '@/components/RatingBars';
 import MoonIcon from '@/components/MoonIcon';
 import MiniMoon from '@/components/MiniMoon';
 import Breadcrumbs from '@/components/Breadcrumbs';
-import AdUnit from '@/components/AdUnit';
-import LazyAdUnit from '@/components/LazyAdUnit';
 import JsonLd from '@/components/JsonLd';
 import Link from 'next/link';
 
@@ -142,7 +140,6 @@ export default function LunarPage() {
                 </div>
 
                 {/* Top Ad (eager) */}
-                <AdUnit slotId="2812628769" format="horizontal" className="mb-8 max-w-2xl mx-auto" />
                 {/* Today's Moon Info */}
                 <div className="card-panel p-6 md:p-8 mb-8 max-w-2xl mx-auto">
                     <div className="flex flex-col md:flex-row items-center gap-6">
@@ -204,7 +201,6 @@ export default function LunarPage() {
                 )}
 
                 {/* Middle Ad (lazy) */}
-                <LazyAdUnit slotId="6301173988" format="rectangle" className="mb-8 max-w-2xl mx-auto" />
                 {/* Calendar Grid — celule cu mini-luni (design Solunar Mobile) */}
                 <div className="card-panel p-3 md:p-5 max-w-4xl mx-auto">
                     <div className="mb-1.5 grid grid-cols-7 gap-0.5">
@@ -409,7 +405,6 @@ export default function LunarPage() {
                 </section>
 
                 {/* Bottom Ad (lazy) */}
-                <LazyAdUnit slotId="1044977874" format="auto" className="mb-8 max-w-2xl mx-auto" />
                 {/* CTA */}
                 <div className="text-center mt-12">
                     <a

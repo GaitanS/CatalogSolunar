@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Cardul „Activitate pescuit" din designul Solunar Mobile:
+ * Cardul „Activitate estimată" din designul Solunar Mobile:
  * rating cu bare crescatoare + banda live cu perioada activa / countdown
  * pana la urmatoarea perioada (punct auriu pulsand).
  */
@@ -36,7 +36,7 @@ export default function ActivityNowCard({ day, isToday }: ActivityNowCardProps) 
         const next = all.find((p) => p.start > now);
         if (active) {
             cdLine1 = `Perioadă ${typeName(active.type)} activă acum` + (isGoldenPeriod(active, day) ? ' ✦' : '');
-            cdLine2 = `se încheie la ${formatTime(active.end)} · peștii se hrănesc`;
+            cdLine2 = `se încheie la ${formatTime(active.end)}`;
         } else if (next) {
             const ms = next.start.getTime() - now.getTime();
             const h = Math.floor(ms / 3600000);
@@ -48,9 +48,9 @@ export default function ActivityNowCard({ day, isToday }: ActivityNowCardProps) 
             cdLine2 = 'vezi prognoza pentru mâine';
         }
     } else if (all.length) {
-        // Inainte de hidratare sau pentru alta zi: cea mai buna fereastra a zilei.
-        const best = day.majorPeriods[0] || all[0];
-        cdLine1 = 'Cea mai bună fereastră';
+        // Inainte de hidratare sau pentru alta zi: preferam un interval pe lumina.
+        const best = all.find(p => p.type === 'major' && p.end > day.sunrise && p.start < day.sunset) || day.majorPeriods[0] || all[0];
+        cdLine1 = 'Interval solunar';
         cdLine2 = `${formatTime(best.start)} – ${formatTime(best.end)} · perioadă ${typeName(best.type)}`;
     }
 

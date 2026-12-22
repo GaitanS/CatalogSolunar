@@ -3,7 +3,6 @@
  * Chips albastre; speciile cu pagina proprie devin linkuri interne (SEO).
  */
 
-import Link from 'next/link';
 
 interface SpeciesChipsProps {
     fish: string[];
@@ -40,9 +39,9 @@ export default function SpeciesChips({ fish }: SpeciesChipsProps) {
                 {names.map((name) => {
                     const href = FISH_SLUG_MAP[name];
                     return href ? (
-                        <Link key={name} href={href} className={`${chipClass} transition-colors hover:border-[#93B4E8]/50 hover:text-white`}>
+                        <a key={name} href={href} className={`${chipClass} transition-colors hover:border-[#93B4E8]/50 hover:text-white`}>
                             {name}
-                        </Link>
+                        </a>
                     ) : (
                         <span key={name} className={chipClass}>{name}</span>
                     );

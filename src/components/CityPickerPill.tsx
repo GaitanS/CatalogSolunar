@@ -6,12 +6,11 @@
  * Navigheaza identic cu LocationPicker (parametrii lat/lng/loc din URL).
  */
 
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { locations, type Location } from '@/data/locations';
 
 export default function CityPickerPill() {
-    const router = useRouter();
     const pathname = usePathname();
     const searchParams = useSearchParams();
     const [open, setOpen] = useState(false);
@@ -25,7 +24,7 @@ export default function CityPickerPill() {
         params.set('lng', String(lng));
         params.set('loc', name);
         params.delete('d');
-        router.push(`${pathname}?${params.toString()}`);
+        window.location.assign(`${pathname}?${params.toString()}`);
         setOpen(false);
     };
 
@@ -35,7 +34,7 @@ export default function CityPickerPill() {
         navigator.geolocation.getCurrentPosition(
             (pos) => {
                 setLoading(false);
-                navigateTo(pos.coords.latitude, pos.coords.longitude, 'Locația Mea');
+                navigateTo(Number(pos.coords.latitude.toFixed(2)), Number(pos.coords.longitude.toFixed(2)), 'Locația Mea');
             },
             () => setLoading(false)
         );
@@ -45,13 +44,13 @@ export default function CityPickerPill() {
         <>
             <button
                 onClick={() => setOpen(true)}
-                className="glass-chip flex items-center gap-[7px] rounded-full px-[13px] py-2 text-[12.5px] font-semibold text-[#EEF1F7] transition-colors hover:bg-white/10 md:px-4 md:py-2.5 md:text-[13.5px]"
+                className="glass-chip max-w-[155px] break-words flex items-center gap-[7px] rounded-full px-[13px] py-2 text-[12.5px] font-semibold text-[#EEF1F7] transition-colors hover:bg-white/10 md:px-4 md:py-2.5 md:text-[13.5px]"
             >
                 <span
                     className="h-1.5 w-1.5 rounded-full"
                     style={{ background: '#F2CE72', boxShadow: '0 0 8px rgba(242,206,114,0.7)' }}
                 />
-                {currentName}
+                <span className="min-w-0 truncate">{currentName}</span>
                 <span className="text-[10px] text-[#8C96AB]">▾</span>
             </button>
 

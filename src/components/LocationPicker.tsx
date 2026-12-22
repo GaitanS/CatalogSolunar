@@ -34,8 +34,8 @@ export default function LocationPicker() {
                 (position) => {
                     const { latitude, longitude } = position.coords;
                     const params = new URLSearchParams(searchParams);
-                    params.set('lat', latitude.toString());
-                    params.set('lng', longitude.toString());
+                    params.set('lat', latitude.toFixed(2));
+                    params.set('lng', longitude.toFixed(2));
                     params.set('loc', 'Locația Mea');
 
                     router.push(`${pathname}?${params.toString()}`);

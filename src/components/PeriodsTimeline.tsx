@@ -9,7 +9,7 @@
 
 import { useEffect, useState } from 'react';
 import { DaySolunarData, SolunarPeriod, formatTime } from '@/lib/solunar';
-import { isGoldenPeriod } from '@/lib/biteScore';
+import { dayAxis, isGoldenPeriod } from '@/lib/biteScore';
 
 interface PeriodsTimelineProps {
     day: DaySolunarData;
@@ -25,9 +25,8 @@ export default function PeriodsTimeline({ day, isToday }: PeriodsTimelineProps) 
         return () => clearInterval(id);
     }, []);
 
-    const dayStart = new Date(day.date);
-    dayStart.setHours(0, 0, 0, 0);
-    const pct = (t: Date) => Math.max(0, Math.min(100, ((t.getTime() - dayStart.getTime()) / 86400000) * 100));
+    const axis = dayAxis(day.date);
+    const pct = (t: Date) => axis.fraction(t) * 100;
 
     const all = [...day.majorPeriods, ...day.minorPeriods].sort((a, b) => a.start.getTime() - b.start.getTime());
 
@@ -51,7 +50,7 @@ export default function PeriodsTimeline({ day, isToday }: PeriodsTimelineProps) 
             <div className="mt-4 px-1">
                 <div className="relative h-10">
                     {/* Ghidaje la 06 / 12 / 18 */}
-                    {[25, 50, 75].map((x) => (
+                    {axis.ticks.map(({ percent: x }) => (
                         <div key={x} className="absolute inset-y-1 w-px bg-white/[0.06]" style={{ left: `${x}%` }} />
                     ))}
                     {/* Linia noptii + segmentul de zi (rasarit -> apus) */}
@@ -112,8 +111,12 @@ export default function PeriodsTimeline({ day, isToday }: PeriodsTimelineProps) 
                         </div>
                     )}
                 </div>
-                <div className="mt-1 flex justify-between text-[10px] tabular-nums text-[#67718A]">
-                    <span>00</span><span>06</span><span>12</span><span>18</span><span>24</span>
+                <div className="relative mt-1 flex justify-between text-[10px] tabular-nums text-[#67718A]">
+                    <span>00</span>
+                    {axis.ticks.map(({ label, percent }) => (
+                        <span className="absolute -translate-x-1/2" key={label} style={{ left: `${percent}%` }}>{label}</span>
+                    ))}
+                    <span>24</span>
                 </div>
             </div>
 

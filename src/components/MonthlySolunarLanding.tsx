@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import ContentAd from '@/components/ContentAd';
 import { getActiveFish, getMoonPhaseName, getSolunarData, formatTime, type SolunarPeriod } from '@/lib/solunar';
 import { formatDayList, formatPhaseMoment, getMonthHighlights, monthBestDaysAnswer, monthMetaDescription, type MonthHighlights } from '@/lib/monthHighlights';
 import { middayOf } from '@/lib/sunTimes';
@@ -6,8 +6,6 @@ import { getAllCities } from '@/data/cities';
 import { monthlySeoLandingPages, getAnnualLandingSlug, type MonthlySeoLandingPage } from '@/data/seoLandingPages';
 import { getMonthGuide, MONTH_GUIDE_NOTE_LABEL, type MonthGuide } from '@/data/monthGuides';
 import { guideDaysSentence } from '@/lib/monthGuideDays';
-import AdUnit from '@/components/AdUnit';
-import LazyAdUnit from '@/components/LazyAdUnit';
 
 const baseUrl = 'https://calendarsolunar.ro';
 const defaultLat = 44.4268;
@@ -261,9 +259,9 @@ export default function MonthlySolunarLanding({ page }: { page: MonthlySeoLandin
                             <span className="h-1.5 w-1.5 rounded-full bg-amber-300" />
                             Calendar pescuit
                         </div>
-                        <Link href="/" className="text-sm font-bold text-amber-200 hover:text-white">
+                        <a href="/" className="text-sm font-bold text-amber-200 hover:text-white">
                             Solunar azi, live &rarr;
-                        </Link>
+                        </a>
                     </div>
 
                     <h1 className="max-w-4xl font-editorial text-4xl leading-tight text-white md:text-6xl tracking-tight">
@@ -324,9 +322,6 @@ export default function MonthlySolunarLanding({ page }: { page: MonthlySeoLandin
                         </div>
                     </div>
                 </section>
-
-                {/* Ad: top in-content (eager, below hero) */}
-                <AdUnit slotId="2812628769" format="horizontal" className="mb-6" />
 
                 <section className="card-panel taste-surface mb-6 grid gap-5 p-5 md:grid-cols-3 md:p-6">
                     <div>
@@ -407,9 +402,7 @@ export default function MonthlySolunarLanding({ page }: { page: MonthlySeoLandin
                     </div>
                 </section>
 
-                {/* Ad: mid-content rectangle after the full table (lazy) */}
-                <LazyAdUnit slotId="6301173988" format="rectangle" className="mb-6" />
-
+                <ContentAd />
                 <section className="mb-6 grid gap-4 md:grid-cols-3">
                     <div className="card-panel taste-surface p-5 md:p-6 md:col-span-2">
                         <h2 className="font-display text-2xl font-bold text-white">Cum alegi ziua bună de pescuit</h2>
@@ -422,9 +415,9 @@ export default function MonthlySolunarLanding({ page }: { page: MonthlySeoLandin
                             </p>
                             <p>
                                 {page.blogHref ? (
-                                    <>Pentru detalii tactice, vezi și <Link href={page.blogHref} className="text-amber-200 hover:text-white">ghidul complet pentru {page.monthName} {page.year}</Link>.</>
+                                    <>Pentru detalii tactice, vezi și <a href={page.blogHref} className="text-amber-200 hover:text-white">ghidul complet pentru {page.monthName} {page.year}</a>.</>
                                 ) : (
-                                    <>Dacă ești la început cu solunarul, citește și <Link href="/blog/ce-este-calendarul-solunar" className="text-amber-200 hover:text-white">ghidul despre cum funcționează calendarul solunar</Link>.</>
+                                    <>Dacă ești la început cu solunarul, citește și <a href="/blog/ce-este-calendarul-solunar" className="text-amber-200 hover:text-white">ghidul despre cum funcționează calendarul solunar</a>.</>
                                 )}
                             </p>
                         </div>
@@ -432,40 +425,37 @@ export default function MonthlySolunarLanding({ page }: { page: MonthlySeoLandin
                     <div className="card-panel taste-surface p-5 md:p-6">
                         <h2 className="font-display text-xl font-bold text-white">Navigare rapidă</h2>
                         <div className="mt-4 grid gap-2 text-sm">
-                            {annualSlug && <Link href={`/${annualSlug}`} className="rounded-xl border border-white/10 bg-white/[0.045] px-3 py-2 text-slate-300 hover:text-white">Solunar {page.year}</Link>}
-                            {sameMonthOtherYear && <Link href={`/${sameMonthOtherYear.slug}`} className="rounded-xl border border-amber-200/20 bg-amber-300/10 px-3 py-2 text-amber-100 hover:text-white">Solunar {sameMonthOtherYear.monthName} {sameMonthOtherYear.year}</Link>}
-                            <Link href="/azi" className="rounded-xl border border-white/10 bg-white/[0.045] px-3 py-2 text-slate-300 hover:text-white">Solunar azi</Link>
-                            <Link href="/locuri-pescuit" className="rounded-xl border border-white/10 bg-white/[0.045] px-3 py-2 text-slate-300 hover:text-white">Locuri pescuit</Link>
+                            {annualSlug && <a href={`/${annualSlug}`} className="rounded-xl border border-white/10 bg-white/[0.045] px-3 py-2 text-slate-300 hover:text-white">Solunar {page.year}</a>}
+                            {sameMonthOtherYear && <a href={`/${sameMonthOtherYear.slug}`} className="rounded-xl border border-amber-200/20 bg-amber-300/10 px-3 py-2 text-amber-100 hover:text-white">Solunar {sameMonthOtherYear.monthName} {sameMonthOtherYear.year}</a>}
+                            <a href="/azi" className="rounded-xl border border-white/10 bg-white/[0.045] px-3 py-2 text-slate-300 hover:text-white">Solunar azi</a>
+                            <a href="/locuri-pescuit" className="rounded-xl border border-white/10 bg-white/[0.045] px-3 py-2 text-slate-300 hover:text-white">Locuri pescuit</a>
                         </div>
                     </div>
                 </section>
 
                 <section className="mb-6 grid gap-4 md:grid-cols-2">
                     {previousPage && (
-                        <Link href={`/${previousPage.slug}`} className="interactive-lift card-panel taste-surface p-5 md:p-6">
+                        <a href={`/${previousPage.slug}`} className="interactive-lift card-panel taste-surface p-5 md:p-6">
                             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">Luna anterioară</p>
                             <p className="mt-2 font-display text-2xl font-bold text-white">Solunar {previousPage.monthName} {previousPage.year}</p>
-                        </Link>
+                        </a>
                     )}
                     {nextPage && (
-                        <Link href={`/${nextPage.slug}`} className="interactive-lift card-panel taste-surface p-5 md:p-6">
+                        <a href={`/${nextPage.slug}`} className="interactive-lift card-panel taste-surface p-5 md:p-6">
                             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">Luna următoare</p>
                             <p className="mt-2 font-display text-2xl font-bold text-white">Solunar {nextPage.monthName} {nextPage.year}</p>
-                        </Link>
+                        </a>
                     )}
                 </section>
-
-                {/* Ad: end-of-page (lazy) */}
-                <LazyAdUnit slotId="1044977874" format="auto" className="mb-6" />
 
                 <section className="mb-8 card-panel taste-surface p-5 md:p-6">
                     <h2 className="font-display text-2xl font-bold text-white">Solunar în orașele mari</h2>
                     <div className="mt-4 grid grid-cols-2 gap-2 md:grid-cols-4">
                         {cities.map((city) => (
-                            <Link key={city.slug} href={`/${city.slug}`} className="rounded-xl border border-white/10 bg-white/[0.045] p-3 hover:bg-white/[0.075]">
+                            <a key={city.slug} href={`/${city.slug}`} className="rounded-xl border border-white/10 bg-white/[0.045] p-3 hover:bg-white/[0.075]">
                                 <p className="font-bold text-white">{city.name}</p>
                                 <p className="text-xs text-slate-400">{city.county}</p>
-                            </Link>
+                            </a>
                         ))}
                     </div>
                 </section>

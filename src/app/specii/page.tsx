@@ -4,7 +4,6 @@ import { getMoonPhase, getMoonPhaseName } from '@/lib/solunar';
 import { fishSpecies } from '@/data/species';
 import SpeciesGuide from '@/components/SpeciesGuide';
 import Breadcrumbs from '@/components/Breadcrumbs';
-import LazyAdUnit from '@/components/LazyAdUnit';
 
 export const metadata: Metadata = {
     title: { absolute: 'Ghid Specii de Pești - Când Trage Fiecare Specie' },
@@ -47,8 +46,6 @@ export default function SpeciiPage() {
                 <div className="max-w-2xl">
                     <SpeciesGuide currentPhase={currentPhase} />
                 </div>
-
-                <LazyAdUnit slotId="6301173988" format="rectangle" className="mt-8" />
 
                 {/* Linkuri SEO catre ghidurile complete pe specii */}
                 <div className="card-panel mt-8 max-w-2xl p-5 md:p-6">

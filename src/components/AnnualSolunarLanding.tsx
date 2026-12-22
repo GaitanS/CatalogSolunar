@@ -1,8 +1,6 @@
-import Link from 'next/link';
+import ContentAd from '@/components/ContentAd';
 import { getMoonPhaseName, getSolunarData, formatTime } from '@/lib/solunar';
 import { annualSeoLandingPages, getMonthlyLandingsForYear, type AnnualSeoLandingPage } from '@/data/seoLandingPages';
-import AdUnit from '@/components/AdUnit';
-import LazyAdUnit from '@/components/LazyAdUnit';
 
 const baseUrl = 'https://calendarsolunar.ro';
 const defaultLat = 44.4268;
@@ -179,17 +177,14 @@ export default function AnnualSolunarLanding({ page }: { page: AnnualSeoLandingP
                         {page.description} Alege luna de mai jos pentru tabelul zi cu zi.
                     </p>
                     <div className="mt-6 flex flex-wrap gap-2">
-                        <Link href={`/${priorityLanding.slug}`} className="rounded-xl bg-amber-300 px-4 py-2 text-sm font-bold text-slate-950">Vezi luna {priorityLanding.monthName}</Link>
+                        <a href={`/${priorityLanding.slug}`} className="rounded-xl bg-amber-300 px-4 py-2 text-sm font-bold text-slate-950">Vezi luna {priorityLanding.monthName}</a>
                         {otherYearHub && (
-                            <Link href={`/${otherYearHub.slug}`} className="rounded-xl border border-amber-200/20 bg-amber-300/10 px-4 py-2 text-sm font-bold text-amber-100 hover:text-white">{otherYearHub.primaryKeyword.charAt(0).toUpperCase() + otherYearHub.primaryKeyword.slice(1)} &rarr;</Link>
+                            <a href={`/${otherYearHub.slug}`} className="rounded-xl border border-amber-200/20 bg-amber-300/10 px-4 py-2 text-sm font-bold text-amber-100 hover:text-white">{otherYearHub.primaryKeyword.charAt(0).toUpperCase() + otherYearHub.primaryKeyword.slice(1)} &rarr;</a>
                         )}
-                        <Link href="/azi" className="rounded-xl border border-white/10 bg-white/[0.045] px-4 py-2 text-sm font-bold text-slate-200 hover:text-white">Solunar azi</Link>
-                        <Link href="/locuri-pescuit" className="rounded-xl border border-white/10 bg-white/[0.045] px-4 py-2 text-sm font-bold text-slate-200 hover:text-white">Locuri pescuit</Link>
+                        <a href="/azi" className="rounded-xl border border-white/10 bg-white/[0.045] px-4 py-2 text-sm font-bold text-slate-200 hover:text-white">Solunar azi</a>
+                        <a href="/locuri-pescuit" className="rounded-xl border border-white/10 bg-white/[0.045] px-4 py-2 text-sm font-bold text-slate-200 hover:text-white">Locuri pescuit</a>
                     </div>
                 </section>
-
-                {/* Ad: top in-content (eager, below hero) */}
-                <AdUnit slotId="2812628769" format="horizontal" className="mb-6" />
 
                 <section className="card-panel taste-surface mb-6 grid gap-5 p-5 md:grid-cols-3 md:p-6">
                     <div>
@@ -208,12 +203,12 @@ export default function AnnualSolunarLanding({ page }: { page: AnnualSeoLandingP
 
                 <section className="mb-6 grid gap-4 md:grid-cols-4">
                     {heroMonths.map(({ month, summary }) => (
-                        <Link key={month.slug} href={`/${month.slug}`} className="interactive-lift card-panel taste-surface p-5">
+                        <a key={month.slug} href={`/${month.slug}`} className="interactive-lift card-panel taste-surface p-5">
                             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-200/80">Solunar {month.year}</p>
                             <h2 className="mt-2 font-display text-2xl font-bold text-white">{month.monthName}</h2>
                             <p className="mt-2 text-sm text-slate-300">{countDays(summary.excellentDays)} cu rating 4/5 sau 5/5</p>
                             <p className="mt-4 text-xs text-amber-100">Top: {summary.bestDays.map(({ date }) => shortDate(date)).join(', ')}</p>
-                        </Link>
+                        </a>
                     ))}
                 </section>
 
@@ -227,7 +222,7 @@ export default function AnnualSolunarLanding({ page }: { page: AnnualSeoLandingP
                             const firstBest = summary.bestDays[0];
                             const firstMajor = firstBest?.data.majorPeriods[0];
                             return (
-                                <Link key={month.slug} href={`/${month.slug}`} className="rounded-2xl border border-white/10 bg-white/[0.045] p-4 hover:bg-white/[0.075]">
+                                <a key={month.slug} href={`/${month.slug}`} className="rounded-2xl border border-white/10 bg-white/[0.045] p-4 hover:bg-white/[0.075]">
                                     <div className="flex items-start justify-between gap-3">
                                         <div>
                                             <p className="font-display text-xl font-bold text-white">Solunar {month.monthName}</p>
@@ -246,14 +241,13 @@ export default function AnnualSolunarLanding({ page }: { page: AnnualSeoLandingP
                                             </p>
                                         </div>
                                     )}
-                                </Link>
+                                </a>
                             );
                         })}
                     </div>
                 </section>
 
-                {/* Ad: mid-content rectangle after the full month grid (lazy) */}
-                <LazyAdUnit slotId="6301173988" format="rectangle" className="mb-6" />
+                {page.slug === `solunar-${page.year}` && <ContentAd />}
 
                 <section className="mb-6 grid gap-4 md:grid-cols-2">
                     <div className="card-panel taste-surface p-5 md:p-6">
@@ -271,10 +265,10 @@ export default function AnnualSolunarLanding({ page }: { page: AnnualSeoLandingP
                         <h2 className="font-display text-2xl font-bold text-white">Pagini utile pentru planificare</h2>
                         <div className="mt-4 grid gap-2 text-sm">
                             {otherYearHub && (
-                                <Link href={`/${otherYearHub.slug}`} className="rounded-xl border border-white/10 bg-white/[0.045] px-3 py-2 text-slate-300 hover:text-white">{otherYearHub.primaryKeyword.charAt(0).toUpperCase() + otherYearHub.primaryKeyword.slice(1)}</Link>
+                                <a href={`/${otherYearHub.slug}`} className="rounded-xl border border-white/10 bg-white/[0.045] px-3 py-2 text-slate-300 hover:text-white">{otherYearHub.primaryKeyword.charAt(0).toUpperCase() + otherYearHub.primaryKeyword.slice(1)}</a>
                             )}
-                            <Link href="/blog/cele-mai-bune-ore-pescuit-2026" className="rounded-xl border border-white/10 bg-white/[0.045] px-3 py-2 text-slate-300 hover:text-white">Cele mai bune ore de pescuit</Link>
-                            <Link href="/lunar" className="rounded-xl border border-white/10 bg-white/[0.045] px-3 py-2 text-slate-300 hover:text-white">Faze lunare</Link>
+                            <a href="/blog/cele-mai-bune-ore-pescuit-2026" className="rounded-xl border border-white/10 bg-white/[0.045] px-3 py-2 text-slate-300 hover:text-white">Cele mai bune ore de pescuit</a>
+                            <a href="/lunar" className="rounded-xl border border-white/10 bg-white/[0.045] px-3 py-2 text-slate-300 hover:text-white">Faze lunare</a>
                         </div>
                     </div>
                 </section>

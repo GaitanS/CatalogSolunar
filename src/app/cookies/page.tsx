@@ -18,7 +18,7 @@ export default function CookiesPage() {
                     <div className="card-panel p-6 md:p-8 space-y-6 text-night-300 leading-relaxed">
 
                         <p className="text-night-400 text-sm">
-                            Ultima actualizare: 7 ianuarie 2026
+                            Ultima actualizare: 21 decembrie 2026
                         </p>
 
                         <section>
@@ -29,44 +29,21 @@ export default function CookiesPage() {
                         </section>
 
                         <section>
-                            <h2 className="text-xl font-display font-bold text-white mb-3">Cum utilizăm cookie-urile</h2>
-                            <p>Calendar Solunar utilizează cookie-uri pentru:</p>
-                            <ul className="list-disc list-inside space-y-2 mt-3 ml-2">
-                                <li>A reține preferințele dumneavoastră (ex: locația selectată)</li>
-                                <li>A înțelege cum utilizați site-ul nostru</li>
-                                <li>A îmbunătăți experiența utilizatorului</li>
-                                <li>A afișa reclame relevante</li>
-                            </ul>
+                            <h2 className="text-xl font-display font-bold text-white mb-3">Jurnalul și localitatea selectată</h2>
+                            <p>
+                                Jurnalul folosește stocarea locală (localStorage, cheia cs-catches) în browserul în care ați adăugat capturile.
+                                Înregistrările rămân pe dispozitiv până când le ștergeți din jurnal sau eliminați datele site-ului.
+                                Nu există o copie de rezervă în cont. Localitatea și coordonatele selectate apar în adresa paginii.
+                            </p>
                         </section>
-
                         <section>
-                            <h2 className="text-xl font-display font-bold text-white mb-3">Tipuri de Cookie-uri Utilizate</h2>
-
-                            <div className="mt-4 space-y-4">
-                                <div className="glass-tile p-4">
-                                    <h3 className="font-bold text-white mb-2">🔧 Cookie-uri Esențiale</h3>
-                                    <p className="text-sm">
-                                        Necesare pentru funcționarea de bază a site-ului. Nu pot fi dezactivate.
-                                    </p>
-                                    <p className="text-xs text-night-400 mt-2">Exemplu: preferințe de locație, stare sesiune</p>
-                                </div>
-
-                                <div className="glass-tile p-4">
-                                    <h3 className="font-bold text-white mb-2">📊 Cookie-uri Analitice (Google Analytics)</h3>
-                                    <p className="text-sm">
-                                        Ne ajută să înțelegem cum interacționați cu site-ul, permițându-ne să îmbunătățim experiența.
-                                    </p>
-                                    <p className="text-xs text-night-400 mt-2">Furnizor: Google | Durată: până la 2 ani</p>
-                                </div>
-
-                                <div className="glass-tile p-4">
-                                    <h3 className="font-bold text-white mb-2">📢 Cookie-uri de Publicitate (Google AdSense)</h3>
-                                    <p className="text-sm">
-                                        Utilizate pentru a afișa reclame relevante pe baza intereselor dumneavoastră.
-                                    </p>
-                                    <p className="text-xs text-night-400 mt-2">Furnizor: Google | Pot fi personalizate sau non-personalizate</p>
-                                </div>
-                            </div>
+                            <h2 className="text-xl font-display font-bold text-white mb-3">Publicitate și linkuri de afiliere</h2>
+                            <p>
+                                Google și partenerii săi pot folosi cookie-uri pentru afișarea și măsurarea anunțurilor AdSense.
+                                Personalizarea depinde de opțiunile de consimțământ. Consultați
+                                {' '}<a className="text-moon underline" href="https://policies.google.com/technologies/partner-sites?hl=ro">informațiile Google privind utilizarea datelor</a>.
+                                La accesarea unui link de afiliere, platforma parteneră poate înregistra trimiterea și atribui un comision conform propriilor politici.
+                            </p>
                         </section>
 
                         <section>

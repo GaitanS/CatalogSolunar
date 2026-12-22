@@ -1,15 +1,9 @@
+import ContentAd from '@/components/ContentAd';
 import { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getArticleBySlug, getAllArticles, BlogArticle, getAdjacentMonthlyArticles } from '@/data/blogArticles';
-import { getAllCities } from '@/data/cities';
-import { getAllSpecies } from '@/data/species';
+import { getArticleBySlug, getAllArticles, getAdjacentMonthlyArticles } from '@/data/blogArticles';
 import { monthlySeoLandingPages } from '@/data/seoLandingPages';
-import LazyAdUnit from '@/components/LazyAdUnit';
 import AffiliateProducts from '@/components/AffiliateProducts';
-
-// Ad slots (configured in the AdSense account).
-const BLOG_AD_SLOTS = ['6301173988', '1044977874', '2812628769'];
 
 interface Props {
     params: Promise<{ slug: string }>;
@@ -83,97 +77,13 @@ function extractHeadings(content: string): { text: string; id: string; level: nu
     return headings;
 }
 
-// Build internal link map from article keywords/titles, cities, and species
-function injectInternalLinks(content: string, currentSlug: string, articles: BlogArticle[]): string {
-    const linked = new Set<string>();
-
-    // Link to city pages first (high priority)
-    const cities = getAllCities();
-    for (const city of cities) {
-        if (linked.size >= 8) break; // max 8 total auto-links
-        const cityKey = `city-${city.slug}`;
-        if (linked.has(cityKey)) continue;
-        const escaped = city.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const re = new RegExp(`(?<!\\[.*?)\\b(${escaped})\\b(?![^\\[]*\\])`, 'i');
-        if (re.test(content)) {
-            content = content.replace(re, `[$1](/${city.slug})`);
-            linked.add(cityKey);
-        }
-    }
-
-    // Link to species pages
-    const species = getAllSpecies();
-    for (const s of species) {
-        if (linked.size >= 8) break;
-        const speciesKey = `species-${s.slug}`;
-        if (linked.has(speciesKey)) continue;
-        // Match species name (e.g., "crap", "salau")
-        const escaped = s.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const re = new RegExp(`(?<!\\[.*?)\\b(${escaped})\\b(?![^\\[]*\\])`, 'i');
-        if (re.test(content)) {
-            content = content.replace(re, `[$1](/${s.slug})`);
-            linked.add(speciesKey);
-        }
-    }
-
-    // Link to other articles
-    for (const a of articles) {
-        if (a.slug === currentSlug) continue;
-        if (linked.size >= 8) break;
-        for (const kw of a.keywords.slice(0, 2)) {
-            if (kw.length < 6) continue;
-            if (linked.has(a.slug)) break;
-            const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            const re = new RegExp(`(?<!\\[.*?)\\b(${escaped})\\b(?![^\\[]*\\])`, 'i');
-            if (re.test(content)) {
-                content = content.replace(re, `[$1](/blog/${a.slug})`);
-                linked.add(a.slug);
-                break;
-            }
-        }
-    }
-    return content;
-}
-
-// Simple markdown-like parser for the content
-function parseContent(content: string, currentSlug?: string, articles?: BlogArticle[], injectAds = false) {
-    // Inject internal links if articles provided
-    if (currentSlug && articles) {
-        content = injectInternalLinks(content, currentSlug, articles);
-    }
-
+function parseContent(content: string) {
     const lines = content.trim().split('\n');
     const elements: JSX.Element[] = [];
     let inTable = false;
     let tableRows: string[][] = [];
     let listItems: string[] = [];
     let inList = false;
-    let h2Count = 0;
-    let adsInserted = 0;
-    let adDue = false;
-    let productsIndex = -1;
-
-    // Inject an in-article ad after every 2nd H2 heading, up to 3 per article.
-    // An ad never sits right under a product block (its shop buttons invite
-    // accidental ad clicks); it moves to the next H2 instead.
-    const maybeInsertAd = () => {
-        if (!injectAds) return;
-        h2Count += 1;
-        if (h2Count >= 2 && h2Count % 2 === 0) adDue = true;
-        if (adDue && adsInserted < 3 && productsIndex !== elements.length - 1) {
-            adDue = false;
-            elements.push(
-                <LazyAdUnit
-                    key={`ad-${adsInserted}`}
-                    slotId={BLOG_AD_SLOTS[adsInserted % BLOG_AD_SLOTS.length]}
-                    format="fluid"
-                    layout="in-article"
-                />
-            );
-            adsInserted += 1;
-        }
-    };
-
     const flushList = () => {
         if (listItems.length > 0) {
             elements.push(
@@ -255,14 +165,12 @@ function parseContent(content: string, currentSlug?: string, articles?: BlogArti
         if (productsMatch) {
             flushList();
             elements.push(<AffiliateProducts key={`products-${i}`} groupId={productsMatch[1]} />);
-            productsIndex = elements.length - 1;
             continue;
         }
 
         // Top-level headings inside article content are rendered as H2 to avoid duplicate H1s.
         if (trimmedLine.startsWith('# ')) {
             flushList();
-            maybeInsertAd();
             const headingText = trimmedLine.slice(2);
             const headingId = headingText.toLowerCase()
                 .replace(/[^\w\săâîșț-]/g, '')
@@ -279,7 +187,6 @@ function parseContent(content: string, currentSlug?: string, articles?: BlogArti
         // Heading 2
         if (trimmedLine.startsWith('## ')) {
             flushList();
-            maybeInsertAd();
             const headingText = trimmedLine.slice(3);
             const headingId = headingText.toLowerCase()
                 .replace(/[^\w\săâîșț-]/g, '')
@@ -358,7 +265,6 @@ export default async function ArticlePage({ params }: Props) {
     const sameCategory = allArticles.filter(a => a.slug !== article.slug && a.category === article.category);
     const otherArticles = allArticles.filter(a => a.slug !== article.slug && a.category !== article.category);
     const relatedArticles = [...sameCategory, ...otherArticles].slice(0, 6);
-    const categoryArticles = sameCategory.slice(0, 5);
     const cleanArticleTitle = article.title.replace(/\s*✓\s*/g, ' - ');
     const monthlyLanding = monthlySeoLandingPages.find((page) => page.blogHref === `/blog/${article.slug}`);
 
@@ -455,9 +361,9 @@ export default async function ArticlePage({ params }: Props) {
                 <div className="max-w-3xl mx-auto">
                     {/* Breadcrumb */}
                     <nav className="flex items-center gap-2 text-sm text-night-400 mb-8">
-                        <Link href="/" className="hover:text-moon transition-colors">Acasă</Link>
+                        <a href="/" className="hover:text-moon transition-colors">Acasă</a>
                         <span>/</span>
-                        <Link href="/blog" className="hover:text-moon transition-colors">Blog</Link>
+                        <a href="/blog" className="hover:text-moon transition-colors">Blog</a>
                         <span>/</span>
                         <span className="text-night-300 truncate max-w-[200px]">{cleanArticleTitle}</span>
                     </nav>
@@ -490,6 +396,9 @@ export default async function ArticlePage({ params }: Props) {
                                         month: 'long',
                                         year: 'numeric'
                                     })}
+                                    {article.updated && (
+                                        <> · Revizuit la {new Date(article.updated).toLocaleDateString('ro-RO', { dateStyle: 'long', timeZone: 'Europe/Bucharest' })}</>
+                                    )}
                                 </div>
                             </div>
                         </div>
@@ -497,16 +406,13 @@ export default async function ArticlePage({ params }: Props) {
 
                     {monthlyLanding && (
                         <section className="mb-10 rounded-2xl border border-amber-200/20 bg-amber-200/[0.08] p-5">
-                            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-200/80">Tabel lunar recomandat</p>
-                            <h2 className="mt-2 text-xl font-display font-bold text-white">
-                                Tabelul complet este pe {monthlyLanding.title}
-                            </h2>
+                            <h2 className="text-xl font-display font-bold text-white">Calendar pe zile pentru {monthlyLanding.monthName} {monthlyLanding.year}</h2>
                             <p className="mt-2 text-sm leading-relaxed text-night-300">
-                                Acest articol ramane ghidul editorial al lunii. Pentru tabelul rapid cu zile, rating, faze lunare si perioade majore, foloseste pagina lunara dedicata.
+                                Compară zilele după faza Lunii, scorul solunar și intervalele majore.
                             </p>
-                            <Link href={`/${monthlyLanding.slug}`} className="mt-4 inline-flex rounded-xl bg-moon px-4 py-2 text-sm font-bold text-night-950 hover:bg-moon/90">
+                            <a href={`/${monthlyLanding.slug}`} className="mt-4 inline-flex rounded-xl bg-moon px-4 py-2 text-sm font-bold text-night-950 hover:bg-moon/90">
                                 Vezi solunarul complet pentru {monthlyLanding.monthName} {monthlyLanding.year}
-                            </Link>
+                            </a>
                         </section>
                     )}
 
@@ -537,25 +443,10 @@ export default async function ArticlePage({ params }: Props) {
 
                     {/* Article Content */}
                     <article className="prose prose-invert max-w-none">
-                        {parseContent(article.content, article.slug, allArticles, true)}
+                        {parseContent(article.content)}
                     </article>
 
-                    {/* Ad: end of article (lazy) */}
-                    <LazyAdUnit slotId="1044977874" format="auto" className="mt-10" />
-
-                    {/* Keywords */}
-                    <div className="mt-12 pt-8 border-t border-night-800">
-                        <div className="flex flex-wrap gap-2">
-                            {article.keywords.map((keyword) => (
-                                <span
-                                    key={keyword}
-                                    className="glass-chip px-3 py-1 text-slate-300 rounded-full text-xs"
-                                >
-                                    {keyword}
-                                </span>
-                            ))}
-                        </div>
-                    </div>
+                    {article.reviewedForAds && <ContentAd />}
 
                     {/* Monthly Article Navigation */}
                     {(() => {
@@ -564,7 +455,7 @@ export default async function ArticlePage({ params }: Props) {
                         return (
                             <nav className="mt-10 grid grid-cols-2 gap-4" aria-label="Navigare articole lunare">
                                 {prev ? (
-                                    <Link
+                                    <a
                                         href={`/blog/${prev.slug}`}
                                         className="p-4 card-glass group hover:bg-white/10 transition-colors"
                                     >
@@ -577,10 +468,10 @@ export default async function ArticlePage({ params }: Props) {
                                         <span className="text-sm font-bold text-white group-hover:text-moon transition-colors line-clamp-2">
                                             {prev.title}
                                         </span>
-                                    </Link>
+                                    </a>
                                 ) : <div />}
                                 {next ? (
-                                    <Link
+                                    <a
                                         href={`/blog/${next.slug}`}
                                         className="p-4 card-glass group hover:bg-white/10 transition-colors text-right"
                                     >
@@ -593,7 +484,7 @@ export default async function ArticlePage({ params }: Props) {
                                         <span className="text-sm font-bold text-white group-hover:text-moon transition-colors line-clamp-2">
                                             {next.title}
                                         </span>
-                                    </Link>
+                                    </a>
                                 ) : <div />}
                             </nav>
                         );
@@ -607,7 +498,7 @@ export default async function ArticlePage({ params }: Props) {
                         <p className="text-night-400 mb-4">
                             Calendar solunar personalizat pentru locația ta.
                         </p>
-                        <Link
+                        <a
                             href="/"
                             className="inline-flex items-center gap-2 px-6 py-3 bg-moon text-night-950 font-bold rounded-xl hover:bg-moon/90 transition-colors"
                         >
@@ -615,7 +506,7 @@ export default async function ArticlePage({ params }: Props) {
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                             </svg>
                             Calendar Solunar
-                        </Link>
+                        </a>
                     </div>
 
                     {/* Related Articles */}
@@ -626,7 +517,7 @@ export default async function ArticlePage({ params }: Props) {
                             </h2>
                             <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
                                 {relatedArticles.map((related) => (
-                                    <Link
+                                    <a
                                         key={related.slug}
                                         href={`/blog/${related.slug}`}
                                         className="card-glass p-4 group hover:bg-white/10 transition-colors"
@@ -637,41 +528,13 @@ export default async function ArticlePage({ params }: Props) {
                                         <h3 className="text-sm font-bold text-white group-hover:text-moon transition-colors line-clamp-2">
                                             {related.title}
                                         </h3>
-                                    </Link>
+                                    </a>
                                 ))}
                             </div>
                         </div>
                     )}
 
-                    {/* More from Category */}
-                    {categoryArticles.length > 0 && (
-                        <div className="mt-12 p-6 card-panel">
-                            <h2 className="text-lg font-display font-bold text-white mb-4">
-                                Mai multe din {article.category}
-                            </h2>
-                            <ul className="space-y-3">
-                                {categoryArticles.map((cat) => (
-                                    <li key={cat.slug}>
-                                        <Link
-                                            href={`/blog/${cat.slug}`}
-                                            className="flex items-center gap-3 text-night-300 hover:text-moon transition-colors group"
-                                        >
-                                            <svg className="w-4 h-4 text-moon/50 group-hover:text-moon shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                                            </svg>
-                                            <span className="text-sm">{cat.title}</span>
-                                        </Link>
-                                    </li>
-                                ))}
-                            </ul>
-                            <Link
-                                href="/blog"
-                                className="inline-block mt-4 text-sm text-moon hover:underline"
-                            >
-                                Toate articolele →
-                            </Link>
-                        </div>
-                    )}
+                    <a href="/blog" className="mt-6 inline-block text-sm text-moon hover:underline">Toate ghidurile &rarr;</a>
                 </div>
             </div>
         </div>

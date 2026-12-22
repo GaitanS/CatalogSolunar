@@ -5,8 +5,6 @@ import Moon3DWrapper from '@/components/Moon3DWrapper';
 import ActivityGraph from '@/components/ActivityGraph';
 import Link from 'next/link';
 import Breadcrumbs from '@/components/Breadcrumbs';
-import AdUnit from '@/components/AdUnit';
-import LazyAdUnit from '@/components/LazyAdUnit';
 import { getLocationBySlug, getAllLocations, getLocationsByCounty, countyToSlug, isIndexableLocation } from '@/data/fishingLocations';
 import type { Metadata } from 'next';
 
@@ -121,8 +119,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
 
     const today = new Date();
     const data = getSolunarData(today, loc.lat, loc.lng);
-    const weather = { temperature: 15, pressure: 1013, windSpeed: 5, windDirection: 180, waterTemp: 12 };
-    const advice = getFishingAdvice(weather, data);
+    const advice = getFishingAdvice(data);
     const activeFish = getActiveFish(today, data.moonPhase);
 
     const dateStr = today.toLocaleDateString('ro-RO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
@@ -297,9 +294,6 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
                         </div>
                     </div>
                 </div>
-
-                {/* Ad: in-content (lazy) */}
-                <LazyAdUnit slotId="6301173988" format="rectangle" className="mb-8" />
 
                 {/* SEO Content — species links + fishing tips for this location */}
                 <div className="card-panel p-6 md:p-8 mb-8">

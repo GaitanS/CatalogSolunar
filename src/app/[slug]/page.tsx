@@ -1,11 +1,8 @@
 import { notFound } from 'next/navigation';
 import { getSolunarData, getMoonPhaseName, formatTime, getActiveFish, getMoonage, RATING_LABELS } from '@/lib/solunar';
-import { getWeatherData } from '@/lib/weather';
 import { getFishingAdvice } from '@/lib/advice';
 import Moon3DWrapper from '@/components/Moon3DWrapper';
 import ActivityGraph from '@/components/ActivityGraph';
-import AdUnit from '@/components/AdUnit';
-import LazyAdUnit from '@/components/LazyAdUnit';
 import Link from 'next/link';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import MonthlySolunarLanding from '@/components/MonthlySolunarLanding';
@@ -219,8 +216,7 @@ function SpeciesFAQSchema({ species }: { species: { name: string; season: string
 function CityPageContent({ city }: { city: ReturnType<typeof getCityBySlug> & {} }) {
     const today = new Date();
     const data = getSolunarData(today, city.lat, city.lng);
-    const weather = { temperature: 15, pressure: 1013, windSpeed: 5, windDirection: 180, waterTemp: 12 }; // Simplified for SSG
-    const advice = getFishingAdvice(weather, data);
+    const advice = getFishingAdvice(data);
     const activeFish = getActiveFish(today, data.moonPhase);
 
     const dateStr = today.toLocaleDateString('ro-RO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
@@ -268,7 +264,6 @@ function CityPageContent({ city }: { city: ReturnType<typeof getCityBySlug> & {}
                         </div>
                     </div>
                 </div>
-                <AdUnit slotId="2812628769" format="horizontal" className="mb-8" />
 <div className="grid md:grid-cols-2 gap-6 mb-8">
                     <div className="card-panel p-6">
                         <h2 className="text-xl font-display font-bold text-amber-400 mb-4">Perioade Majore {city.name}</h2>
@@ -368,8 +363,6 @@ function CityPageContent({ city }: { city: ReturnType<typeof getCityBySlug> & {}
                     );
                 })()}
 
-                <LazyAdUnit slotId="6301173988" format="rectangle" className="mb-8" />
-
                 <div className="card-panel p-6 md:p-8 mb-8">
                     <h2 className="text-2xl font-display font-bold text-white mb-6">Întrebări frecvente - {city.name}</h2>
                     <div className="space-y-4">
@@ -454,7 +447,6 @@ function SpeciesPageContent({ species }: { species: ReturnType<typeof getSpecies
                         </div>
                     </div>
                 </div>
-                <AdUnit slotId="2812628769" format="horizontal" className="mb-8" />
 <div className="grid md:grid-cols-2 gap-6 mb-8">
                     <div className="card-panel p-6">
                         <h2 className="text-xl font-display font-bold text-amber-400 mb-4">Sezon și ore optime</h2>
@@ -497,8 +489,6 @@ function SpeciesPageContent({ species }: { species: ReturnType<typeof getSpecies
                     <h2 className="text-2xl font-display font-bold text-white mb-4">Sfat Solunar pentru {species.name}</h2>
                     <p className="text-night-300 leading-relaxed">{species.solunarTip}</p>
                 </div>
-
-                <LazyAdUnit slotId="6301173988" format="rectangle" className="mb-8" />
 
                 <div className="card-panel p-6 md:p-8 mb-8">
                     <h2 className="text-2xl font-display font-bold text-white mb-6">Întrebări frecvente - pescuit {species.name}</h2>

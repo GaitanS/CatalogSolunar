@@ -6,9 +6,9 @@ interface ForecastCardProps {
 }
 
 export default function ForecastCard({ data, isToday }: ForecastCardProps) {
-    const dayName = data.date.toLocaleDateString('ro-RO', { weekday: 'short' });
-    const dayNum = data.date.getDate();
-    const monthName = data.date.toLocaleDateString('ro-RO', { month: 'short' });
+    const dayName = data.date.toLocaleDateString('ro-RO', { timeZone: 'Europe/Bucharest', weekday: 'short' });
+    const dayNum = data.date.getUTCDate();
+    const monthName = data.date.toLocaleDateString('ro-RO', { timeZone: 'Europe/Bucharest', month: 'short' });
 
     return (
         <div className={`min-w-[170px] sm:min-w-[190px] p-4 rounded-2xl border flex flex-col gap-3 transition-all taste-surface ${isToday
