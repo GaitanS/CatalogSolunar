@@ -7,11 +7,20 @@ import MiniMoon from '@/components/MiniMoon';
 import CityPickerPill from '@/components/CityPickerPill';
 import Breadcrumbs from '@/components/Breadcrumbs';
 
-export const metadata: Metadata = {
-    title: 'Prognoză pescuit 14 zile și planificator solunar',
-    description: 'Compară orele tale libere cu perioadele solunare din următoarele 14 zile. Filtrează după weekend sau lumina zilei și vezi câte minute ai la dispoziție.',
-    alternates: { canonical: 'https://calendarsolunar.ro/prognoza' },
-};
+export async function generateMetadata(): Promise<Metadata> {
+    const dateStr = new Date().toLocaleDateString('ro-RO', { day: 'numeric', month: 'long', timeZone: 'Europe/Bucharest' });
+    return {
+        title: { absolute: `Prognoză Pescuit 14 Zile de la ${dateStr} - Solunar pe Ore` },
+        description: 'Compară orele tale libere cu perioadele solunare din următoarele 14 zile. Filtrează după weekend sau lumina zilei și vezi câte minute ai la dispoziție.',
+        alternates: { canonical: 'https://calendarsolunar.ro/prognoza' },
+        openGraph: {
+            type: 'website',
+            title: 'Prognoză Pescuit 14 Zile - Solunar pe Ore',
+            description: 'Cea mai bună fereastră de pescuit pentru fiecare din următoarele 14 zile.',
+            url: 'https://calendarsolunar.ro/prognoza',
+        },
+    };
+}
 
 type Filters = LocationParams & { de?: string; pana?: string; lumina?: string; weekend?: string };
 

@@ -34,7 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
     return {
         // Absolute title bypasses the global template so it stays under ~60 chars.
         title: {
-            absolute: `Solunar Azi ${dayNum} ${monthCap} - Activitate ${ratingWord} - Ore Pescuit`,
+            absolute: `Solunar Azi ${dayNum} ${monthCap} ⭐ Activitate ${ratingWord} - Ore Pescuit`,
         },
         description: `Solunar azi ${dayNum} ${monthName} ${year}: activitate ${ratingWord.toLowerCase()}${majorStr ? `, perioadă majoră ${majorStr}` : ''}, ${moonName.toLowerCase()}. Ore orientative de pescuit, perioade minore, vreme și specii active.`,
         keywords: [

@@ -35,12 +35,12 @@ const fraunces = Fraunces({
 export const metadata: Metadata = {
     metadataBase: new URL('https://calendarsolunar.ro'),
     title: {
-        default: 'Solunar Pescuit pe Ore - Calendar Solunar România',
-        template: '%s | Calendar Solunar'
+        default: 'Solunar 2026 Pescuit pe Ore - Calendar Solunar România',
+        template: '%s | Calendar Solunar 2026 Pescuit'
     },
     description: "Calendar solunar cu ore de pescuit, perioade majore și minore, faze lunare și prognoză pe 14 zile. Date actualizate pentru orașe și locuri de pescuit din România.",
     openGraph: {
-        title: 'Calendar Pescuit - Solunar pe Ore Exacte',
+        title: 'Calendar Pescuit 2026 - Solunar pe Ore Exacte',
         description: 'Calendar de pescuit cu solunar pe ore, faze lunare, perioade majore și prognoză pe 14 zile pentru România.',
         url: 'https://calendarsolunar.ro',
         siteName: 'Calendar Solunar',
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Calendar Pescuit - Solunar pe Ore',
+        title: 'Calendar Pescuit 2026 - Solunar pe Ore',
         description: 'Când trage peștele? Calendar de pescuit cu solunar pe ore exacte, faze lunare și prognoză 14 zile.',
     },
     robots: {

@@ -9,14 +9,14 @@ import { middayOf, todayInRomania } from '@/lib/sunTimes';
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-    title: 'Ghiduri de pescuit pe luni, specii și tehnici',
+    title: 'Ghiduri Pescuit 2026 - Solunar pe Luni, Specii și Tehnici',
     description: 'Cum interpretezi solunarul, alegi locul de pescuit și compari rezultatele. Ghiduri pe luni, specii și tehnici.',
     alternates: {
         canonical: 'https://calendarsolunar.ro/blog',
     },
     openGraph: {
         type: 'website',
-        title: 'Ghiduri de pescuit pe luni, specii și tehnici',
+        title: 'Ghiduri Pescuit 2026 — Solunar pe Luni, Specii și Tehnici',
         description: 'Explicații despre perioadele solunare, vreme și alegerea locului de pescuit.',
         url: 'https://calendarsolunar.ro/blog',
     },

@@ -90,7 +90,8 @@ export async function generateMetadata() {
     );
 
     return {
-        title: { absolute: `Solunar ${priorityMonth.name} ${year} - Calendar de pescuit pe ore` },
+        // Never change this title: changing it cost traffic in April 2026.
+        title: `Solunar ${priorityMonth.name} ${priorityMonth.year} - Calendar Solunar ${year} Pescuit`,
         description,
         alternates: {
             canonical: 'https://calendarsolunar.ro/',
