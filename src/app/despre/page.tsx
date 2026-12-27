@@ -41,9 +41,9 @@ export default function DesprePage() {
                         Rotunjim ora la cinci minute și alocăm o oră înainte și o oră după.
                     </p>
                     <p>
-                        Perioadele minore pornesc de la răsăritul și apusul Lunii, calculate
-                        cu <a className="text-moon underline" href="https://github.com/mourner/suncalc">SunCalc</a>,
-                        cu câte 30 de minute în fiecare direcție.
+                        Perioadele minore pornesc de la răsăritul și apusul Lunii, calculate din aceeași poziție,
+                        cu câte 30 de minute în fiecare direcție. Orizontul este considerat plat: dacă locul tău
+                        are dealuri sau pădure la est ori la vest, Luna apare mai târziu și dispare mai devreme.
                     </p>
                     <p>
                         De exemplu, pentru un tranzit estimat la 07:10 rezultă o perioadă majoră între 06:10 și 08:10.

@@ -1,8 +1,8 @@
 /**
  * Solunar Calculation Library
  * 
- * Moon transits come from moonTransit.ts (Meeus, within 1 minute). Moonrise,
- * moonset and illumination come from SunCalc.
+ * Moon transits, moonrise and moonset come from moonTimes.ts (Meeus).
+ * SunCalc gives only the Moon's phase and illumination.
  * 
  * The solunar theory: Fish are most active when the moon is 
  * directly overhead (upper transit) or directly underfoot (lower transit).
@@ -10,7 +10,7 @@
 
 import SunCalc from 'suncalc';
 import { moonPhasesBetween } from './moonPhases';
-import { moonTransitsBetween, type TransitKind } from './moonTransit';
+import { moonRiseSetBetween, moonTransitsBetween, type TransitKind } from './moonTimes';
 import { addDays, datePartsInRomania, middayOf, startOfDayInRomania, sunriseSunsetFor } from './sunTimes';
 
 // Moon phase constants
@@ -122,62 +122,6 @@ function romanianDayOf(date: Date): DayRange {
 
 function isInDay(time: Date, day: DayRange): boolean {
     return time.getTime() >= day.start && time.getTime() < day.end;
-}
-
-/**
- * Moonrise/moonset in the 24 hours after `dayStart` for given location.
- * Same quadratic search as SunCalc.getMoonTimes, which can only start
- * from the server's local midnight or from UTC midnight.
- */
-function getMoonTimes(dayStart: number, lat: number, lng: number): { rise: Date | null; set: Date | null } {
-    const hoursLater = (h: number) => new Date(dayStart + h * DAY_MS / 24);
-    const hc = 0.133 * Math.PI / 180;
-    const altitudeAt = (h: number) => SunCalc.getMoonPosition(hoursLater(h), lat, lng).altitude - hc;
-
-    let h0 = altitudeAt(0);
-    let rise: number | undefined;
-    let set: number | undefined;
-
-    // Go in 2-hour chunks, each time seeing if a 3-point quadratic curve crosses zero (which means rise or set)
-    for (let i = 1; i <= 24; i += 2) {
-        const h1 = altitudeAt(i);
-        const h2 = altitudeAt(i + 1);
-
-        const a = (h0 + h2) / 2 - h1;
-        const b = (h2 - h0) / 2;
-        const xe = -b / (2 * a);
-        const ye = (a * xe + b) * xe + h1;
-        const d = b * b - 4 * a * h1;
-        let roots = 0;
-        let x1 = 0;
-        let x2 = 0;
-
-        if (d >= 0) {
-            const dx = Math.sqrt(d) / (Math.abs(a) * 2);
-            x1 = xe - dx;
-            x2 = xe + dx;
-            if (Math.abs(x1) <= 1) roots++;
-            if (Math.abs(x2) <= 1) roots++;
-            if (x1 < -1) x1 = x2;
-        }
-
-        if (roots === 1) {
-            if (h0 < 0) rise = i + x1;
-            else set = i + x1;
-        } else if (roots === 2) {
-            rise = i + (ye < 0 ? x2 : x1);
-            set = i + (ye < 0 ? x1 : x2);
-        }
-
-        if (rise && set) break;
-
-        h0 = h2;
-    }
-
-    return {
-        rise: rise ? hoursLater(rise) : null,
-        set: set ? hoursLater(set) : null
-    };
 }
 
 /**
@@ -313,7 +257,7 @@ export function getSolunarData(date: Date, lat: number = 44.4268, lng: number = 
     const moonIllumination = getMoonIllumination(date);
     // Periods belong to the Romanian calendar day of `date`, whatever the server's timezone.
     const day = romanianDayOf(date);
-    const moonTimes = getMoonTimes(day.start, lat, lng);
+    const moonTimes = moonRiseSetBetween(day.start, day.end, lat, lng);
     const sunTimes = getSunTimes(date, lat, lng);
 
     const overallRating = calculateOverallRating(date);
