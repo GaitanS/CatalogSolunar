@@ -35,10 +35,15 @@ export default function DesprePage() {
                     </p>
                     <h3 className="font-bold text-white">Perioadele majore și minore</h3>
                     <p>
-                        Calculăm poziția Lunii cu <a className="text-moon underline" href="https://github.com/mourner/suncalc">SunCalc</a>.
-                        Căutăm punctul de altitudine maximă al zilei din oră în oră, apoi rafinăm estimarea în pași de cinci minute.
-                        A doua trecere este aproximată la 12 ore distanță. Pentru fiecare centru alocăm o oră înainte și o oră după.
-                        La răsăritul și apusul Lunii folosim câte 30 de minute în fiecare direcție.
+                        O perioadă majoră este centrată pe trecerea Lunii la meridianul locului, deasupra sau pe sub orizont.
+                        Calculăm cele două treceri separat, din poziția Lunii după formulele astronomului Jean Meeus.
+                        Între ele sunt în medie 12 ore și 25 de minute, așa că unele zile au o singură perioadă majoră.
+                        Rotunjim ora la cinci minute și alocăm o oră înainte și o oră după.
+                    </p>
+                    <p>
+                        Perioadele minore pornesc de la răsăritul și apusul Lunii, calculate
+                        cu <a className="text-moon underline" href="https://github.com/mourner/suncalc">SunCalc</a>,
+                        cu câte 30 de minute în fiecare direcție.
                     </p>
                     <p>
                         De exemplu, pentru un tranzit estimat la 07:10 rezultă o perioadă majoră între 06:10 și 08:10.

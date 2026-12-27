@@ -1,8 +1,8 @@
 /**
  * Solunar Calculation Library
  * 
- * Uses SunCalc library for accurate astronomical calculations.
- * SunCalc provides ~1 minute accuracy for sun/moon positions.
+ * Moon transits come from moonTransit.ts (Meeus, within 1 minute). Moonrise,
+ * moonset and illumination come from SunCalc.
  * 
  * The solunar theory: Fish are most active when the moon is 
  * directly overhead (upper transit) or directly underfoot (lower transit).
@@ -10,6 +10,7 @@
 
 import SunCalc from 'suncalc';
 import { moonPhasesBetween } from './moonPhases';
+import { moonTransitsBetween, type TransitKind } from './moonTransit';
 import { addDays, datePartsInRomania, middayOf, startOfDayInRomania, sunriseSunsetFor } from './sunTimes';
 
 // Moon phase constants
@@ -21,6 +22,8 @@ export interface SolunarPeriod {
     start: Date;
     end: Date;
     rating: number; // 1-5 fishing quality
+    /** Major periods only: the Moon overhead (upper) or underfoot (lower). */
+    transit?: TransitKind;
 }
 
 export interface DaySolunarData {
@@ -186,108 +189,28 @@ function getSunTimes(date: Date, lat: number, lng: number): { sunrise: Date; sun
     return sunriseSunsetFor(date, lat, lng);
 }
 
-/**
- * Calculate moon transit times (when moon is highest and lowest)
- * Major feeding periods occur around these times
- *
- * Optimized: Uses coarse-to-fine search to reduce iterations from 96 to ~20
- */
-function getMoonTransitTimes(day: DayRange, lat: number, lng: number): { upper: Date | null; lower: Date | null } {
-    const startOfDay = new Date(day.start);
-
-    // Phase 1: Coarse search every 60 minutes to find rough maximum
-    let coarseMax = -Infinity;
-    let coarseMaxTime = startOfDay;
-
-    for (let hours = 0; hours < 24; hours++) {
-        const checkTime = new Date(startOfDay.getTime() + hours * 3600000);
-        const moonPos = SunCalc.getMoonPosition(checkTime, lat, lng);
-        const altitude = moonPos.altitude * (180 / Math.PI);
-
-        if (altitude > coarseMax) {
-            coarseMax = altitude;
-            coarseMaxTime = checkTime;
-        }
-    }
-
-    // Phase 2: Fine search around the coarse maximum (±90 minutes in 5-minute steps)
-    let upperTransit: Date | null = null;
-    let maxAltitude = -Infinity;
-
-    const searchStart = coarseMaxTime.getTime() - 90 * 60000;
-    const searchEnd = coarseMaxTime.getTime() + 90 * 60000;
-
-    for (let time = searchStart; time <= searchEnd; time += 5 * 60000) {
-        const checkTime = new Date(time);
-        if (!isInDay(checkTime, day)) continue;
-
-        const moonPos = SunCalc.getMoonPosition(checkTime, lat, lng);
-        const altitude = moonPos.altitude * (180 / Math.PI);
-
-        if (altitude > maxAltitude) {
-            maxAltitude = altitude;
-            upperTransit = checkTime;
-        }
-    }
-
-    // Lower transit is approximately 12 hours from upper transit
-    let lowerTransit: Date | null = null;
-    if (upperTransit) {
-        const lowerTime = new Date(upperTransit.getTime() + 12 * 3600000);
-        // Adjust to same day if needed
-        if (!isInDay(lowerTime, day)) {
-            const altLowerTime = new Date(upperTransit.getTime() - 12 * 3600000);
-            if (isInDay(altLowerTime, day)) {
-                lowerTransit = altLowerTime;
-            }
-        } else {
-            lowerTransit = lowerTime;
-        }
-    }
-
-    return { upper: upperTransit, lower: lowerTransit };
-}
-
 // Constants for period calculations
 const MAJOR_PERIOD_DURATION_MS = 60 * 60 * 1000; // 1 hour = 3600000ms
 const MINOR_PERIOD_DURATION_MS = 30 * 60 * 1000; // 30 minutes = 1800000ms
 
+const FIVE_MINUTES_MS = 5 * 60 * 1000;
+
 /**
  * Calculate major periods (around moon transit - highest activity)
- * Major periods last approximately 2 hours centered on transit
+ * Major periods last approximately 2 hours centered on transit, rounded to 5 minutes.
+ * Most days have an upper and a lower transit; about twice per lunation one of them is missing.
  */
-function calculateMajorPeriods(day: DayRange, lat: number, lng: number, dayRating: number): SolunarPeriod[] {
-    const periods: SolunarPeriod[] = [];
-    const transits = getMoonTransitTimes(day, lat, lng);
-    const baseRating = dayRating;
-
-    // Upper transit (moon overhead) - strongest period
-    if (transits.upper) {
-        const start = new Date(transits.upper.getTime() - MAJOR_PERIOD_DURATION_MS);
-        const end = new Date(transits.upper.getTime() + MAJOR_PERIOD_DURATION_MS);
-
-        periods.push({
+function calculateMajorPeriods(day: DayRange, lng: number, dayRating: number): SolunarPeriod[] {
+    return moonTransitsBetween(day.start, day.end, lng).map(({ kind, time }) => {
+        const center = Math.round(time.getTime() / FIVE_MINUTES_MS) * FIVE_MINUTES_MS;
+        return {
             type: 'major',
-            start,
-            end,
-            rating: Math.min(5, baseRating),
-        });
-    }
-
-    // Lower transit (moon underfoot) - also strong
-    if (transits.lower) {
-        const start = new Date(transits.lower.getTime() - MAJOR_PERIOD_DURATION_MS);
-        const end = new Date(transits.lower.getTime() + MAJOR_PERIOD_DURATION_MS);
-
-        periods.push({
-            type: 'major',
-            start,
-            end,
-            rating: Math.min(5, baseRating),
-        });
-    }
-
-    return periods;
+            start: new Date(center - MAJOR_PERIOD_DURATION_MS),
+            end: new Date(center + MAJOR_PERIOD_DURATION_MS),
+            rating: Math.min(5, dayRating),
+            transit: kind,
+        };
+    });
 }
 
 /**
@@ -394,7 +317,7 @@ export function getSolunarData(date: Date, lat: number = 44.4268, lng: number = 
     const sunTimes = getSunTimes(date, lat, lng);
 
     const overallRating = calculateOverallRating(date);
-    const majorPeriods = calculateMajorPeriods(day, lat, lng, overallRating);
+    const majorPeriods = calculateMajorPeriods(day, lng, overallRating);
     const minorPeriods = calculateMinorPeriods(day, moonTimes, overallRating);
 
     return {

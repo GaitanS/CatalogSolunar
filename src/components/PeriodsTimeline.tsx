@@ -146,7 +146,7 @@ export default function PeriodsTimeline({ day, isToday }: PeriodsTimelineProps) 
                     const isMajor = p.type === 'major';
                     const golden = isGoldenPeriod(p, day);
                     const note = isMajor
-                        ? (day.majorPeriods[0] === p
+                        ? (p.transit === 'upper'
                             ? 'Luna la meridian — vârf de activitate'
                             : 'Luna la nadir — al doilea vârf')
                         : minorNote(p);

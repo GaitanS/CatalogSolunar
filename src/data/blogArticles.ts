@@ -20,7 +20,7 @@ export const blogArticles: BlogArticle[] = [
         slug: 'ce-este-calendarul-solunar',
         title: 'Ce este calendarul solunar și cum alegi o partidă de două ore',
         excerpt: 'Un exemplu de planificare cu ore de plecare, răsărit și timp efectiv pe apă. Cum citești un scor de 4/5 și ce poți verifica în propriul jurnal.',
-        updated: '2026-12-21',
+        updated: '2026-12-27',
         reviewedForAds: true,
         date: '2026-01-07',
         author: 'Echipa Calendar Solunar',
@@ -32,7 +32,7 @@ Un solunar pune pe aceeași axă câteva repere astronomice și orele unei zile.
 
 ## Ce este o perioadă majoră?
 
-Urmărim poziția Lunii pentru coordonatele selectate. Calendarul trasează o fereastră de aproximativ două ore în jurul punctului înalt al traiectoriei ei și o a doua în jurul tranzitului inferior estimat. Aceste intervale se numesc majore. O perioadă minoră durează aproximativ o oră, centrată pe răsăritul sau apusul Lunii.
+Urmărim poziția Lunii pentru coordonatele selectate. Calendarul trasează o fereastră de aproximativ două ore în jurul momentului în care Luna trece deasupra locului și o a doua în jurul trecerii ei pe sub orizont. Între cele două treceri sunt în medie 12 ore și 25 de minute, așa că unele zile au o singură perioadă majoră. Aceste intervale se numesc majore. O perioadă minoră durează aproximativ o oră, centrată pe răsăritul sau apusul Lunii.
 
 Un interval 23:25–01:25 începe înainte de miezul nopții și se termină a doua zi. Într-un program care se încheie la 23:45 intră numai 20 de minute din el.
 
@@ -6511,7 +6511,7 @@ Alege o zi bună cu [calendarul solunar](/) și creează amintiri care durează 
         content: `
 # Calendar Solunar Iunie 2026: Ghid Lunar de Pescuit
 
-În iunie 2026, ziua cea mai lungă nu are și scorul cel mai mare. Dacă ai liber doar duminica, merită să compari 14 și 21 iunie: în prima duminică perioada majoră de zi cade în jurul prânzului, în a doua poți pescui chiar de la 06:00.
+În iunie 2026, ziua cea mai lungă nu are și scorul cel mai mare. Dacă ai liber doar duminica, merită să compari 14 și 21 iunie: în prima duminică perioada majoră de zi cade în jurul prânzului, în a doua prinzi 100 de minute din ea dacă începi la 06:00.
 
 ## Fazele Lunare Iunie 2026
 
@@ -6523,10 +6523,10 @@ ${guidePhaseTable(2026, 6)}
 
 | Duminică | Perioadă majoră | Din cele două ore |
 |---|---|---|
-| 14 iunie | 11:35–13:35 | 0 minute |
-| 21 iunie | 06:00–08:00 | 120 de minute |
+| 14 iunie | 11:30–13:30 | 0 minute |
+| 21 iunie | 05:40–07:40 | 100 de minute |
 
-Pe 14 iunie, cu o zi înainte de luna nouă, ai un scor mai mare. Dacă poți muta ieșirea la 11:30–13:30, prinzi 115 minute din perioada majoră. Dacă trebuie să fii acasă la prânz, pe 21 iunie ai o fereastră mai potrivită, deși scorul zilei este mai mic.
+Pe 14 iunie, cu o zi înainte de luna nouă, ai un scor mai mare. Dacă poți muta ieșirea la 11:30–13:30, prinzi toată perioada majoră. Dacă trebuie să fii acasă la prânz, pe 21 iunie ai o fereastră mai potrivită, deși scorul zilei este mai mic.
 
 ## Scoruri de weekend în iunie
 
@@ -6576,12 +6576,12 @@ Orele de mai jos sunt sugestii pentru fiecare specie. Perioadele majore și mino
 
 ## Ce poți nota în jurnal
 
-Pe 8 și 22 iunie scorul este minim. Ambele zile au însă perioade majore dimineața și seara. La București, intervalul de seară începe la 18:20 pe 8 iunie și la 18:40 pe 22 iunie.
+Pe 8 și 22 iunie scorul este minim. Ambele zile au însă perioade majore dimineața și seara. La București, intervalul de seară începe la 18:30 pe 8 iunie și la 18:45 pe 22 iunie.
 
 Dacă revii pe același vad, păstrează durata partidei și montura. Notează cât timp ai pescuit, nivelul apei și numărul de trăsături, inclusiv atunci când acesta este zero. Așa poți compara ieșirile fără să atribui fazei Lunii o schimbare de loc sau de tehnică.
         `,
         date: '2026-01-13',
-        updated: '2026-12-22',
+        updated: '2026-12-27',
         author: 'Echipa CalendarSolunar.ro',
         category: 'Calendar',
         readTime: 3,
@@ -6594,7 +6594,7 @@ Dacă revii pe același vad, păstrează durata partidei și montura. Notează c
         content: `
 # Calendar Solunar Octombrie 2026: Toamna de Aur a Pescuitului
 
-Dacă poți pescui doar între 12:00 și 14:00, ce zi alegi în weekendul cu lună nouă? La București, sâmbătă și duminică au același scor solunar, dar sâmbătă ai cu 25 de minute mai mult în perioada majoră.
+Dacă poți pescui doar între 12:00 și 14:00, ce zi alegi în weekendul cu lună nouă? La București, sâmbătă și duminică au același scor solunar, dar sâmbătă ai cu 15 minute mai mult în perioada majoră.
 
 ## Fazele Lunare Octombrie 2026
 
@@ -6606,10 +6606,10 @@ Am comparat intervalele din [calendarul pentru octombrie](/solunar-octombrie-202
 
 | Zi | Perioadă majoră | Timp în program |
 |---|---|---|
-| Sâmbătă, 10 octombrie | 11:50–13:50 | 110 minute |
-| Duminică, 11 octombrie | 12:35–14:35 | 85 de minute |
+| Sâmbătă, 10 octombrie | 11:45–13:45 | 105 minute |
+| Duminică, 11 octombrie | 12:30–14:30 | 90 de minute |
 
-Dacă duminică poți începe cu o jumătate de oră mai târziu și pleci la 14:30, suprapunerea crește la 115 minute. În acest caz, duminica îți oferă cu cinci minute mai mult decât programul inițial de sâmbătă.
+Dacă duminică poți începe cu o jumătate de oră mai târziu și pleci la 14:30, prinzi toată perioada majoră, adică 120 de minute. În acest caz, duminica îți oferă cu 15 minute mai mult decât programul inițial de sâmbătă.
 
 ## Scoruri de weekend în octombrie
 
@@ -6658,7 +6658,7 @@ Intervalele de mai jos sunt orientative pentru fiecare specie. Ele nu înlocuies
 
 ## Dacă ai liber doar pe 17 sau 18 octombrie
 
-Cu un program de la 17:00 la 19:00, pe 17 octombrie prinzi 85 de minute din perioada majoră de la 17:35 la 19:35. Pe 18 octombrie, intervalul începe la 18:25, așa că până la 19:00 rămân doar 35 de minute. Diferența este de 50 de minute chiar dacă scorul nu se schimbă.
+Cu un program de la 17:00 la 19:00, pe 17 octombrie prinzi 90 de minute din perioada majoră de la 17:30 la 19:30. Pe 18 octombrie, intervalul începe la 18:20, așa că până la 19:00 rămân doar 40 de minute. Diferența este de 50 de minute chiar dacă scorul nu se schimbă.
 
 Comparația măsoară timpul, nu șansele unei capturi. Verifică ora apusului la locul ales și cât îți ia să strângi echipamentul.
 
@@ -6671,7 +6671,7 @@ Comparația măsoară timpul, nu șansele unei capturi. Verifică ora apusului l
 - **Termos**: Ceai cald = moral ridicat
         `,
         date: '2026-01-12',
-        updated: '2026-12-22',
+        updated: '2026-12-27',
         author: 'Echipa CalendarSolunar.ro',
         category: 'Calendar',
         readTime: 3,
@@ -7997,14 +7997,14 @@ Pentru perioade majore și minore exacte, verifică zilnic pe [Calendar Solunar]
         title: 'Solunar decembrie 2026: două ore la apă în weekendul 26–27 decembrie',
         excerpt: 'București și Cluj-Napoca au același scor în ultimul weekend din decembrie. Câte minute din perioada majoră prinzi dacă poți sta doar între 13:00 și 15:00?',
         date: '2026-02-01',
-        updated: '2026-12-21',
+        updated: '2026-12-27',
         reviewedForAds: true,
         author: 'Echipa Calendar Solunar',
         category: 'Calendar',
         readTime: 2,
         keywords: ['solunar decembrie 2026', 'calendar pescuit decembrie', 'pescuit de iarnă'],
         content: `
-Pe 26 și 27 decembrie 2026, calendarul arată 4/5 atât pentru București, cât și pentru Cluj-Napoca. Dacă duminică trebuie să pleci de pe mal la 15:00, pierzi însă peste jumătate din perioada majoră de după-amiază în ambele orașe.
+Pe 26 și 27 decembrie 2026, calendarul arată 4/5 atât pentru București, cât și pentru Cluj-Napoca. Dacă duminică trebuie să pleci de pe mal la 15:00, pierzi însă cea mai mare parte din perioada majoră de după-amiază în ambele orașe.
 
 ## Program fix între 13:00 și 15:00
 
@@ -8012,22 +8012,22 @@ Am folosit coordonatele celor două orașe din selectorul calendarului. Din fiec
 
 | Loc și dată | Perioadă majoră de zi | Timp în program |
 |---|---|---|
-| București, 26 dec. | 13:10–15:10 | 110 min |
-| București, 27 dec. | 14:05–16:05 | 55 min |
-| Cluj-Napoca, 26 dec. | 13:20–15:20 | 100 min |
-| Cluj-Napoca, 27 dec. | 14:15–16:15 | 45 min |
+| București, 26 dec. | 13:45–15:45 | 75 min |
+| București, 27 dec. | 14:40–16:40 | 20 min |
+| Cluj-Napoca, 26 dec. | 13:55–15:55 | 65 min |
+| Cluj-Napoca, 27 dec. | 14:50–16:50 | 10 min |
 
-Sâmbătă câștigi 55 de minute de suprapunere față de duminică în fiecare oraș. Acesta este un calcul de timp disponibil. Nu înseamnă că vei avea de două ori mai multe trăsături.
+Sâmbătă câștigi 55 de minute de suprapunere față de duminică în fiecare oraș. Acesta este un calcul de timp disponibil. Nu înseamnă că vei avea mai multe trăsături în aceeași proporție.
 
 ## Dacă poți muta plecarea de pe mal
 
-Duminică, un program între 14:00 și 16:00 oferă 115 minute de suprapunere în București și 105 în Cluj-Napoca. Față de programul inițial, câștigi exact o oră în fiecare loc. Merită verificat însă și câtă lumină rămâne după ce strângi.
+Duminică, un program între 14:00 și 16:00 oferă 80 de minute de suprapunere în București și 70 în Cluj-Napoca. Față de programul inițial, câștigi exact o oră în fiecare loc. Merită verificat însă și câtă lumină rămâne după ce strângi.
 
 Pe 27 decembrie, apusul calculat este la 16:42 în București și 16:43 în Cluj-Napoca. Dacă termini la 16:00 și strângi echipamentul în 15 minute, mai rămân 27, respectiv 28 de minute până la apus. Ia în calcul distanța de la apă la mașină și relieful malului.
 
 ## O alternativă înainte de weekend
 
-Joi, 24 decembrie, intervalul major din timpul zilei este 11:05–13:05 la București și 11:15–13:15 la Cluj-Napoca. Cu același program de la 13:00 la 15:00 prinzi numai 5 sau 15 minute, chiar dacă nota zilei este 5/5.
+Joi, 24 decembrie, intervalul major din timpul zilei este 11:40–13:40 la București și 11:50–13:50 la Cluj-Napoca. Cu același program de la 13:00 la 15:00 prinzi numai 40, respectiv 50 de minute, chiar dacă nota zilei este 5/5.
 
 Orele sunt estimări calculate pentru punctele de referință din orașe. Pentru altă apă, compară [intervalele din planificator](/prognoza) cu timpul real de acces și verifică separat condițiile meteo și accesul permis.
         `

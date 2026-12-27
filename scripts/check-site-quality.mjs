@@ -24,7 +24,7 @@ const pages = [
     ['/azi', true, 'Prognoză meteo'],
     ['/solunar-ianuarie-2027', true, 'Ianuarie'],
     ['/blog/ce-este-calendarul-solunar', true, '93 min'],
-    ['/blog/solunar-decembrie-2026-ghid', true, '110 min'],
+    ['/blog/solunar-decembrie-2026-ghid', true, '75 min'],
     ['/blog', false, 'Ghiduri de pescuit'],
     ['/despre', false, 'Cum calculăm orele de pescuit'],
     ['/contact', false, 'contact@calendarsolunar.ro'],
